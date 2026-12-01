@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.3] - 2026-12-01
+
+- fix(deps): bump @babel/core to 7.29.16 via pnpm-workspace override (GHSA-4x5r-pxfx-6jf8) (#17)
+
 ## [1.0.2] - 2026-10-05
 
 The functional update. It makes no claim of tested accessibility: testing with Narrator, NVDA and Windows contrast themes comes in a later update.
