@@ -12,7 +12,7 @@ overrides:
   vitest: ">=4.1.12 <5"
   vite: ">=6.4.6 <7"
   picomatch: ">=4.0.4 <5"
-  ws: ">=8.21.0 <9"
+  ws: ">=8.23.1 <9"
   postcss: ">=8.5.18 <9"
   nanoid: ">=3.3.18 <4"
   browserslist: ">=4.28.7 <5"
