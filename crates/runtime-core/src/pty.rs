@@ -158,20 +158,22 @@ pub fn spawn_shell_with_args(
         .spawn_command(cmd)
         .map_err(|e| format!("Failed to spawn shell: {e}"))?;
 
-    let mut writer = pair
+    let writer = pair
         .master
         .take_writer()
         .map_err(|e| format!("Failed to get PTY writer: {e}"))?;
 
     #[cfg(windows)]
-    {
+    let writer = {
+        let mut writer = writer;
         // portable-pty 0.9 creates ConPTY with PSEUDOCONSOLE_INHERIT_CURSOR,
         // which emits CSI 6 n and blocks shell output until the host replies
         // with a Cursor Position Report (CSI 1 ; 1 R). ConPTY consumes this
         // reply itself during initialization.
         let _ = writer.write_all(b"\x1b[1;1R");
         let _ = writer.flush();
-    }
+        writer
+    };
 
     let handle: PtyHandle = Arc::new(Mutex::new(writer));
 
