@@ -5,6 +5,7 @@ mod parity;
 pub mod pty;
 pub mod services;
 pub mod session;
+pub mod time;
 
 /// Crate version from Cargo.toml.
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");

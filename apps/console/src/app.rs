@@ -27,7 +27,7 @@ use std::sync::Arc;
 use std::time::Duration;
 use tokio::sync::mpsc::UnboundedReceiver;
 
-#[allow(dead_code)]
+#[allow(dead_code, clippy::large_enum_variant)]
 enum PlannerResult {
     /// (proposal, owning_session_id) — proposal is bound to the session that asked.
     /// The epoch is the model's `planner_epoch` when the request started.

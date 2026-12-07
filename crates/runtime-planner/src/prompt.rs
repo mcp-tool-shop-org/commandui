@@ -5,7 +5,7 @@
 
 use crate::types::PlanContext;
 
-pub(crate) fn build_planner_prompt(context: &PlanContext, user_intent: &str) -> String {
+pub fn build_planner_prompt(context: &PlanContext, user_intent: &str) -> String {
     let recent = if context.recent_commands.is_empty() {
         "none".to_string()
     } else {

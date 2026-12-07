@@ -22,6 +22,7 @@ pub struct PlannerStatus {
 
 #[derive(Debug, Clone, Serialize)]
 #[serde(tag = "kind", rename_all = "camelCase")]
+#[allow(clippy::large_enum_variant)]
 pub enum PlannerAnswer {
     Proposal {
         proposal: CommandProposal,

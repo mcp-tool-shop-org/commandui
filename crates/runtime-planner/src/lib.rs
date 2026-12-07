@@ -4,6 +4,7 @@ pub mod mock;
 mod parity;
 pub mod prompt;
 pub mod status;
+pub(crate) mod time;
 pub mod types;
 pub mod validate;
 

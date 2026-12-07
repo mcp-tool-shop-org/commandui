@@ -1,32 +1,40 @@
 name: Release Desktop
 
-# Per-run cost: NOT currently measured. The earlier figure (run 23078003998,
-# 2026-03-14, 7m05s wall, 8 billed minutes) predates the MSIX pack step, the
-# version check and the publish job, so it no longer describes this workflow.
-# Re-measure from a dispatch run and record the wall time here. Release-only;
-# no push cost. The publish job runs on ubuntu-latest and only downloads and
-# uploads files.
-# Dry run: Actions > Release Desktop > Run workflow (workflow_dispatch) on main.
-# Dispatch runs are build-only: they skip the version check, and the publish
-# job is skipped, so nothing is uploaded to a release. Download the
-# commandui-windows artifact to confirm the .msi, .exe and .msix are present.
+# Immutable-release flow (org-wide Immutable Releases = All repositories):
+#   1. Tag push `vX.Y.Z` (or `workflow_dispatch` with `inputs.tag`) triggers
+#      this workflow. A `workflow_dispatch` without `tag` runs a build-only
+#      dry run on main (skips version check and draft release creation).
+#   2. `build-windows` checks that the tag matches every version source, builds
+#      the Tauri desktop app (.msi, .exe), and packs the unsigned Store MSIX.
+#   3. `publish-release` flattens the installers, writes SHA256SUMS.txt,
+#      generates SLSA build provenance via `actions/attest-build-provenance`,
+#      stages `commandui-X.Y.Z.sigstore.json`, and atomically creates a DRAFT
+#      GitHub Release (`gh release create --draft`) so no asset is ever
+#      uploaded to an already-published immutable release.
+#   4. The maintainer verifies the draft release assets and seals it with
+#      `gh release edit vX.Y.Z --draft=false`.
+#
 # The MSIX identity scan is a local pre-upload step (the scanner is absent on
 # CI); the pack step emits a notice saying the CI-built package was not scanned.
 # Tests run in ci.yml, not here.
 
 on:
-  release:
-    types: [published]
+  push:
+    tags:
+      - 'v*'
   workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Optional existing vX.Y.Z tag to build and stage as a draft release (omit for build-only dry run)'
+        required: false
+        type: string
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  # An in-flight publish must finish: cancelling leaves a release with partial assets.
+  group: ${{ github.workflow }}-${{ inputs.tag || github.ref }}
+  # An in-flight release build must finish rather than leaving a partial draft.
   cancel-in-progress: false
 
-# Read-only by default. Only the publish job below holds contents: write.
-permissions:
-  contents: read
+permissions: {}
 
 jobs:
   build-windows:
@@ -37,6 +45,7 @@ jobs:
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
+          ref: ${{ inputs.tag || github.ref }}
           persist-credentials: false
 
       - uses: pnpm/action-setup@0ebf47130e4866e96fce0953f49152a61190b271 # v6.0.9
@@ -50,10 +59,10 @@ jobs:
       # Pre-release tags (v1.1.0-rc1) are rejected unless the sources carry
       # that exact string. Logic lives in a script so it can be run locally.
       - name: Check release tag matches built version
-        if: github.event_name == 'release'
+        if: startsWith(github.ref, 'refs/tags/v') || inputs.tag != ''
         shell: pwsh
         env:
-          TAG: ${{ github.event.release.tag_name }}
+          TAG: ${{ inputs.tag || github.ref_name }}
         run: node packaging/check-release-version.mjs "$env:TAG"
 
       - uses: dtolnay/rust-toolchain@7e38f4b43b4db5c8dd498af069a4f6196df1d067 # master 2026-10-01
@@ -84,23 +93,93 @@ jobs:
 
   publish-release:
     needs: build-windows
-    if: github.event_name == 'release'
+    if: startsWith(github.ref, 'refs/tags/v') || inputs.tag != ''
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      contents: write
+      contents: write      # stage draft GitHub Release with installers, checksums, and Sigstore bundle
+      id-token: write      # OIDC identity for Sigstore provenance signing
+      attestations: write  # GitHub SLSA build provenance attestation
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
     steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ env.TAG }}
+          persist-credentials: false
+
       - name: Download build artifacts
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
           name: commandui-windows
           path: dist
 
-      - name: Upload release artifacts
-        uses: softprops/action-gh-release@b4309332981a82ec1c5618f44dd2e27cc8bfbfda # v3.0.0
+      - name: Stage release assets and checksums
+        run: |
+          set -euo pipefail
+          mkdir -p release-assets
+          find dist -type f \( -name '*.msi' -o -name '*.exe' -o -name '*.msix' \) -exec cp {} release-assets/ \;
+          if [ -z "$(ls -A release-assets)" ]; then
+            echo "::error::No installer artifacts (.msi, .exe, .msix) found in dist/"
+            exit 1
+          fi
+          (cd release-assets && sha256sum * > SHA256SUMS.txt)
+          ls -la release-assets
+
+      - name: Attest release installers
+        id: attest
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
-          fail_on_unmatched_files: true
-          files: |
-            dist/**/*.msi
-            dist/**/*.exe
-            dist/**/*.msix
+          subject-path: release-assets/*
+
+      - name: Stage Sigstore bundle and create draft GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUNDLE_PATH: ${{ steps.attest.outputs.bundle-path }}
+        run: |
+          set -euo pipefail
+          TAG_VERSION="${TAG#v}"
+          if [ -z "${BUNDLE_PATH}" ] || [ ! -f "${BUNDLE_PATH}" ]; then
+            echo "::error::actions/attest-build-provenance did not emit bundle-path ('${BUNDLE_PATH}')"
+            exit 1
+          fi
+          cp "${BUNDLE_PATH}" "release-assets/commandui-${TAG_VERSION}.sigstore.json"
+          ls -la release-assets
+
+          NOTES_FILE="$(mktemp)"
+          node -e '
+            const fs = require("node:fs");
+            const ver = process.argv[1];
+            const out = process.argv[2];
+            const lines = fs.readFileSync("CHANGELOG.md", "utf8").split(/\r?\n/);
+            const headerPrefix = `## [${ver}]`;
+            const start = lines.findIndex((l) => l.startsWith(headerPrefix));
+            let body = "";
+            if (start !== -1) {
+              let end = lines.length;
+              for (let i = start + 1; i < lines.length; i += 1) {
+                if (lines[i].startsWith("## [")) {
+                  end = i;
+                  break;
+                }
+              }
+              body = lines.slice(start + 1, end).join("\n").trim();
+            }
+            const finalNotes = body || `CommandUI v${ver} — see CHANGELOG.md for release notes.`;
+            fs.writeFileSync(out, finalNotes + "\n", "utf8");
+          ' "${TAG_VERSION}" "${NOTES_FILE}"
+
+          if gh release view "${TAG}" --repo "${GITHUB_REPOSITORY}" > /dev/null 2>&1; then
+            echo "::error::A GitHub Release for ${TAG} already exists; refusing to mutate an existing or immutable release."
+            rm -f "${NOTES_FILE}"
+            exit 1
+          fi
+
+          gh release create "${TAG}" \
+            --repo "${GITHUB_REPOSITORY}" \
+            --draft \
+            --verify-tag \
+            --title "${TAG}" \
+            --notes-file "${NOTES_FILE}" \
+            release-assets/*
+          rm -f "${NOTES_FILE}"

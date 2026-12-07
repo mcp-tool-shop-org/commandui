@@ -1,17 +1,3 @@
-// Pulls in the comctl32 v6 manifest. Bins already get that from tauri-build.
-#[cfg(windows)]
-#[link(name = "commandui_test_manifest", kind = "static", modifiers = "+whole-archive")]
-extern "C" {
-    fn commandui_test_manifest_anchor();
-}
-
-fn keep_windows_manifest_linked() {
-    #[cfg(windows)]
-    unsafe {
-        commandui_test_manifest_anchor();
-    }
-}
-
 use crate::state::AppState;
 use commandui_runtime_core::events::{NoopSink, RuntimeEventSink};
 use commandui_runtime_core::session::SessionExecState;
@@ -32,7 +18,6 @@ fn new_state() -> AppState {
 }
 
 fn test_app() -> (tauri::App<MockRuntime>, WebviewWindow<MockRuntime>) {
-    keep_windows_manifest_linked();
     let app = mock_builder()
         .manage(new_state())
         .invoke_handler(tauri::generate_handler![
@@ -71,6 +56,11 @@ fn test_app() -> (tauri::App<MockRuntime>, WebviewWindow<MockRuntime>) {
     (app, webview)
 }
 
+#[cfg(windows)]
+const LOCAL_IPC_ORIGIN: &str = "http://tauri.localhost";
+#[cfg(not(windows))]
+const LOCAL_IPC_ORIGIN: &str = "tauri://localhost";
+
 fn ipc(webview: &WebviewWindow<MockRuntime>, cmd: &str, body: Value) -> Result<Value, Value> {
     match get_ipc_response(
         webview,
@@ -78,7 +68,7 @@ fn ipc(webview: &WebviewWindow<MockRuntime>, cmd: &str, body: Value) -> Result<V
             cmd: cmd.into(),
             callback: tauri::ipc::CallbackFn(0),
             error: tauri::ipc::CallbackFn(1),
-            url: "http://tauri.localhost".parse().unwrap(),
+            url: LOCAL_IPC_ORIGIN.parse().unwrap(),
             body: tauri::ipc::InvokeBody::Json(body),
             headers: Default::default(),
             invoke_key: INVOKE_KEY.to_string(),

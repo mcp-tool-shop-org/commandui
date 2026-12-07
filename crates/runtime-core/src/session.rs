@@ -110,6 +110,7 @@ pub struct SessionRegistry {
     sessions: HashMap<String, SessionRecord>,
 }
 
+#[allow(clippy::new_without_default)]
 impl SessionRegistry {
     pub fn new() -> Self {
         Self {

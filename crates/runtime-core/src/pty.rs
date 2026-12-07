@@ -163,6 +163,18 @@ pub fn spawn_shell_with_args(
         .take_writer()
         .map_err(|e| format!("Failed to get PTY writer: {e}"))?;
 
+    #[cfg(windows)]
+    let writer = {
+        let mut writer = writer;
+        // portable-pty 0.9 creates ConPTY with PSEUDOCONSOLE_INHERIT_CURSOR,
+        // which emits CSI 6 n and blocks shell output until the host replies
+        // with a Cursor Position Report (CSI 1 ; 1 R). ConPTY consumes this
+        // reply itself during initialization.
+        let _ = writer.write_all(b"\x1b[1;1R");
+        let _ = writer.flush();
+        writer
+    };
+
     let handle: PtyHandle = Arc::new(Mutex::new(writer));
 
     Ok((pair, handle, child))
@@ -470,8 +482,7 @@ impl MarkerScanner {
     /// title is dropped; anything else is text.
     pub(crate) fn finish(&mut self) -> String {
         let carry = std::mem::take(&mut self.carry);
-        if carry.starts_with("\x1b]") {
-            let body = &carry[2..];
+        if let Some(body) = carry.strip_prefix("\x1b]") {
             let ours = OSC_MARKER_OPEN[2..].starts_with(body) || body.starts_with("7733;");
             let title = body.starts_with("0;") || body.starts_with("1;") || body.starts_with("2;");
             if ours || title {
@@ -741,7 +752,7 @@ pub(crate) fn cmd_probe_line(chord: bool) -> String {
 /// Can ` & tail` be appended to this cmd line and still run once, always,
 /// after the command? Not when the command could swallow or break it.
 fn cmd_can_chain(command: &str) -> bool {
-    if command.matches('"').count() % 2 != 0 {
+    if !command.matches('"').count().is_multiple_of(2) {
         return false;
     }
     let trimmed = command.trim_end();
@@ -1006,7 +1017,7 @@ fn wrap_lookahead(input: &str, i: usize, cand: usize, width_known: bool) -> Wrap
                         let row = it.next().and_then(|r| if r.is_empty() { Some(1) } else { r.parse::<u32>().ok() });
                         let col = it.next().and_then(|c| if c.is_empty() { Some(1) } else { c.parse::<usize>().ok() });
                         return match col {
-                            Some(c) if c > 1 && (c == cand || (!width_known && cand >= c && cand % c == 0)) => {
+                            Some(c) if c > 1 && (c == cand || (!width_known && cand >= c && cand.is_multiple_of(c))) => {
                                 Wrap::Yes { pass: (pass_start, j), end: k + 1, row, col: c }
                             }
                             _ => Wrap::No,

@@ -100,9 +100,8 @@ pub struct PlanResult {
 }
 
 /// Raw LLM response schema — what Ollama returns.
-/// Internal to the planner crate; shells never see this.
 #[derive(Deserialize, Debug)]
-pub(crate) struct LlmPlanResponse {
+pub struct LlmPlanResponse {
     pub intent_summary: String,
     pub command: String,
     pub risk: String,

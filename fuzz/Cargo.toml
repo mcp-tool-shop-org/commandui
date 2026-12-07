@@ -1,0 +1,38 @@
+[package]
+name = "commandui-fuzz"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[workspace]
+
+[dependencies]
+libfuzzer-sys = "0.4"
+serde_json = "1"
+rusqlite = { version = "0.43", features = ["bundled"] }
+commandui-runtime-planner = { path = "../crates/runtime-planner" }
+commandui-runtime-persistence = { path = "../crates/runtime-persistence" }
+
+[[bin]]
+name = "fuzz_validate_plan"
+path = "fuzz_targets/fuzz_validate_plan.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "fuzz_prompt_and_mock"
+path = "fuzz_targets/fuzz_prompt_and_mock.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "fuzz_persistence_io"
+path = "fuzz_targets/fuzz_persistence_io.rs"
+test = false
+doc = false
+bench = false

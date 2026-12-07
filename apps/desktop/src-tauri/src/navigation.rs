@@ -25,11 +25,10 @@ fn is_packaged_app_origin(url: &Url) -> bool {
     if url.port().is_some() {
         return false;
     }
-    match (url.scheme(), url.host_str()) {
-        ("http" | "https", Some("tauri.localhost")) => true,
-        ("tauri", Some("localhost")) => true,
-        _ => false,
-    }
+    matches!(
+        (url.scheme(), url.host_str()),
+        ("http" | "https", Some("tauri.localhost")) | ("tauri", Some("localhost"))
+    )
 }
 
 fn same_origin(url: &Url, allowed: &Url) -> bool {

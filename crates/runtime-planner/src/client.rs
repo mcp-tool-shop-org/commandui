@@ -166,7 +166,7 @@ pub(crate) fn llm_to_proposal(
     source: &str,
 ) -> CommandProposal {
     let plan_id = uuid::Uuid::new_v4().to_string();
-    let now = chrono::Utc::now().to_rfc3339();
+    let now = crate::time::utc_now_rfc3339();
 
     CommandProposal {
         id: plan_id,

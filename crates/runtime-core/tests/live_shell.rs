@@ -642,7 +642,7 @@ fn exercise_long_cwd(shell: &str, kind: Kind, tag: &str) {
             let (exit, lines) = live.run_fast(&format!("echo {word}"));
             assert_eq!(exit, 0, "{shell} at {cols} columns: command {n}; lines {lines:?}");
             assert!(
-                lines.iter().any(|l| *l == word),
+                lines.contains(&word),
                 "{shell} at {cols} columns: command {n} lost its output; {lines:?}"
             );
         }
@@ -699,7 +699,7 @@ fn exercise_wide_cwd(shell: &str, kind: Kind, tag: &str) {
         let word = format!("wide{n}");
         let (exit, lines) = live.run_fast(&format!("echo {word}"));
         assert_eq!(exit, 0, "{shell}: command {n} in a wide cwd; {lines:?}");
-        assert!(lines.iter().any(|l| *l == word), "{shell}: {lines:?}");
+        assert!(lines.contains(&word), "{shell}: {lines:?}");
     }
     assert_eq!(last_component(&live.last_cwd()), wanted, "{shell}: the wide cwd after the commands");
     let shown = live.shown_since_ready();
