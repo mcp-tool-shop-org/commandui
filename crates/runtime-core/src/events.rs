@@ -115,6 +115,7 @@ pub struct CollectingSink {
 }
 
 #[cfg(any(test, feature = "test-utils"))]
+#[allow(clippy::new_without_default, clippy::len_without_is_empty)]
 impl CollectingSink {
     pub fn new() -> Self {
         Self {

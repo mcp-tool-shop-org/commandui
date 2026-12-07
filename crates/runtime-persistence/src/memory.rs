@@ -146,7 +146,7 @@ pub fn accept_suggestion(conn: &Connection, suggestion_id: &str) -> Result<Memor
         )
         .map_err(|e| format!("suggestion not found: {e}"))?;
 
-    let now = chrono::Utc::now().to_rfc3339();
+    let now = crate::time::utc_now_rfc3339();
     let mem_id = uuid::Uuid::new_v4().to_string();
 
     let created_item = MemoryItem {

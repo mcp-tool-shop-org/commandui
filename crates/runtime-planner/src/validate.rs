@@ -15,7 +15,7 @@ use crate::types::LlmPlanResponse;
 
 /// Validate an LLM plan response for consistency.
 /// Returns Ok(()) if valid, Err with reason if not.
-pub(crate) fn validate_llm_response(plan: &LlmPlanResponse) -> Result<(), String> {
+pub fn validate_llm_response(plan: &LlmPlanResponse) -> Result<(), String> {
     if plan.command.trim().is_empty() {
         return Err("command is empty".to_string());
     }
@@ -66,7 +66,7 @@ pub(crate) fn validate_llm_response(plan: &LlmPlanResponse) -> Result<(), String
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub(crate) struct CommandFloor {
+pub struct CommandFloor {
     pub destructive: bool,
     pub escalates_privileges: bool,
     /// Output redirection (`>`, not `>>`) that truncates a file.
@@ -297,7 +297,7 @@ fn overwrites_file_by_command(tokens: &[String]) -> bool {
     })
 }
 
-pub(crate) fn command_floor(command: &str) -> CommandFloor {
+pub fn command_floor(command: &str) -> CommandFloor {
     let mut floor = CommandFloor {
         destructive: false,
         escalates_privileges: false,
@@ -466,7 +466,7 @@ pub(crate) fn command_floor(command: &str) -> CommandFloor {
 
 /// Dangerous command text forces high risk and approval even when the model
 /// omitted or lied about the flags.
-pub(crate) fn apply_command_safety_floor(plan: &mut LlmPlanResponse) {
+pub fn apply_command_safety_floor(plan: &mut LlmPlanResponse) {
     let floor = command_floor(&plan.command);
     if floor.destructive {
         plan.destructive = true;
@@ -486,7 +486,7 @@ pub(crate) fn apply_command_safety_floor(plan: &mut LlmPlanResponse) {
     }
 }
 
-pub(crate) fn accept_llm_plan(plan: &mut LlmPlanResponse) -> Result<(), String> {
+pub fn accept_llm_plan(plan: &mut LlmPlanResponse) -> Result<(), String> {
     apply_command_safety_floor(plan);
     validate_llm_response(plan)
 }

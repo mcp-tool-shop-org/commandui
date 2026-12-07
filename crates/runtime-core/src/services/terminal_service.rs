@@ -104,7 +104,7 @@ impl TerminalService {
             );
         }
 
-        let now = chrono::Utc::now().to_rfc3339();
+        let now = crate::time::utc_now_rfc3339();
 
         // Mark Running and stash the pending id before the write, then drop
         // the registry lock. The PTY write blocks; it must not hold that lock.
@@ -251,7 +251,7 @@ impl TerminalService {
         } else {
             let mut done = summary;
             done.status = "finished".to_string();
-            done.finished_at = Some(chrono::Utc::now().to_rfc3339());
+            done.finished_at = Some(crate::time::utc_now_rfc3339());
             Ok(done)
         }
     }
@@ -423,7 +423,7 @@ impl TerminalService {
                 execution_id: execution_id.to_string(),
                 session_id: session_id.to_string(),
                 exit_code,
-                finished_at: chrono::Utc::now().to_rfc3339(),
+                finished_at: crate::time::utc_now_rfc3339(),
                 status: status.to_string(),
                 exit_known,
                 reason: reason.map(str::to_string),
@@ -436,7 +436,7 @@ impl TerminalService {
             SessionExecStateChangedEvent {
                 session_id: session_id.to_string(),
                 exec_state: exec_state.to_string(),
-                changed_at: chrono::Utc::now().to_rfc3339(),
+                changed_at: crate::time::utc_now_rfc3339(),
             },
         ));
     }
@@ -1395,7 +1395,7 @@ mod tests {
 
     impl std::io::Write for FailWrite {
         fn write(&mut self, _buf: &[u8]) -> std::io::Result<usize> {
-            Err(std::io::Error::new(std::io::ErrorKind::Other, "write failed"))
+            Err(std::io::Error::other("write failed"))
         }
         fn flush(&mut self) -> std::io::Result<()> {
             Ok(())

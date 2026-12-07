@@ -28,6 +28,10 @@ boundaries:
     globs:
       - packages/domain/**
     role: code
+  - name: fuzz
+    globs:
+      - fuzz/**
+    role: test
   - name: packaging
     globs:
       - packaging/**

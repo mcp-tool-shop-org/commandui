@@ -14,3 +14,5 @@ site/.astro/
 release/
 .polyglot-cache.json
 .swarm/
+fuzz/target/
+fuzz/Cargo.lock

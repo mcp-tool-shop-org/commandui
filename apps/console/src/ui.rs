@@ -203,7 +203,7 @@ fn render_status_bar(frame: &mut Frame, area: Rect, model: &Model) {
         ));
     }
 
-    if active.map_or(false, |s| s.session_state == SessionState::Active) {
+    if active.is_some_and(|s| s.session_state == SessionState::Active) {
         let exec_display = match active.map(|s| s.exec_state.as_str()) {
             Some("ready") => "idle",
             Some("interrupting") => "stopping",
@@ -229,7 +229,7 @@ fn render_status_bar(frame: &mut Frame, area: Rect, model: &Model) {
 
 fn render_terminal_pane(frame: &mut Frame, area: Rect, model: &Model) {
     let active = model.active_session();
-    let is_ready = active.map_or(false, |s| s.is_ready());
+    let is_ready = active.is_some_and(|s| s.is_ready());
 
     let title = match active.map(|s| &s.session_state) {
         Some(SessionState::Booting) => " Terminal (starting...) ",
@@ -440,7 +440,7 @@ fn render_shell_footer(frame: &mut Frame, area: Rect, model: &Model) {
 
     let is_running = model
         .active_session()
-        .map_or(false, |s| s.has_running_command());
+        .is_some_and(|s| s.has_running_command());
 
     if let Some(prompt) = model.confirm_prompt() {
         spans.push(Span::styled(
@@ -1699,7 +1699,7 @@ mod tests {
         assert!(quoted[0].contains("\\'"), "{quoted:?}");
         assert!(quoted[0].contains("\\t"), "{quoted:?}");
         assert!(quoted[0].contains("\\\\"), "{quoted:?}");
-        assert!(command_is_clipped(&[], 0, 0, 1, 1) == false);
+        assert!(!command_is_clipped(&[], 0, 0, 1, 1));
 
         let frame = Rect::new(2, 2, 4, 3);
         let host = Rect::new(0, 0, 1, 1);

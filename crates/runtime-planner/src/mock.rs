@@ -55,7 +55,7 @@ fn disk_command(context: &PlanContext) -> String {
 pub fn generate(context: &PlanContext, user_intent: &str) -> CommandProposal {
     let intent_lower = user_intent.to_lowercase();
     let plan_id = uuid::Uuid::new_v4().to_string();
-    let now = chrono::Utc::now().to_rfc3339();
+    let now = crate::time::utc_now_rfc3339();
 
     let tokens = intent_tokens(&intent_lower);
     let (command, explanation, risk, destructive) =

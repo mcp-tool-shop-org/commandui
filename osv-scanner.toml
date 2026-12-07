@@ -1,0 +1,6 @@
+# osv-scanner policy for Cargo.lock.
+# All direct chrono usage was replaced with pure-std RFC 3339 formatting (time.rs).
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0543"
+reason = "2026-12-07: Informational unmaintained notice, not a security vulnerability. chrono is not compiled or linked on any target (`cargo tree --target all -i chrono` is empty); it appears in Cargo.lock solely as an inactive weak optional dependency (`chrono_0_4?/alloc`) of serde_with 3.25.0 pulled by tauri-utils 2.11.0."

@@ -135,6 +135,22 @@
       "cohesionDropped": false,
       "confidence": "low",
       "highWater": null,
+      "name": "fuzz",
+      "qualifyingSourceCommits": 0,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
       "name": "packaging",
       "qualifyingSourceCommits": 2,
       "rebaseline": null
@@ -183,7 +199,8 @@
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": [
-          "desktop"
+          "desktop",
+          "fuzz"
         ]
       },
       "cohesion": null,
@@ -204,7 +221,8 @@
         "importsAndCoChanges": [],
         "importsOnly": [
           "console",
-          "desktop"
+          "desktop",
+          "fuzz"
         ]
       },
       "cohesion": 0.302013,
@@ -228,7 +246,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "site",
-      "qualifyingSourceCommits": 3,
+      "qualifyingSourceCommits": 2,
       "rebaseline": null
     },
     {
@@ -286,23 +304,318 @@
     "definition": "commits is how many commits in the window touch the file, including merges and commits dropped from coupling. lines is added plus deleted in those commits.",
     "files": [
       {
-        "commits": 20,
-        "lines": 307,
+        "commits": 1,
+        "lines": 74,
+        "path": ".claude/README.md"
+      },
+      {
+        "commits": 1,
+        "lines": 39,
+        "path": ".claude/agents/core/critic-reviewer.md"
+      },
+      {
+        "commits": 1,
+        "lines": 40,
+        "path": ".claude/agents/core/orchestrator.md"
+      },
+      {
+        "commits": 1,
+        "lines": 40,
+        "path": ".claude/agents/core/product-strategist.md"
+      },
+      {
+        "commits": 1,
+        "lines": 41,
+        "path": ".claude/agents/design/brand-guardian.md"
+      },
+      {
+        "commits": 1,
+        "lines": 42,
+        "path": ".claude/agents/design/ui-designer.md"
+      },
+      {
+        "commits": 1,
+        "lines": 39,
+        "path": ".claude/agents/engineering/backend-engineer.md"
+      },
+      {
+        "commits": 1,
+        "lines": 40,
+        "path": ".claude/agents/engineering/dependency-auditor.md"
+      },
+      {
+        "commits": 1,
+        "lines": 40,
+        "path": ".claude/agents/engineering/frontend-developer.md"
+      },
+      {
+        "commits": 1,
+        "lines": 42,
+        "path": ".claude/agents/engineering/performance-engineer.md"
+      },
+      {
+        "commits": 1,
+        "lines": 41,
+        "path": ".claude/agents/engineering/refactor-engineer.md"
+      },
+      {
+        "commits": 1,
+        "lines": 42,
+        "path": ".claude/agents/engineering/security-reviewer.md"
+      },
+      {
+        "commits": 1,
+        "lines": 38,
+        "path": ".claude/agents/engineering/test-engineer.md"
+      },
+      {
+        "commits": 1,
+        "lines": 41,
+        "path": ".claude/agents/growth/community-manager.md"
+      },
+      {
+        "commits": 1,
+        "lines": 41,
+        "path": ".claude/agents/growth/content-strategist.md"
+      },
+      {
+        "commits": 1,
+        "lines": 42,
+        "path": ".claude/agents/growth/launch-strategist.md"
+      },
+      {
+        "commits": 1,
+        "lines": 41,
+        "path": ".claude/agents/growth/support-triage-lead.md"
+      },
+      {
+        "commits": 1,
+        "lines": 39,
+        "path": ".claude/agents/marketing/launch-copywriter.md"
+      },
+      {
+        "commits": 1,
+        "lines": 39,
+        "path": ".claude/agents/product/feedback-synthesizer.md"
+      },
+      {
+        "commits": 1,
+        "lines": 40,
+        "path": ".claude/agents/product/information-architect.md"
+      },
+      {
+        "commits": 1,
+        "lines": 41,
+        "path": ".claude/agents/product/roadmap-prioritizer.md"
+      },
+      {
+        "commits": 1,
+        "lines": 42,
+        "path": ".claude/agents/product/spec-writer.md"
+      },
+      {
+        "commits": 1,
+        "lines": 40,
+        "path": ".claude/agents/research/competitive-analyst.md"
+      },
+      {
+        "commits": 1,
+        "lines": 40,
+        "path": ".claude/agents/research/trend-researcher.md"
+      },
+      {
+        "commits": 1,
+        "lines": 41,
+        "path": ".claude/agents/research/user-interview-synthesizer.md"
+      },
+      {
+        "commits": 1,
+        "lines": 40,
+        "path": ".claude/agents/research/ux-researcher.md"
+      },
+      {
+        "commits": 1,
+        "lines": 40,
+        "path": ".claude/agents/treatment/coverage-auditor.md"
+      },
+      {
+        "commits": 1,
+        "lines": 41,
+        "path": ".claude/agents/treatment/deployment-verifier.md"
+      },
+      {
+        "commits": 1,
+        "lines": 40,
+        "path": ".claude/agents/treatment/docs-architect.md"
+      },
+      {
+        "commits": 1,
+        "lines": 40,
+        "path": ".claude/agents/treatment/metadata-curator.md"
+      },
+      {
+        "commits": 1,
+        "lines": 43,
+        "path": ".claude/agents/treatment/release-engineer.md"
+      },
+      {
+        "commits": 1,
+        "lines": 40,
+        "path": ".claude/agents/treatment/repo-researcher.md"
+      },
+      {
+        "commits": 1,
+        "lines": 38,
+        "path": ".claude/agents/treatment/repo-translator.md"
+      },
+      {
+        "commits": 1,
+        "lines": 45,
+        "path": ".claude/context/brand-rules.md"
+      },
+      {
+        "commits": 1,
+        "lines": 56,
+        "path": ".claude/context/current-priorities.md"
+      },
+      {
+        "commits": 1,
+        "lines": 42,
+        "path": ".claude/context/product-brief.md"
+      },
+      {
+        "commits": 1,
+        "lines": 115,
+        "path": ".claude/context/repo-map.md"
+      },
+      {
+        "commits": 1,
+        "lines": 39,
+        "path": ".claude/examples/feature-packet.md"
+      },
+      {
+        "commits": 1,
+        "lines": 39,
+        "path": ".claude/examples/identity-packet.md"
+      },
+      {
+        "commits": 1,
+        "lines": 39,
+        "path": ".claude/examples/integration-packet.md"
+      },
+      {
+        "commits": 1,
+        "lines": 67,
+        "path": ".claude/handbook.md"
+      },
+      {
+        "commits": 1,
+        "lines": 17,
+        "path": ".claude/launch.json"
+      },
+      {
+        "commits": 1,
+        "lines": 77,
+        "path": ".claude/packets/2026-03-24-not-provided.md"
+      },
+      {
+        "commits": 1,
+        "lines": 32,
+        "path": ".claude/packets/2026-03-24-not-provided.verdict.md"
+      },
+      {
+        "commits": 1,
+        "lines": 70,
+        "path": ".claude/packets/CMDUI-001-raw-play-integrity-guard.md"
+      },
+      {
+        "commits": 1,
+        "lines": 73,
+        "path": ".claude/packets/CMDUI-001-raw-play-integrity-guard.verdict.md"
+      },
+      {
+        "commits": 1,
+        "lines": 15,
+        "path": ".claude/policy/done-definition.md"
+      },
+      {
+        "commits": 1,
+        "lines": 20,
+        "path": ".claude/policy/escalation-rules.md"
+      },
+      {
+        "commits": 1,
+        "lines": 199,
+        "path": ".claude/policy/routing-rules.md"
+      },
+      {
+        "commits": 1,
+        "lines": 134,
+        "path": ".claude/policy/tool-permissions.md"
+      },
+      {
+        "commits": 1,
+        "lines": 52,
+        "path": ".claude/schemas/handoff.md"
+      },
+      {
+        "commits": 1,
+        "lines": 26,
+        "path": ".claude/schemas/review-verdict.md"
+      },
+      {
+        "commits": 1,
+        "lines": 44,
+        "path": ".claude/schemas/task-packet.md"
+      },
+      {
+        "commits": 1,
+        "lines": 18,
+        "path": ".claude/workflows/fix-bug.md"
+      },
+      {
+        "commits": 1,
+        "lines": 176,
+        "path": ".claude/workflows/full-treatment.md"
+      },
+      {
+        "commits": 1,
+        "lines": 70,
+        "path": ".claude/workflows/harden-raw-play.md"
+      },
+      {
+        "commits": 1,
+        "lines": 15,
+        "path": ".claude/workflows/launch-update.md"
+      },
+      {
+        "commits": 1,
+        "lines": 22,
+        "path": ".claude/workflows/ship-feature.md"
+      },
+      {
+        "commits": 16,
+        "lines": 297,
         "path": ".github/workflows/ci.yml"
       },
       {
-        "commits": 4,
-        "lines": 38,
+        "commits": 5,
+        "lines": 88,
         "path": ".github/workflows/pages.yml"
       },
       {
         "commits": 8,
-        "lines": 144,
+        "lines": 190,
         "path": ".github/workflows/release-desktop.yml"
       },
       {
-        "commits": 3,
-        "lines": 6,
+        "commits": 1,
+        "lines": 57,
+        "path": ".github/workflows/scorecard.yml"
+      },
+      {
+        "commits": 4,
+        "lines": 16,
         "path": ".gitignore"
       },
       {
@@ -326,53 +639,63 @@
         "path": "1.0.2}/mcp-tool-shop.CommandUI.yaml"
       },
       {
-        "commits": 4,
-        "lines": 50,
+        "commits": 5,
+        "lines": 84,
         "path": "CHANGELOG.md"
       },
       {
-        "commits": 3,
-        "lines": 23,
+        "commits": 4,
+        "lines": 5920,
         "path": "Cargo.lock"
       },
       {
-        "commits": 3,
-        "lines": 149,
+        "commits": 1,
+        "lines": 9,
+        "path": "Cargo.toml"
+      },
+      {
+        "commits": 1,
+        "lines": 21,
+        "path": "LICENSE"
+      },
+      {
+        "commits": 4,
+        "lines": 214,
         "path": "README.es.md"
       },
       {
-        "commits": 3,
-        "lines": 153,
+        "commits": 4,
+        "lines": 218,
         "path": "README.fr.md"
       },
       {
-        "commits": 3,
-        "lines": 157,
+        "commits": 4,
+        "lines": 222,
         "path": "README.hi.md"
       },
       {
-        "commits": 3,
-        "lines": 153,
+        "commits": 4,
+        "lines": 218,
         "path": "README.it.md"
       },
       {
-        "commits": 3,
-        "lines": 167,
+        "commits": 4,
+        "lines": 232,
         "path": "README.ja.md"
       },
       {
-        "commits": 6,
-        "lines": 178,
+        "commits": 7,
+        "lines": 268,
         "path": "README.md"
       },
       {
-        "commits": 3,
-        "lines": 147,
+        "commits": 4,
+        "lines": 212,
         "path": "README.pt-BR.md"
       },
       {
-        "commits": 3,
-        "lines": 167,
+        "commits": 4,
+        "lines": 232,
         "path": "README.zh.md"
       },
       {
@@ -381,8 +704,8 @@
         "path": "SCORECARD.md"
       },
       {
-        "commits": 1,
-        "lines": 2,
+        "commits": 2,
+        "lines": 37,
         "path": "SECURITY.md"
       },
       {
@@ -391,38 +714,43 @@
         "path": "SHIP_GATE.md"
       },
       {
-        "commits": 6,
-        "lines": 93,
+        "commits": 1,
+        "lines": 21,
+        "path": "apps/console/Cargo.toml"
+      },
+      {
+        "commits": 7,
+        "lines": 225,
         "path": "apps/console/README.md"
       },
       {
-        "commits": 11,
-        "lines": 1101,
+        "commits": 12,
+        "lines": 1550,
         "path": "apps/console/src/app.rs"
       },
       {
-        "commits": 1,
-        "lines": 28,
+        "commits": 2,
+        "lines": 56,
         "path": "apps/console/src/event_sink.rs"
       },
       {
-        "commits": 8,
-        "lines": 1716,
+        "commits": 9,
+        "lines": 2179,
         "path": "apps/console/src/input.rs"
       },
       {
-        "commits": 1,
-        "lines": 15,
+        "commits": 2,
+        "lines": 46,
         "path": "apps/console/src/main.rs"
       },
       {
-        "commits": 10,
-        "lines": 1235,
+        "commits": 11,
+        "lines": 2132,
         "path": "apps/console/src/model.rs"
       },
       {
-        "commits": 3,
-        "lines": 76,
+        "commits": 4,
+        "lines": 147,
         "path": "apps/console/src/planner.rs"
       },
       {
@@ -431,8 +759,8 @@
         "path": "apps/console/src/stderr_guard.rs"
       },
       {
-        "commits": 10,
-        "lines": 1593,
+        "commits": 11,
+        "lines": 2208,
         "path": "apps/console/src/ui.rs"
       },
       {
@@ -441,8 +769,13 @@
         "path": "apps/desktop/e2e/large-text.browser.ts"
       },
       {
-        "commits": 5,
-        "lines": 18,
+        "commits": 1,
+        "lines": 12,
+        "path": "apps/desktop/index.html"
+      },
+      {
+        "commits": 6,
+        "lines": 57,
         "path": "apps/desktop/package.json"
       },
       {
@@ -451,13 +784,18 @@
         "path": "apps/desktop/playwright.config.ts"
       },
       {
-        "commits": 3,
-        "lines": 7,
+        "commits": 1,
+        "lines": 5556,
+        "path": "apps/desktop/src-tauri/Cargo.lock"
+      },
+      {
+        "commits": 4,
+        "lines": 27,
         "path": "apps/desktop/src-tauri/Cargo.toml"
       },
       {
-        "commits": 3,
-        "lines": 195,
+        "commits": 4,
+        "lines": 198,
         "path": "apps/desktop/src-tauri/build.rs"
       },
       {
@@ -466,47 +804,47 @@
         "path": "apps/desktop/src-tauri/capabilities/main-window.json"
       },
       {
-        "commits": 2,
-        "lines": 4,
+        "commits": 3,
+        "lines": 5,
         "path": "apps/desktop/src-tauri/gen/schemas/acl-manifests.json"
       },
       {
-        "commits": 3,
-        "lines": 6,
+        "commits": 4,
+        "lines": 7,
         "path": "apps/desktop/src-tauri/gen/schemas/capabilities.json"
       },
       {
-        "commits": 2,
-        "lines": 300,
+        "commits": 3,
+        "lines": 2544,
         "path": "apps/desktop/src-tauri/gen/schemas/desktop-schema.json"
       },
       {
-        "commits": 2,
-        "lines": 300,
+        "commits": 3,
+        "lines": 2544,
         "path": "apps/desktop/src-tauri/gen/schemas/windows-schema.json"
       },
       {
-        "commits": 2,
+        "commits": 3,
         "lines": 0,
         "path": "apps/desktop/src-tauri/icons/128x128.png"
       },
       {
-        "commits": 2,
+        "commits": 3,
         "lines": 0,
         "path": "apps/desktop/src-tauri/icons/128x128@2x.png"
       },
       {
-        "commits": 2,
+        "commits": 3,
         "lines": 0,
         "path": "apps/desktop/src-tauri/icons/32x32.png"
       },
       {
-        "commits": 2,
+        "commits": 3,
         "lines": 0,
         "path": "apps/desktop/src-tauri/icons/icon.icns"
       },
       {
-        "commits": 2,
+        "commits": 3,
         "lines": 0,
         "path": "apps/desktop/src-tauri/icons/icon.ico"
       },
@@ -636,8 +974,8 @@
         "path": "apps/desktop/src-tauri/permissions/autogenerated/workflow_list.toml"
       },
       {
-        "commits": 1,
-        "lines": 14,
+        "commits": 2,
+        "lines": 133,
         "path": "apps/desktop/src-tauri/src/commands/history.rs"
       },
       {
@@ -646,53 +984,73 @@
         "path": "apps/desktop/src-tauri/src/commands/ipc_tests.rs"
       },
       {
-        "commits": 2,
-        "lines": 70,
+        "commits": 3,
+        "lines": 214,
         "path": "apps/desktop/src-tauri/src/commands/memory.rs"
+      },
+      {
+        "commits": 2,
+        "lines": 21,
+        "path": "apps/desktop/src-tauri/src/commands/mod.rs"
+      },
+      {
+        "commits": 2,
+        "lines": 243,
+        "path": "apps/desktop/src-tauri/src/commands/planner.rs"
+      },
+      {
+        "commits": 4,
+        "lines": 155,
+        "path": "apps/desktop/src-tauri/src/commands/session.rs"
+      },
+      {
+        "commits": 2,
+        "lines": 59,
+        "path": "apps/desktop/src-tauri/src/commands/settings.rs"
+      },
+      {
+        "commits": 3,
+        "lines": 213,
+        "path": "apps/desktop/src-tauri/src/commands/terminal.rs"
+      },
+      {
+        "commits": 2,
+        "lines": 83,
+        "path": "apps/desktop/src-tauri/src/commands/workflow.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "apps/desktop/src-tauri/src/db/mod.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "apps/desktop/src-tauri/src/db/schema.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "apps/desktop/src-tauri/src/db/sqlite.rs"
       },
       {
         "commits": 1,
         "lines": 3,
-        "path": "apps/desktop/src-tauri/src/commands/mod.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 71,
-        "path": "apps/desktop/src-tauri/src/commands/planner.rs"
+        "path": "apps/desktop/src-tauri/src/events/mod.rs"
       },
       {
         "commits": 3,
-        "lines": 24,
-        "path": "apps/desktop/src-tauri/src/commands/session.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 10,
-        "path": "apps/desktop/src-tauri/src/commands/settings.rs"
-      },
-      {
-        "commits": 2,
-        "lines": 67,
-        "path": "apps/desktop/src-tauri/src/commands/terminal.rs"
-      },
-      {
-        "commits": 1,
-        "lines": 12,
-        "path": "apps/desktop/src-tauri/src/commands/workflow.rs"
-      },
-      {
-        "commits": 2,
-        "lines": 109,
+        "lines": 155,
         "path": "apps/desktop/src-tauri/src/events/tauri_sink.rs"
       },
       {
-        "commits": 1,
-        "lines": 1,
+        "commits": 2,
+        "lines": 8,
         "path": "apps/desktop/src-tauri/src/lib.rs"
       },
       {
-        "commits": 3,
-        "lines": 23,
+        "commits": 4,
+        "lines": 92,
         "path": "apps/desktop/src-tauri/src/main.rs"
       },
       {
@@ -702,12 +1060,42 @@
       },
       {
         "commits": 1,
-        "lines": 14,
+        "lines": 3,
+        "path": "apps/desktop/src-tauri/src/ollama.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "apps/desktop/src-tauri/src/shell/mod.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "apps/desktop/src-tauri/src/shell/pty_manager.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "apps/desktop/src-tauri/src/shell/session_registry.rs"
+      },
+      {
+        "commits": 2,
+        "lines": 48,
         "path": "apps/desktop/src-tauri/src/state.rs"
       },
       {
-        "commits": 4,
-        "lines": 14,
+        "commits": 1,
+        "lines": 2,
+        "path": "apps/desktop/src-tauri/src/types/errors.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "apps/desktop/src-tauri/src/types/mod.rs"
+      },
+      {
+        "commits": 5,
+        "lines": 63,
         "path": "apps/desktop/src-tauri/tauri.conf.json"
       },
       {
@@ -736,8 +1124,8 @@
         "path": "apps/desktop/src/app/AppShell.test.tsx"
       },
       {
-        "commits": 12,
-        "lines": 3307,
+        "commits": 13,
+        "lines": 4771,
         "path": "apps/desktop/src/app/AppShell.tsx"
       },
       {
@@ -806,8 +1194,8 @@
         "path": "apps/desktop/src/components/CommandPalette.test.tsx"
       },
       {
-        "commits": 2,
-        "lines": 20,
+        "commits": 3,
+        "lines": 129,
         "path": "apps/desktop/src/components/CommandPalette.tsx"
       },
       {
@@ -821,8 +1209,8 @@
         "path": "apps/desktop/src/components/ErrorBoundary.test.tsx"
       },
       {
-        "commits": 1,
-        "lines": 39,
+        "commits": 2,
+        "lines": 105,
         "path": "apps/desktop/src/components/ErrorBoundary.tsx"
       },
       {
@@ -846,18 +1234,18 @@
         "path": "apps/desktop/src/components/HistoryDrawer.test.tsx"
       },
       {
-        "commits": 6,
-        "lines": 198,
+        "commits": 7,
+        "lines": 477,
         "path": "apps/desktop/src/components/HistoryDrawer.tsx"
       },
       {
-        "commits": 4,
-        "lines": 129,
+        "commits": 5,
+        "lines": 181,
         "path": "apps/desktop/src/components/InputComposer.test.tsx"
       },
       {
-        "commits": 5,
-        "lines": 78,
+        "commits": 6,
+        "lines": 203,
         "path": "apps/desktop/src/components/InputComposer.tsx"
       },
       {
@@ -866,8 +1254,8 @@
         "path": "apps/desktop/src/components/MemoryDrawer.test.tsx"
       },
       {
-        "commits": 3,
-        "lines": 49,
+        "commits": 4,
+        "lines": 96,
         "path": "apps/desktop/src/components/MemoryDrawer.tsx"
       },
       {
@@ -876,8 +1264,8 @@
         "path": "apps/desktop/src/components/MemorySuggestions.test.tsx"
       },
       {
-        "commits": 3,
-        "lines": 92,
+        "commits": 4,
+        "lines": 156,
         "path": "apps/desktop/src/components/MemorySuggestions.tsx"
       },
       {
@@ -891,13 +1279,13 @@
         "path": "apps/desktop/src/components/OutputView.tsx"
       },
       {
-        "commits": 3,
-        "lines": 270,
+        "commits": 4,
+        "lines": 324,
         "path": "apps/desktop/src/components/PlanPanel.test.tsx"
       },
       {
-        "commits": 3,
-        "lines": 422,
+        "commits": 4,
+        "lines": 564,
         "path": "apps/desktop/src/components/PlanPanel.tsx"
       },
       {
@@ -931,8 +1319,8 @@
         "path": "apps/desktop/src/components/SessionTabs.test.tsx"
       },
       {
-        "commits": 3,
-        "lines": 31,
+        "commits": 4,
+        "lines": 79,
         "path": "apps/desktop/src/components/SessionTabs.tsx"
       },
       {
@@ -941,8 +1329,8 @@
         "path": "apps/desktop/src/components/SettingsDrawer.test.tsx"
       },
       {
-        "commits": 1,
-        "lines": 145,
+        "commits": 2,
+        "lines": 244,
         "path": "apps/desktop/src/components/SettingsDrawer.tsx"
       },
       {
@@ -951,8 +1339,8 @@
         "path": "apps/desktop/src/components/TerminalPane.test.tsx"
       },
       {
-        "commits": 5,
-        "lines": 202,
+        "commits": 6,
+        "lines": 356,
         "path": "apps/desktop/src/components/TerminalPane.tsx"
       },
       {
@@ -971,8 +1359,8 @@
         "path": "apps/desktop/src/components/WorkflowDrawer.test.tsx"
       },
       {
-        "commits": 2,
-        "lines": 100,
+        "commits": 3,
+        "lines": 326,
         "path": "apps/desktop/src/components/WorkflowDrawer.tsx"
       },
       {
@@ -981,8 +1369,8 @@
         "path": "apps/desktop/src/components/WorkflowEditor.test.tsx"
       },
       {
-        "commits": 2,
-        "lines": 67,
+        "commits": 3,
+        "lines": 220,
         "path": "apps/desktop/src/components/WorkflowEditor.tsx"
       },
       {
@@ -991,8 +1379,8 @@
         "path": "apps/desktop/src/components/WorkflowRunBanner.test.tsx"
       },
       {
-        "commits": 1,
-        "lines": 12,
+        "commits": 2,
+        "lines": 43,
         "path": "apps/desktop/src/components/WorkflowRunBanner.tsx"
       },
       {
@@ -1001,8 +1389,8 @@
         "path": "apps/desktop/src/features/clients.test.ts"
       },
       {
-        "commits": 1,
-        "lines": 7,
+        "commits": 2,
+        "lines": 55,
         "path": "apps/desktop/src/features/memory/memoryClient.ts"
       },
       {
@@ -1011,14 +1399,19 @@
         "path": "apps/desktop/src/features/persistence/persistenceClient.test.ts"
       },
       {
-        "commits": 1,
-        "lines": 15,
+        "commits": 2,
+        "lines": 84,
         "path": "apps/desktop/src/features/persistence/persistenceClient.ts"
       },
       {
-        "commits": 1,
-        "lines": 16,
+        "commits": 2,
+        "lines": 27,
         "path": "apps/desktop/src/features/planner/plannerClient.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 64,
+        "path": "apps/desktop/src/features/terminal/terminalClient.ts"
       },
       {
         "commits": 1,
@@ -1027,8 +1420,18 @@
       },
       {
         "commits": 1,
+        "lines": 58,
+        "path": "apps/desktop/src/features/terminal/terminalEvents.ts"
+      },
+      {
+        "commits": 1,
         "lines": 21,
         "path": "apps/desktop/src/hooks/useFocusZone.test.tsx"
+      },
+      {
+        "commits": 1,
+        "lines": 17,
+        "path": "apps/desktop/src/hooks/useFocusZone.ts"
       },
       {
         "commits": 1,
@@ -1036,14 +1439,19 @@
         "path": "apps/desktop/src/hooks/useShortcuts.test.tsx"
       },
       {
-        "commits": 1,
-        "lines": 3,
+        "commits": 2,
+        "lines": 31,
         "path": "apps/desktop/src/hooks/useShortcuts.ts"
       },
       {
         "commits": 1,
         "lines": 100,
         "path": "apps/desktop/src/lib/buildPlannerContext.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 54,
+        "path": "apps/desktop/src/lib/buildPlannerContext.ts"
       },
       {
         "commits": 1,
@@ -1121,8 +1529,8 @@
         "path": "apps/desktop/src/lib/mockBridge.test.ts"
       },
       {
-        "commits": 3,
-        "lines": 102,
+        "commits": 4,
+        "lines": 544,
         "path": "apps/desktop/src/lib/mockBridge.ts"
       },
       {
@@ -1176,13 +1584,13 @@
         "path": "apps/desktop/src/lib/scrollRegion.ts"
       },
       {
-        "commits": 4,
-        "lines": 182,
+        "commits": 5,
+        "lines": 346,
         "path": "apps/desktop/src/lib/shortcuts.test.ts"
       },
       {
-        "commits": 4,
-        "lines": 66,
+        "commits": 5,
+        "lines": 196,
         "path": "apps/desktop/src/lib/shortcuts.ts"
       },
       {
@@ -1191,8 +1599,8 @@
         "path": "apps/desktop/src/lib/tauriInvoke.test.ts"
       },
       {
-        "commits": 3,
-        "lines": 71,
+        "commits": 4,
+        "lines": 89,
         "path": "apps/desktop/src/lib/tauriInvoke.ts"
       },
       {
@@ -1222,12 +1630,17 @@
       },
       {
         "commits": 1,
+        "lines": 17,
+        "path": "apps/desktop/src/main.tsx"
+      },
+      {
+        "commits": 1,
         "lines": 114,
         "path": "apps/desktop/src/styles/contrast.test.ts"
       },
       {
-        "commits": 6,
-        "lines": 837,
+        "commits": 7,
+        "lines": 2025,
         "path": "apps/desktop/src/styles/globals.css"
       },
       {
@@ -1242,12 +1655,22 @@
       },
       {
         "commits": 1,
-        "lines": 11,
+        "lines": 1,
+        "path": "apps/desktop/src/test/setup.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 5,
+        "path": "apps/desktop/tsconfig.json"
+      },
+      {
+        "commits": 2,
+        "lines": 22,
         "path": "apps/desktop/vite.config.ts"
       },
       {
-        "commits": 15,
-        "lines": 487,
+        "commits": 12,
+        "lines": 396,
         "path": "atlas/README.md"
       },
       {
@@ -1256,18 +1679,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 15,
-        "lines": 2522,
+        "commits": 12,
+        "lines": 2298,
         "path": "atlas/page.json"
       },
       {
-        "commits": 15,
-        "lines": 8662,
+        "commits": 12,
+        "lines": 6886,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 15,
-        "lines": 11097,
+        "commits": 12,
+        "lines": 16304,
         "path": "atlas/structure.json"
       },
       {
@@ -1276,38 +1699,53 @@
         "path": "codecov.yml"
       },
       {
-        "commits": 2,
-        "lines": 159,
+        "commits": 1,
+        "lines": 14,
+        "path": "crates/runtime-core/Cargo.toml"
+      },
+      {
+        "commits": 3,
+        "lines": 231,
         "path": "crates/runtime-core/src/errors.rs"
       },
       {
-        "commits": 1,
-        "lines": 8,
+        "commits": 2,
+        "lines": 234,
         "path": "crates/runtime-core/src/events.rs"
       },
       {
-        "commits": 4,
-        "lines": 48,
+        "commits": 1,
+        "lines": 30,
+        "path": "crates/runtime-core/src/lib.rs"
+      },
+      {
+        "commits": 5,
+        "lines": 286,
         "path": "crates/runtime-core/src/parity.rs"
       },
       {
-        "commits": 15,
-        "lines": 4105,
+        "commits": 16,
+        "lines": 4227,
         "path": "crates/runtime-core/src/pty.rs"
       },
       {
-        "commits": 14,
-        "lines": 3919,
+        "commits": 1,
+        "lines": 2,
+        "path": "crates/runtime-core/src/services/mod.rs"
+      },
+      {
+        "commits": 15,
+        "lines": 4472,
         "path": "crates/runtime-core/src/services/session_service.rs"
       },
       {
-        "commits": 11,
-        "lines": 1692,
+        "commits": 12,
+        "lines": 2001,
         "path": "crates/runtime-core/src/services/terminal_service.rs"
       },
       {
-        "commits": 8,
-        "lines": 187,
+        "commits": 9,
+        "lines": 337,
         "path": "crates/runtime-core/src/session.rs"
       },
       {
@@ -1317,58 +1755,73 @@
       },
       {
         "commits": 1,
-        "lines": 21,
+        "lines": 11,
+        "path": "crates/runtime-persistence/Cargo.toml"
+      },
+      {
+        "commits": 2,
+        "lines": 27,
         "path": "crates/runtime-persistence/src/db.rs"
       },
       {
-        "commits": 2,
-        "lines": 200,
+        "commits": 3,
+        "lines": 324,
         "path": "crates/runtime-persistence/src/history.rs"
       },
       {
-        "commits": 3,
-        "lines": 274,
+        "commits": 1,
+        "lines": 6,
+        "path": "crates/runtime-persistence/src/lib.rs"
+      },
+      {
+        "commits": 4,
+        "lines": 455,
         "path": "crates/runtime-persistence/src/memory.rs"
       },
       {
-        "commits": 3,
-        "lines": 161,
+        "commits": 4,
+        "lines": 283,
         "path": "crates/runtime-persistence/src/schema.rs"
       },
       {
-        "commits": 5,
-        "lines": 386,
+        "commits": 6,
+        "lines": 478,
         "path": "crates/runtime-persistence/src/settings.rs"
       },
       {
-        "commits": 3,
-        "lines": 128,
+        "commits": 4,
+        "lines": 184,
         "path": "crates/runtime-persistence/src/workflow.rs"
       },
       {
-        "commits": 1,
-        "lines": 3,
+        "commits": 2,
+        "lines": 14,
         "path": "crates/runtime-planner/Cargo.toml"
       },
       {
-        "commits": 7,
-        "lines": 473,
+        "commits": 8,
+        "lines": 744,
         "path": "crates/runtime-planner/src/client.rs"
       },
       {
-        "commits": 2,
-        "lines": 200,
+        "commits": 3,
+        "lines": 225,
         "path": "crates/runtime-planner/src/lib.rs"
       },
       {
-        "commits": 2,
-        "lines": 164,
+        "commits": 3,
+        "lines": 297,
         "path": "crates/runtime-planner/src/mock.rs"
       },
       {
-        "commits": 1,
-        "lines": 2,
+        "commits": 2,
+        "lines": 278,
         "path": "crates/runtime-planner/src/parity.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 162,
+        "path": "crates/runtime-planner/src/prompt.rs"
       },
       {
         "commits": 1,
@@ -1376,59 +1829,94 @@
         "path": "crates/runtime-planner/src/status.rs"
       },
       {
-        "commits": 2,
-        "lines": 20,
+        "commits": 3,
+        "lines": 146,
         "path": "crates/runtime-planner/src/types.rs"
       },
       {
-        "commits": 6,
-        "lines": 882,
+        "commits": 7,
+        "lines": 1021,
         "path": "crates/runtime-planner/src/validate.rs"
       },
       {
         "commits": 1,
-        "lines": 1,
-        "path": "docs/handbook/SUMMARY.md"
-      },
-      {
-        "commits": 1,
-        "lines": 2,
-        "path": "docs/handbook/src/architecture/layers.md"
-      },
-      {
-        "commits": 1,
-        "lines": 2,
-        "path": "docs/handbook/src/architecture/persistence.md"
-      },
-      {
-        "commits": 1,
-        "lines": 25,
-        "path": "docs/handbook/src/architecture/planner-pipeline.md"
-      },
-      {
-        "commits": 3,
-        "lines": 30,
-        "path": "docs/handbook/src/architecture/terminal.md"
+        "lines": 43,
+        "path": "docs/dogfood-log.md"
       },
       {
         "commits": 2,
-        "lines": 17,
-        "path": "docs/handbook/src/intelligence/context-enrichment.md"
+        "lines": 49,
+        "path": "docs/handbook/SUMMARY.md"
+      },
+      {
+        "commits": 2,
+        "lines": 108,
+        "path": "docs/handbook/src/architecture/layers.md"
+      },
+      {
+        "commits": 2,
+        "lines": 60,
+        "path": "docs/handbook/src/architecture/persistence.md"
+      },
+      {
+        "commits": 2,
+        "lines": 133,
+        "path": "docs/handbook/src/architecture/planner-pipeline.md"
       },
       {
         "commits": 1,
-        "lines": 10,
-        "path": "docs/handbook/src/intelligence/memory-detectors.md"
+        "lines": 97,
+        "path": "docs/handbook/src/architecture/state-model.md"
+      },
+      {
+        "commits": 4,
+        "lines": 110,
+        "path": "docs/handbook/src/architecture/terminal.md"
       },
       {
         "commits": 1,
-        "lines": 10,
-        "path": "docs/handbook/src/intelligence/workflow-promotion.md"
+        "lines": 100,
+        "path": "docs/handbook/src/developer-guide/adding-a-feature.md"
+      },
+      {
+        "commits": 1,
+        "lines": 100,
+        "path": "docs/handbook/src/developer-guide/dev-setup.md"
+      },
+      {
+        "commits": 1,
+        "lines": 90,
+        "path": "docs/handbook/src/developer-guide/mock-bridge.md"
+      },
+      {
+        "commits": 1,
+        "lines": 69,
+        "path": "docs/handbook/src/developer-guide/testing.md"
       },
       {
         "commits": 3,
-        "lines": 20,
+        "lines": 110,
+        "path": "docs/handbook/src/intelligence/context-enrichment.md"
+      },
+      {
+        "commits": 2,
+        "lines": 79,
+        "path": "docs/handbook/src/intelligence/memory-detectors.md"
+      },
+      {
+        "commits": 2,
+        "lines": 72,
+        "path": "docs/handbook/src/intelligence/workflow-promotion.md"
+      },
+      {
+        "commits": 4,
+        "lines": 88,
         "path": "docs/handbook/src/operations/known-limitations.md"
+      },
+      {
+        "commits": 1,
+        "lines": 73,
+        "path": "docs/handbook/src/operations/release-checklist.md"
       },
       {
         "commits": 2,
@@ -1436,63 +1924,63 @@
         "path": "docs/handbook/src/orientation/accessibility.md"
       },
       {
-        "commits": 1,
-        "lines": 2,
+        "commits": 2,
+        "lines": 64,
         "path": "docs/handbook/src/orientation/core-concepts.md"
       },
       {
-        "commits": 1,
-        "lines": 69,
+        "commits": 2,
+        "lines": 138,
         "path": "docs/handbook/src/orientation/first-ten-minutes.md"
       },
       {
-        "commits": 1,
-        "lines": 49,
+        "commits": 2,
+        "lines": 89,
         "path": "docs/handbook/src/orientation/what-is-commandui.md"
       },
       {
-        "commits": 3,
-        "lines": 141,
+        "commits": 4,
+        "lines": 206,
         "path": "docs/handbook/src/product-behavior/keyboard-shortcuts.md"
       },
       {
-        "commits": 1,
-        "lines": 43,
+        "commits": 2,
+        "lines": 87,
         "path": "docs/handbook/src/product-behavior/modes.md"
       },
       {
-        "commits": 1,
-        "lines": 61,
+        "commits": 2,
+        "lines": 120,
         "path": "docs/handbook/src/product-behavior/risk-tiers.md"
       },
       {
-        "commits": 1,
-        "lines": 51,
+        "commits": 2,
+        "lines": 103,
         "path": "docs/handbook/src/product-behavior/settings.md"
       },
       {
-        "commits": 3,
-        "lines": 12,
+        "commits": 4,
+        "lines": 68,
         "path": "docs/handbook/src/user-guide/history.md"
       },
       {
-        "commits": 1,
-        "lines": 53,
+        "commits": 2,
+        "lines": 107,
         "path": "docs/handbook/src/user-guide/input-modes.md"
       },
       {
-        "commits": 1,
-        "lines": 26,
+        "commits": 2,
+        "lines": 103,
         "path": "docs/handbook/src/user-guide/memory.md"
       },
       {
-        "commits": 2,
-        "lines": 38,
+        "commits": 3,
+        "lines": 92,
         "path": "docs/handbook/src/user-guide/plan-review.md"
       },
       {
-        "commits": 2,
-        "lines": 85,
+        "commits": 3,
+        "lines": 160,
         "path": "docs/handbook/src/user-guide/workflows.md"
       },
       {
@@ -1506,24 +1994,64 @@
         "path": "docs/handoff-2026-10-04-ui-coverage.md"
       },
       {
-        "commits": 1,
-        "lines": 21,
+        "commits": 2,
+        "lines": 45,
         "path": "docs/product/desktop-packaging-checklist.md"
       },
       {
-        "commits": 3,
-        "lines": 27,
+        "commits": 1,
+        "lines": 51,
+        "path": "docs/product/developer-setup.md"
+      },
+      {
+        "commits": 1,
+        "lines": 18,
+        "path": "docs/product/icon-spec.md"
+      },
+      {
+        "commits": 4,
+        "lines": 66,
         "path": "docs/product/known-limitations.md"
       },
       {
-        "commits": 2,
-        "lines": 14,
+        "commits": 1,
+        "lines": 20,
+        "path": "docs/product/release-checklist.md"
+      },
+      {
+        "commits": 3,
+        "lines": 31,
         "path": "docs/product/windows-notes.md"
       },
       {
         "commits": 1,
-        "lines": 19,
+        "lines": 111,
+        "path": "docs/specs/parity-law.md"
+      },
+      {
+        "commits": 1,
+        "lines": 91,
+        "path": "docs/specs/play-law.md"
+      },
+      {
+        "commits": 1,
+        "lines": 143,
+        "path": "docs/specs/raw-play-mode.md"
+      },
+      {
+        "commits": 2,
+        "lines": 66,
         "path": "docs/specs/smoke-test-checklist.md"
+      },
+      {
+        "commits": 1,
+        "lines": 205,
+        "path": "docs/specs/tui-extraction-worksheet.md"
+      },
+      {
+        "commits": 1,
+        "lines": 230,
+        "path": "docs/specs/tui-spine.md"
       },
       {
         "commits": 2,
@@ -1531,34 +2059,84 @@
         "path": "docs/store-listing.md"
       },
       {
-        "commits": 6,
-        "lines": 25,
+        "commits": 7,
+        "lines": 44,
         "path": "package.json"
       },
       {
-        "commits": 2,
-        "lines": 6,
+        "commits": 3,
+        "lines": 25,
         "path": "packages/api-contract/package.json"
       },
       {
-        "commits": 4,
-        "lines": 84,
+        "commits": 5,
+        "lines": 122,
         "path": "packages/api-contract/src/contracts.test.ts"
       },
       {
-        "commits": 1,
-        "lines": 5,
+        "commits": 2,
+        "lines": 18,
         "path": "packages/api-contract/src/errors.ts"
       },
       {
-        "commits": 3,
-        "lines": 14,
+        "commits": 4,
+        "lines": 64,
         "path": "packages/api-contract/src/events.ts"
       },
       {
         "commits": 1,
-        "lines": 25,
+        "lines": 31,
+        "path": "packages/api-contract/src/history.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 11,
+        "path": "packages/api-contract/src/index.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 47,
+        "path": "packages/api-contract/src/memory.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 23,
+        "path": "packages/api-contract/src/persistence.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 15,
+        "path": "packages/api-contract/src/plan-store.ts"
+      },
+      {
+        "commits": 2,
+        "lines": 61,
         "path": "packages/api-contract/src/planner.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 36,
+        "path": "packages/api-contract/src/session.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 13,
+        "path": "packages/api-contract/src/settings.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 68,
+        "path": "packages/api-contract/src/terminal.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 21,
+        "path": "packages/api-contract/src/workflow.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 4,
+        "path": "packages/api-contract/tsconfig.json"
       },
       {
         "commits": 2,
@@ -1566,33 +2144,53 @@
         "path": "packages/api-contract/vitest.config.ts"
       },
       {
-        "commits": 2,
-        "lines": 6,
+        "commits": 3,
+        "lines": 22,
         "path": "packages/domain/package.json"
       },
       {
-        "commits": 3,
-        "lines": 164,
+        "commits": 1,
+        "lines": 18,
+        "path": "packages/domain/src/history.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 7,
+        "path": "packages/domain/src/index.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 38,
+        "path": "packages/domain/src/memory.ts"
+      },
+      {
+        "commits": 4,
+        "lines": 525,
         "path": "packages/domain/src/memoryDetectors.test.ts"
       },
       {
-        "commits": 3,
-        "lines": 64,
+        "commits": 4,
+        "lines": 377,
         "path": "packages/domain/src/memoryDetectors.ts"
       },
       {
         "commits": 1,
-        "lines": 2,
+        "lines": 28,
+        "path": "packages/domain/src/plan.ts"
+      },
+      {
+        "commits": 2,
+        "lines": 11,
         "path": "packages/domain/src/session.ts"
       },
       {
-        "commits": 1,
-        "lines": 11,
+        "commits": 2,
+        "lines": 23,
         "path": "packages/domain/src/settings.ts"
       },
       {
-        "commits": 1,
-        "lines": 51,
+        "commits": 2,
+        "lines": 92,
         "path": "packages/domain/src/workflow.ts"
       },
       {
@@ -1601,24 +2199,49 @@
         "path": "packages/domain/src/workflowPersist.test.ts"
       },
       {
-        "commits": 2,
-        "lines": 6,
+        "commits": 1,
+        "lines": 4,
+        "path": "packages/domain/tsconfig.json"
+      },
+      {
+        "commits": 3,
+        "lines": 26,
         "path": "packages/state/package.json"
       },
       {
-        "commits": 4,
-        "lines": 301,
+        "commits": 5,
+        "lines": 553,
         "path": "packages/state/src/index.test.ts"
       },
       {
-        "commits": 2,
-        "lines": 26,
+        "commits": 3,
+        "lines": 326,
         "path": "packages/state/src/index.ts"
       },
       {
-        "commits": 2,
-        "lines": 6,
+        "commits": 1,
+        "lines": 22,
+        "path": "packages/state/src/memorySelectors.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 4,
+        "path": "packages/state/tsconfig.json"
+      },
+      {
+        "commits": 3,
+        "lines": 22,
         "path": "packages/ui/package.json"
+      },
+      {
+        "commits": 1,
+        "lines": 1,
+        "path": "packages/ui/src/index.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 4,
+        "path": "packages/ui/tsconfig.json"
       },
       {
         "commits": 1,
@@ -1851,29 +2474,34 @@
         "path": "packaging/pack-msix.ps1"
       },
       {
-        "commits": 6,
-        "lines": 1742,
+        "commits": 7,
+        "lines": 3919,
         "path": "pnpm-lock.yaml"
       },
       {
-        "commits": 4,
-        "lines": 22,
+        "commits": 5,
+        "lines": 25,
         "path": "pnpm-workspace.yaml"
       },
       {
         "commits": 1,
-        "lines": 2,
+        "lines": 26,
         "path": "site/astro.config.mjs"
       },
       {
-        "commits": 4,
-        "lines": 7858,
+        "commits": 2,
+        "lines": 8050,
         "path": "site/package-lock.json"
       },
       {
         "commits": 1,
-        "lines": 6,
+        "lines": 18,
         "path": "site/package.json"
+      },
+      {
+        "commits": 1,
+        "lines": 7,
+        "path": "site/src/content.config.ts"
       },
       {
         "commits": 2,
@@ -1881,124 +2509,194 @@
         "path": "site/src/content/docs/handbook/accessibility.md"
       },
       {
-        "commits": 2,
-        "lines": 106,
+        "commits": 3,
+        "lines": 215,
         "path": "site/src/content/docs/handbook/beginners.md"
       },
       {
-        "commits": 1,
-        "lines": 2,
+        "commits": 2,
+        "lines": 69,
         "path": "site/src/content/docs/handbook/core-concepts.md"
       },
       {
         "commits": 1,
-        "lines": 71,
+        "lines": 105,
+        "path": "site/src/content/docs/handbook/developer-guide/adding-a-feature.md"
+      },
+      {
+        "commits": 1,
+        "lines": 105,
+        "path": "site/src/content/docs/handbook/developer-guide/dev-setup.md"
+      },
+      {
+        "commits": 1,
+        "lines": 95,
+        "path": "site/src/content/docs/handbook/developer-guide/mock-bridge.md"
+      },
+      {
+        "commits": 1,
+        "lines": 74,
+        "path": "site/src/content/docs/handbook/developer-guide/testing.md"
+      },
+      {
+        "commits": 2,
+        "lines": 145,
         "path": "site/src/content/docs/handbook/first-ten-minutes.md"
       },
       {
-        "commits": 3,
-        "lines": 12,
+        "commits": 4,
+        "lines": 73,
         "path": "site/src/content/docs/handbook/history.md"
       },
       {
-        "commits": 1,
-        "lines": 2,
+        "commits": 2,
+        "lines": 20,
         "path": "site/src/content/docs/handbook/index.md"
       },
       {
-        "commits": 1,
-        "lines": 55,
+        "commits": 2,
+        "lines": 114,
         "path": "site/src/content/docs/handbook/input-modes.md"
       },
       {
-        "commits": 2,
-        "lines": 17,
+        "commits": 3,
+        "lines": 115,
         "path": "site/src/content/docs/handbook/intelligence/context-enrichment.md"
       },
       {
-        "commits": 1,
-        "lines": 10,
+        "commits": 2,
+        "lines": 84,
         "path": "site/src/content/docs/handbook/intelligence/memory-detectors.md"
       },
       {
-        "commits": 1,
-        "lines": 10,
+        "commits": 2,
+        "lines": 77,
         "path": "site/src/content/docs/handbook/intelligence/workflow-promotion.md"
       },
       {
-        "commits": 1,
-        "lines": 97,
+        "commits": 2,
+        "lines": 167,
         "path": "site/src/content/docs/handbook/keyboard-shortcuts.md"
       },
       {
-        "commits": 1,
-        "lines": 2,
+        "commits": 2,
+        "lines": 113,
         "path": "site/src/content/docs/handbook/layers.md"
       },
       {
-        "commits": 1,
-        "lines": 26,
+        "commits": 2,
+        "lines": 108,
         "path": "site/src/content/docs/handbook/memory.md"
       },
       {
-        "commits": 1,
-        "lines": 45,
+        "commits": 2,
+        "lines": 94,
         "path": "site/src/content/docs/handbook/modes.md"
       },
       {
-        "commits": 2,
-        "lines": 16,
+        "commits": 3,
+        "lines": 89,
         "path": "site/src/content/docs/handbook/operations/known-limitations.md"
       },
       {
-        "commits": 1,
-        "lines": 1,
+        "commits": 2,
+        "lines": 79,
         "path": "site/src/content/docs/handbook/operations/release-checklist.md"
       },
       {
-        "commits": 1,
-        "lines": 2,
+        "commits": 2,
+        "lines": 65,
         "path": "site/src/content/docs/handbook/persistence.md"
       },
       {
-        "commits": 1,
-        "lines": 19,
+        "commits": 2,
+        "lines": 78,
         "path": "site/src/content/docs/handbook/plan-review.md"
       },
       {
-        "commits": 1,
-        "lines": 25,
+        "commits": 2,
+        "lines": 138,
         "path": "site/src/content/docs/handbook/planner-pipeline.md"
       },
       {
-        "commits": 1,
-        "lines": 63,
+        "commits": 2,
+        "lines": 127,
         "path": "site/src/content/docs/handbook/risk-tiers.md"
       },
       {
-        "commits": 1,
-        "lines": 53,
+        "commits": 2,
+        "lines": 110,
         "path": "site/src/content/docs/handbook/settings.md"
       },
       {
         "commits": 1,
-        "lines": 51,
-        "path": "site/src/content/docs/handbook/what-is-commandui.md"
+        "lines": 102,
+        "path": "site/src/content/docs/handbook/state-model.md"
+      },
+      {
+        "commits": 1,
+        "lines": 85,
+        "path": "site/src/content/docs/handbook/terminal.md"
       },
       {
         "commits": 2,
-        "lines": 87,
+        "lines": 96,
+        "path": "site/src/content/docs/handbook/what-is-commandui.md"
+      },
+      {
+        "commits": 3,
+        "lines": 167,
         "path": "site/src/content/docs/handbook/workflows.md"
       },
       {
-        "commits": 4,
-        "lines": 104,
+        "commits": 1,
+        "lines": 33,
+        "path": "site/src/pages/index.astro"
+      },
+      {
+        "commits": 1,
+        "lines": 73,
+        "path": "site/src/pages/privacy.astro"
+      },
+      {
+        "commits": 5,
+        "lines": 225,
         "path": "site/src/site-config.ts"
       },
       {
         "commits": 1,
         "lines": 3,
+        "path": "site/src/styles/global.css"
+      },
+      {
+        "commits": 1,
+        "lines": 9,
+        "path": "site/src/styles/starlight-custom.css"
+      },
+      {
+        "commits": 1,
+        "lines": 5,
+        "path": "site/tsconfig.json"
+      },
+      {
+        "commits": 1,
+        "lines": 21,
+        "path": "tsconfig.base.json"
+      },
+      {
+        "commits": 2,
+        "lines": 14,
         "path": "winget/manifests/m/mcp-tool-shop/CommandUI/1.0.0/mcp-tool-shop.CommandUI.installer.yaml"
+      },
+      {
+        "commits": 1,
+        "lines": 24,
+        "path": "winget/manifests/m/mcp-tool-shop/CommandUI/1.0.0/mcp-tool-shop.CommandUI.locale.en-US.yaml"
+      },
+      {
+        "commits": 1,
+        "lines": 6,
+        "path": "winget/manifests/m/mcp-tool-shop/CommandUI/1.0.0/mcp-tool-shop.CommandUI.yaml"
       }
     ]
   },
@@ -2006,9 +2704,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2026-12-05T18:45:11.721Z",
+  "generatedAt": "2026-12-07T22:33:39.429Z",
   "generatedFrom": {
-    "commit": "9ec0aa69c0031ac59d477ec47b74f60e2edab041"
+    "commit": "be282ca3ff94b1cf35be6a5a20bcb0fafe520f5e"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -2071,43 +2769,43 @@
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 12,
-      "shared": 12,
+      "either": 10,
+      "shared": 10,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 12,
-      "shared": 12,
+      "either": 10,
+      "shared": 10,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 12,
-      "shared": 12,
+      "either": 10,
+      "shared": 10,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 12,
-      "shared": 12,
+      "either": 10,
+      "shared": 10,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 12,
-      "shared": 12,
+      "either": 10,
+      "shared": 10,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 12,
-      "shared": 12,
+      "either": 10,
+      "shared": 10,
       "strength": 1
     },
     {
@@ -2191,16 +2889,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2026-12-05T13:40:16-05:00",
-    "inScopeFiles": 470,
+    "headDate": "2026-12-07T09:44:56-05:00",
+    "inScopeFiles": 481,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 77,
+    "qualifyingCommits": 73,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-08T18:40:16.000Z",
+    "since": "2026-06-10T14:44:56.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

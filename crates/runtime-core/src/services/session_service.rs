@@ -77,7 +77,7 @@ impl SessionService {
                 .to_string_lossy()
                 .to_string(),
         };
-        let now = chrono::Utc::now().to_rfc3339();
+        let now = crate::time::utc_now_rfc3339();
         let nonce = new_marker_nonce();
         let Some(prompt_cmd) = bootstrap_prompt(&shell, &nonce) else {
             eprintln!("[session] refused unsupported shell: {shell}");
@@ -251,7 +251,7 @@ impl SessionService {
             record.command_sent_at = None;
             record.pending_execution_id.take()
         };
-        let now = chrono::Utc::now().to_rfc3339();
+        let now = crate::time::utc_now_rfc3339();
         sink.emit(RuntimeEvent::TerminalLine(TerminalLineEvent {
             id: uuid::Uuid::new_v4().to_string(),
             session_id: session_id.to_string(),
@@ -343,7 +343,7 @@ impl SessionService {
             execution_id,
             kind: "stdout".to_string(),
             text,
-            timestamp: chrono::Utc::now().to_rfc3339(),
+            timestamp: crate::time::utc_now_rfc3339(),
         }));
     }
 
@@ -581,7 +581,7 @@ impl SessionService {
                 execution_id: exec_id,
                 session_id: session_id.to_string(),
                 exit_code: applied.exit_code,
-                finished_at: chrono::Utc::now().to_rfc3339(),
+                finished_at: crate::time::utc_now_rfc3339(),
                 status: status.to_string(),
                 exit_known: applied.exit_known,
                 reason: applied.reason,
@@ -593,7 +593,7 @@ impl SessionService {
                 SessionExecStateChangedEvent {
                     session_id: session_id.to_string(),
                     exec_state: SessionExecState::Ready.to_string(),
-                    changed_at: chrono::Utc::now().to_rfc3339(),
+                    changed_at: crate::time::utc_now_rfc3339(),
                 },
             ));
         }

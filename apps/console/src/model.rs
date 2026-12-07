@@ -148,6 +148,7 @@ impl SessionModel {
 
     /// A command the user typed by hand holds the foreground (ssh, vim, make).
     /// The runtime reports this as `userRunning`.
+    #[allow(dead_code)]
     pub fn has_user_command(&self) -> bool {
         self.exec_state == "userRunning"
     }
@@ -691,13 +692,13 @@ impl Model {
 
     /// Whether the active session can accept input.
     pub fn can_accept_input(&self) -> bool {
-        self.active_session().map_or(false, |s| s.can_accept_input())
+        self.active_session().is_some_and(|s| s.can_accept_input())
     }
 
     /// Whether the active session is ready.
     #[allow(dead_code)]
     pub fn is_ready(&self) -> bool {
-        self.active_session().map_or(false, |s| s.is_ready())
+        self.active_session().is_some_and(|s| s.is_ready())
     }
 
     /// Switch to next session. Clears unread on newly active session.
@@ -878,6 +879,7 @@ impl Model {
     }
 
     /// Whether a proposal exists and its owning session still exists.
+    #[allow(dead_code)]
     pub fn has_valid_proposal(&self) -> bool {
         if let Some(ref sid) = self.proposal_session_id {
             self.sessions.iter().any(|s| s.id == *sid)
@@ -888,13 +890,14 @@ impl Model {
 
     /// Whether switching sessions is allowed right now.
     /// Blocked during Review and RawPlay — must exit those modes first.
+    #[allow(dead_code)]
     pub fn can_switch_sessions(&self) -> bool {
         !matches!(self.input_mode, InputMode::Review | InputMode::RawPlay)
     }
 
     /// Whether the active session is still alive (exists and not Closed/Error).
     pub fn active_session_alive(&self) -> bool {
-        self.active_session().map_or(false, |s| {
+        self.active_session().is_some_and(|s| {
             matches!(s.session_state, SessionState::Booting | SessionState::Active)
         })
     }

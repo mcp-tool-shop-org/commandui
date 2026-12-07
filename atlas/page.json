@@ -10,6 +10,18 @@
   ],
   "breaks": [
     {
+      "doors": 6,
+      "importedBy": [
+        "console",
+        "desktop",
+        "fuzz"
+      ],
+      "importedByTests": [],
+      "kind": "part",
+      "name": "runtime-planner",
+      "partLabel": "runtime-planner"
+    },
+    {
       "doors": 2,
       "importedBy": [
         "api-contract",
@@ -35,13 +47,13 @@
     {
       "doors": 4,
       "importedBy": [
-        "console",
-        "desktop"
+        "desktop",
+        "fuzz"
       ],
       "importedByTests": [],
       "kind": "part",
-      "name": "runtime-planner",
-      "partLabel": "runtime-planner"
+      "name": "runtime-persistence",
+      "partLabel": "runtime-persistence"
     },
     {
       "doors": 2,
@@ -53,16 +65,6 @@
       "kind": "part",
       "name": "api-contract",
       "partLabel": "api-contract"
-    },
-    {
-      "doors": 3,
-      "importedBy": [
-        "desktop"
-      ],
-      "importedByTests": [],
-      "kind": "part",
-      "name": "runtime-persistence",
-      "partLabel": "runtime-persistence"
     },
     {
       "doors": 2,
@@ -83,36 +85,121 @@
       "partLabel": "desktop"
     },
     {
-      "doors": 2,
+      "doors": 3,
       "importedBy": [],
       "importedByTests": [],
       "kind": "part",
-      "name": "console",
-      "partLabel": "console"
+      "name": "fuzz",
+      "partLabel": "fuzz"
     }
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 13,
       "assigned": 0,
-      "changed": 11,
+      "changed": 38,
       "moved": 0,
-      "parts": 5,
-      "removed": 0,
+      "parts": 9,
+      "removed": 2,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "import-added",
+        "sentence": "fuzz now imports runtime-persistence.",
+        "subjects": [
+          "fuzz",
+          "runtime-persistence"
+        ]
+      },
+      {
+        "kind": "import-added",
+        "sentence": "fuzz now imports runtime-planner.",
+        "subjects": [
+          "fuzz",
+          "runtime-planner"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "CI's push trigger now also names `fuzz/**` and `osv-scanner.toml`.",
+        "subjects": [
+          ".github/workflows/ci.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "CI now also runs crates/runtime-core/src/time.rs, crates/runtime-persistence/src/time.rs and packages/domain/src/fuzz.test.ts.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "crates/runtime-core/src/time.rs",
+          "crates/runtime-persistence/src/time.rs",
+          "packages/domain/src/fuzz.test.ts"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "CI now also checks apps/console/src/main.rs, apps/desktop/src-tauri/src/lib.rs, apps/desktop/src-tauri/src/main.rs and 1 more.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "apps/console/src/main.rs",
+          "apps/desktop/src-tauri/src/lib.rs",
+          "apps/desktop/src-tauri/src/main.rs",
+          "crates/runtime-persistence/src/lib.rs"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "And 6 more changes to doors.",
+        "subjects": []
+      },
+      {
+        "kind": "landing",
+        "sentence": "CHANGELOG.md is now read by .github/workflows/release-desktop.yml.",
+        "subjects": [
+          "CHANGELOG.md",
+          ".github/workflows/release-desktop.yml"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "crates/runtime-persistence/ is now also read by fuzz/Cargo.toml.",
+        "subjects": [
+          "crates/runtime-persistence/",
+          "fuzz/Cargo.toml"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "crates/runtime-planner/ is now also read by fuzz/Cargo.toml.",
+        "subjects": [
+          "crates/runtime-planner/",
+          "fuzz/Cargo.toml"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "And 3 more new writers and readers of places.",
+        "subjects": []
+      },
+      {
+        "kind": "part",
+        "sentence": "fuzz is a new part, drawn from `fuzz/**`.",
+        "subjects": [
+          "fuzz"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-11-12; 11 files changed content.",
+        "sentence": "13 files added, 2 removed and 38 changed content, across 9 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "76e63a6f321bade108afbe71dcf507d7a02b88ee",
-      "generatedAt": "2026-11-12T01:05:22.453Z"
+      "commit": "9ec0aa69c0031ac59d477ec47b74f60e2edab041",
+      "generatedAt": "2026-12-05T18:45:11.721Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [
     {
@@ -196,19 +283,23 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 6 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "9ec0aa69c0031ac59d477ec47b74f60e2edab041",
+  "commit": "be282ca3ff94b1cf35be6a5a20bcb0fafe520f5e",
   "defaultBranch": "main",
-  "derived": "16 parts, mostly TypeScript (141 files), Rust (58), CSS (3), Astro (2), JavaScript (2), PowerShell (2) and HTML (1). Work enters through 5 doors; the busiest is CI, which reaches 10 parts. It deploys a site to GitHub Pages. People install the commandui-desktop desktop app. commandui-console is a command built from apps/console (nothing ships it).",
+  "derived": "17 parts, mostly TypeScript (142 files), Rust (65), CSS (3), Astro (2), JavaScript (2), PowerShell (2) and HTML (1). Work enters through 9 doors; the busiest is CI, which reaches 10 parts. It deploys a site to GitHub Pages. People install the commandui-desktop desktop app. commandui-console, fuzz_persistence_io, fuzz_prompt_and_mock and fuzz_validate_plan are commands built from apps/console and fuzz (nothing ships them).",
   "doors": [
     {
       "checks": [
+        "apps/console/src/main.rs",
+        "apps/desktop/src-tauri/src/lib.rs",
+        "apps/desktop/src-tauri/src/main.rs",
+        "crates/runtime-persistence/src/lib.rs",
         "packages/api-contract/src/",
         "packages/domain/src/",
         "packages/state/src/",
         "packages/ui/src/"
       ],
-      "checksCount": 4,
-      "checksMore": 1,
+      "checksCount": 8,
+      "checksMore": 29,
       "file": ".github/workflows/ci.yml",
       "id": ".github/workflows/ci.yml",
       "landings": [
@@ -225,17 +316,17 @@
         {
           "boundary": "console",
           "depth": 0,
-          "files": 7
+          "files": 8
         },
         {
           "boundary": "desktop",
           "depth": 0,
-          "files": 125
+          "files": 137
         },
         {
           "boundary": "domain",
           "depth": 0,
-          "files": 10
+          "files": 11
         },
         {
           "boundary": "packaging",
@@ -245,17 +336,17 @@
         {
           "boundary": "runtime-core",
           "depth": 0,
-          "files": 10
+          "files": 11
         },
         {
           "boundary": "runtime-persistence",
           "depth": 0,
-          "files": 6
+          "files": 8
         },
         {
           "boundary": "runtime-planner",
           "depth": 0,
-          "files": 8
+          "files": 10
         },
         {
           "boundary": "state",
@@ -294,53 +385,42 @@
         "crates/runtime-core/src/services/session_service.rs",
         "crates/runtime-core/src/services/terminal_service.rs",
         "crates/runtime-core/src/session.rs",
+        "crates/runtime-core/src/time.rs",
         "crates/runtime-core/tests/",
         "crates/runtime-persistence/src/db.rs",
         "crates/runtime-persistence/src/history.rs",
         "crates/runtime-persistence/src/memory.rs",
         "crates/runtime-persistence/src/schema.rs",
         "crates/runtime-persistence/src/settings.rs",
+        "crates/runtime-persistence/src/time.rs",
         "crates/runtime-persistence/src/workflow.rs",
         "crates/runtime-planner/",
         "packages/api-contract/src/contracts.test.ts",
+        "packages/domain/src/fuzz.test.ts",
         "packages/domain/src/memoryDetectors.test.ts",
         "packages/domain/src/workflowPersist.test.ts",
         "packages/state/src/index.test.ts"
       ],
-      "runsCount": 37,
-      "runsMore": 149,
+      "runsCount": 40,
+      "runsMore": 154,
       "sends": [
         "uploads coverage to Codecov"
       ],
       "stages": [],
       "triggers": [
         "on a pull request",
-        "on a push to main touching 19 paths",
+        "on a push to main touching 21 paths",
         "or by hand"
       ]
     },
     {
-      "builds": [
+      "checks": [
+        "apps/desktop/src-tauri/src/lib.rs",
         "apps/desktop/src-tauri/src/main.rs"
       ],
-      "checks": [
-        "apps/desktop/src-tauri/src/lib.rs"
-      ],
-      "checksCount": 1,
+      "checksCount": 2,
       "checksMore": 0,
       "file": ".github/workflows/release-desktop.yml",
-      "held": [
-        {
-          "checks": [],
-          "checksMore": 0,
-          "lead": "on a release event",
-          "runs": [
-            "packaging/check-release-version.mjs"
-          ],
-          "runsMore": 0,
-          "when": "on a release event"
-        }
-      ],
       "id": ".github/workflows/release-desktop.yml",
       "landings": [
         "apps/desktop/src-tauri/gen/schemas/"
@@ -376,33 +456,34 @@
         {
           "boundary": "runtime-core",
           "depth": 2,
-          "files": 6
+          "files": 7
         },
         {
           "boundary": "runtime-persistence",
           "depth": 2,
-          "files": 6
+          "files": 7
         },
         {
           "boundary": "runtime-planner",
           "depth": 2,
-          "files": 8
+          "files": 9
         }
       ],
       "runs": [
+        "packaging/check-release-version.mjs",
         "packaging/pack-msix.ps1",
         "apps/desktop/src-tauri/build.rs",
         "apps/desktop/src/",
         "apps/desktop/vite.config.ts"
       ],
-      "runsCount": 4,
-      "runsMore": 1,
+      "runsCount": 5,
+      "runsMore": 110,
       "sends": [
-        "builds apps/desktop/src-tauri/src/main.rs into MSI and NSIS installers and an MSIX package, and uploads them to the release, on a release event"
+        "creates a GitHub release"
       ],
       "stages": [],
       "triggers": [
-        "when a release is published",
+        "when a tag matching `v*` is pushed",
         "or by hand"
       ]
     },
@@ -439,6 +520,29 @@
       ]
     },
     {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/scorecard.yml",
+      "id": ".github/workflows/scorecard.yml",
+      "landings": [],
+      "name": "OpenSSF Scorecard",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "uploads a SARIF report to code scanning"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a `branch_protection_rule` event",
+        "on a schedule (`37 9 * * 3`), Wednesday at 09:37 UTC",
+        "or by hand"
+      ]
+    },
+    {
       "app": "desktop",
       "checks": [],
       "checksCount": 0,
@@ -458,17 +562,17 @@
         {
           "boundary": "runtime-core",
           "depth": 2,
-          "files": 6
+          "files": 7
         },
         {
           "boundary": "runtime-persistence",
           "depth": 2,
-          "files": 6
+          "files": 7
         },
         {
           "boundary": "runtime-planner",
           "depth": 2,
-          "files": 8
+          "files": 9
         }
       ],
       "runs": [
@@ -500,12 +604,12 @@
         {
           "boundary": "runtime-core",
           "depth": 1,
-          "files": 5
+          "files": 6
         },
         {
           "boundary": "runtime-planner",
           "depth": 2,
-          "files": 8
+          "files": 9
         }
       ],
       "runs": [
@@ -517,26 +621,135 @@
       "stages": [],
       "triggers": [],
       "unshipped": true
+    },
+    {
+      "builtFrom": "fuzz",
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": "fuzz/Cargo.toml",
+      "id": "fuzz/Cargo.toml#fuzz_persistence_io",
+      "kind": "command",
+      "landings": [],
+      "name": "fuzz_persistence_io",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 1
+        },
+        {
+          "boundary": "runtime-persistence",
+          "depth": 1,
+          "files": 3
+        }
+      ],
+      "runs": [
+        "fuzz/fuzz_targets/fuzz_persistence_io.rs"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": [],
+      "unshipped": true
+    },
+    {
+      "builtFrom": "fuzz",
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": "fuzz/Cargo.toml",
+      "id": "fuzz/Cargo.toml#fuzz_prompt_and_mock",
+      "kind": "command",
+      "landings": [],
+      "name": "fuzz_prompt_and_mock",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 1
+        },
+        {
+          "boundary": "runtime-planner",
+          "depth": 1,
+          "files": 7
+        }
+      ],
+      "runs": [
+        "fuzz/fuzz_targets/fuzz_prompt_and_mock.rs"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": [],
+      "unshipped": true
+    },
+    {
+      "builtFrom": "fuzz",
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": "fuzz/Cargo.toml",
+      "id": "fuzz/Cargo.toml#fuzz_validate_plan",
+      "kind": "command",
+      "landings": [],
+      "name": "fuzz_validate_plan",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 1
+        },
+        {
+          "boundary": "runtime-planner",
+          "depth": 1,
+          "files": 2
+        }
+      ],
+      "runs": [
+        "fuzz/fuzz_targets/fuzz_validate_plan.rs"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": [],
+      "unshipped": true
     }
   ],
-  "duplicates": [],
-  "duplicatesLead": null,
+  "duplicates": [
+    {
+      "contract": true,
+      "files": [
+        "crates/runtime-core/src/time.rs",
+        "crates/runtime-persistence/src/time.rs",
+        "crates/runtime-planner/src/time.rs"
+      ],
+      "name": "utc_now_rfc3339",
+      "partLabels": [
+        "runtime-core",
+        "runtime-persistence",
+        "runtime-planner"
+      ],
+      "parts": [
+        "runtime-core",
+        "runtime-persistence",
+        "runtime-planner"
+      ]
+    }
+  ],
+  "duplicatesLead": "These are candidates from names and call order, not a judgement.",
   "duplicatesNote": [],
   "edges": [
     {
       "from": "api-contract",
       "fromTests": false,
       "to": "domain"
-    },
-    {
-      "from": "console",
-      "fromTests": false,
-      "to": "runtime-core"
-    },
-    {
-      "from": "console",
-      "fromTests": false,
-      "to": "runtime-planner"
     },
     {
       "from": "desktop",
@@ -569,6 +782,16 @@
       "to": "state"
     },
     {
+      "from": "fuzz",
+      "fromTests": false,
+      "to": "runtime-persistence"
+    },
+    {
+      "from": "fuzz",
+      "fromTests": false,
+      "to": "runtime-planner"
+    },
+    {
       "from": "state",
       "fromTests": false,
       "to": "api-contract"
@@ -588,12 +811,12 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-05T18:45:11.721Z",
+  "generatedAt": "2026-12-07T22:33:39.429Z",
   "limits": [
     "1 import could not be resolved: `apps/desktop/src/app/AppShell.honesty.test.tsx` imports `./AppShell.tsx?raw`, which is not in this repository.",
-    "2 writes and 3 reads use paths built at run time and are not named here.",
-    "2 writes and 1 read go to a path their caller passes, not to this repository.",
+    "2 writes and 2 reads use paths built at run time and are not named here.",
     "3 writes go to a temporary directory, not to this repository.",
+    "1 read goes to a path its caller passes, not to this repository.",
     "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
   ],
   "mainDoor": ".github/workflows/ci.yml",
@@ -605,6 +828,7 @@
     "desktop": "desktop",
     "docs": "docs",
     "domain": "domain",
+    "fuzz": "fuzz",
     "packaging": "packaging",
     "root": "the repository root",
     "runtime-core": "runtime-core",
@@ -615,7 +839,7 @@
     "ui": "ui",
     "winget": "winget"
   },
-  "parts": 16,
+  "parts": 17,
   "readers": [
     {
       "readers": [],
@@ -631,23 +855,22 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 94,
+  "testFiles": 99,
   "testedBy": {
     "api-contract": 21,
     "console": 7,
     "desktop": 57,
-    "domain": 20,
-    "runtime-core": 9,
-    "runtime-persistence": 6,
-    "runtime-planner": 8,
+    "domain": 21,
+    "runtime-core": 10,
+    "runtime-persistence": 7,
+    "runtime-planner": 10,
     "state": 15,
     "ui": 0
   },
   "testedCodeParts": 9,
   "testedInside": [
     "console",
-    "runtime-persistence",
-    "runtime-planner"
+    "runtime-persistence"
   ],
   "unnamedWrites": 2,
   "unread": [
@@ -669,8 +892,7 @@
   ],
   "untestedNote": [
     "console is tested only by the unit tests in its own files.",
-    "runtime-persistence is tested only by the unit tests in its own files.",
-    "runtime-planner is tested only by the unit tests in its own files."
+    "runtime-persistence is tested only by the unit tests in its own files."
   ],
   "written": 1
 }

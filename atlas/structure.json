@@ -260,16 +260,24 @@
       "externals": 0,
       "files": [
         {
-          "hash": "bce94987fd65a817a0124d70b73ccee29a6e889fdf97897f3a698274ab7979bb",
+          "hash": "f1b1957da45db9e9eda9b2c44cdc447d7a4a96d3fab0f72bc3758d6be5fd5b4d",
+          "path": ".github/dependabot.yml"
+        },
+        {
+          "hash": "e0ee90f44cd4a402ee73e21158d1ff2f9bb0fe74ed60e7649d03377d8d52794f",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "f29f997c11e6b2d1d3f25df40d6bb0b6ab419bbad5b4b8dddf25fdcc0b1b03c7",
+          "hash": "2d4a2de0beb0f02e3919a55dd42504efb3e817228c53f4b08fe4480cd703d734",
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "6f0d495d64bc335af45c222461d4889a393fcbdce7b6ee5863a84e11cb65392e",
+          "hash": "00f68841c1183c5be5f991962f9fb95feab997bafb0008c0461644d318a3a940",
           "path": ".github/workflows/release-desktop.yml"
+        },
+        {
+          "hash": "be60246dae5f10da7fc757ae994b6c4f968ff12acb324a112ad5616d4727d475",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -646,7 +654,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "a56a0c24afd8d98592d9a9181d0934cc8fc124b5c410e02aeb03bab76528142f",
+          "hash": "3058d9fca71dcc985b81a5484c7c0e93b5f91ae184a3740421e14d571b6b0468",
           "path": "apps/console/Cargo.toml"
         },
         {
@@ -671,7 +679,7 @@
               "line": 911
             }
           ],
-          "hash": "34d952baede4a637403e62b749ff7250e94d23282f825f4365b064baa2c5dbce",
+          "hash": "3c4888daaf82a160e30f8830d6ebee60f4cecb967d652bfc04bfcae1d6293ff9",
           "importOrder": [
             "apps/console/src/input.rs",
             "apps/console/src/model.rs",
@@ -815,10 +823,10 @@
             {
               "in": "surface_session_result",
               "kind": "match-err",
-              "line": 854
+              "line": 855
             }
           ],
-          "hash": "58edea23c41b5c49d3fb18906642d5e3cf46cd8f603abc0cc6825e6fec69afd0",
+          "hash": "0d0fa2fe952edf80b3f08bc35215844c30ee0de08776283b330ce645ab53a64d",
           "importsFiles": [
             "crates/runtime-core/src/events.rs",
             "crates/runtime-planner/src/lib.rs"
@@ -868,7 +876,7 @@
             "widest_line",
             "wrap_rows"
           ],
-          "hash": "b15438e9e1bba4878a19b75586bb5b3684b470b472b0399e4808a4bf128119b0",
+          "hash": "63177e5ff6fd8a94309415acafc3b9d3e710fc2c0b80c1898b99bfd1d37fd693",
           "importsFiles": [
             "apps/console/src/model.rs",
             "crates/runtime-core/src/events.rs"
@@ -892,7 +900,7 @@
       "unresolvedSites": 0
     },
     {
-      "dynamicReads": 2,
+      "dynamicReads": 1,
       "dynamicSpawns": 0,
       "dynamicSpawnsInTests": 0,
       "dynamicWrites": 1,
@@ -970,16 +978,12 @@
           "path": "apps/desktop/playwright.config.ts"
         },
         {
-          "hash": "3e8f864c0c5b17b9450ce1360eb41b0f03cff6634a857ac841c6eafac207f20e",
-          "path": "apps/desktop/src-tauri/Cargo.lock"
-        },
-        {
-          "hash": "7b1cee7b3c29f2f8a92447c121fa15a21cadc9803d311e8f8e2270f14b8bf6d5",
+          "hash": "c063035162e7c5ec6512e1c9cd6e6c8c3263083dfc8d397b5a953ee3e040b31b",
           "path": "apps/desktop/src-tauri/Cargo.toml"
         },
         {
           "buildScript": true,
-          "hash": "a1d45d10700de1fb03a39089ae30b2388692ab49e0de2551f3445de6d5b162a0",
+          "hash": "eeffbaee9ae628f74d8db5d62184dfc78fa93910c7756c6402a60651d95a5e55",
           "path": "apps/desktop/src-tauri/build.rs"
         },
         {
@@ -987,7 +991,7 @@
           "path": "apps/desktop/src-tauri/capabilities/main-window.json"
         },
         {
-          "hash": "cdb221f2fc0656303f8a3b6e4335f130064668552a09bf4c2aac7eda11896708",
+          "hash": "a57e07c372b00f9b975ad61f346a517cf5e74ed6a87656eac57b75ec9d8eb1af",
           "path": "apps/desktop/src-tauri/gen/schemas/acl-manifests.json"
         },
         {
@@ -995,11 +999,11 @@
           "path": "apps/desktop/src-tauri/gen/schemas/capabilities.json"
         },
         {
-          "hash": "766400c09634242af8a376aa538e0624e2bf1acd59e9ba71b9baf2c727f09d27",
+          "hash": "aa0179c3813ff6cf0db9b19def75604a2af1fce2b8071495c198f7da6980f7f6",
           "path": "apps/desktop/src-tauri/gen/schemas/desktop-schema.json"
         },
         {
-          "hash": "766400c09634242af8a376aa538e0624e2bf1acd59e9ba71b9baf2c727f09d27",
+          "hash": "aa0179c3813ff6cf0db9b19def75604a2af1fce2b8071495c198f7da6980f7f6",
           "path": "apps/desktop/src-tauri/gen/schemas/windows-schema.json"
         },
         {
@@ -1143,20 +1147,20 @@
             {
               "in": "ipc",
               "kind": "match-err",
-              "line": 88
+              "line": 73
             },
             {
               "in": "ipc",
               "kind": "err",
-              "line": 88
+              "line": 73
             },
             {
               "in": "session_and_terminal_commands_cover_lifecycle",
               "kind": "match-err",
-              "line": 608
+              "line": 593
             }
           ],
-          "hash": "9567151ffda001b3d8361ae7b4f067234a27be0a4b29e92ed9c160e072a6dd3d",
+          "hash": "e51b3090f130aab4b51e47cc0a0b1343301667456f28b237de90aee02e9579f7",
           "importOrder": [
             "apps/desktop/src-tauri/src/state.rs",
             "crates/runtime-core/src/events.rs",
@@ -1436,7 +1440,7 @@
           "exports": [
             "app_navigation_allowed"
           ],
-          "hash": "e213555ba7072828a7820221eab844d1f5536c0d750899d38dede86c750b2d3d",
+          "hash": "fca8710d6544d99446fa7418f818dbc5857b838140a1b9fd840a00278f0a0c24",
           "path": "apps/desktop/src-tauri/src/navigation.rs",
           "testsInside": true
         },
@@ -1496,10 +1500,6 @@
         {
           "hash": "797a87e3e3303833e15309d139847afa73fd79877b607ccdb786a8ea3bf61a15",
           "path": "apps/desktop/src-tauri/tauri.conf.json"
-        },
-        {
-          "hash": "4636f3ba46080315ac3277d473d433b79c00863c9cdca1c93c0c83554c6a3d43",
-          "path": "apps/desktop/src-tauri/windows-test-manifest.xml"
         },
         {
           "hash": "4a7922688440c36d36d76b92ab42b0c73d716ae702d70daf80a17d0f0522cec1",
@@ -7631,7 +7631,7 @@
           "where": [
             "caller"
           ],
-          "writes": 2
+          "writes": 0
         },
         {
           "reads": 0,
@@ -7642,7 +7642,7 @@
         }
       ],
       "outsideReads": 1,
-      "outsideWrites": 3,
+      "outsideWrites": 1,
       "role": "code",
       "testRunners": [
         "cargo test",
@@ -7864,8 +7864,65 @@
       "externals": 0,
       "files": [
         {
-          "hash": "67173bba2b5f75c982d56d11d2e4f6b4424fe7ad996b7d42d67308b26fb3b238",
+          "hash": "9de84aba33033426efda6c8c90ef986c9750f79977100867d47746994c7735a2",
           "path": "packages/domain/package.json"
+        },
+        {
+          "hash": "156956fbab6d7076a40fff813d3d077ede9e5a5ca892a16472fb073dc165d667",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/fast-check",
+              "specifier": "fast-check",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/domain/src/memoryDetectors.ts",
+            "packages/domain/src/workflow.ts",
+            "packages/domain/src/history.ts"
+          ],
+          "importsFiles": [
+            "packages/domain/src/history.ts",
+            "packages/domain/src/memoryDetectors.ts",
+            "packages/domain/src/workflow.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/domain/package.json",
+              "purl": "pkg:npm/fast-check"
+            },
+            {
+              "manifest": "packages/domain/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/domain/src/fuzz.test.ts",
+          "testFramework": "vitest"
         },
         {
           "hash": "b42b61ea95c7dc734f921fb9f538bff2ece2ea2270805b78ff641cbe4ae26f72",
@@ -8034,7 +8091,61 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 20,
+      "testedBy": 21,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [
+        "fuzz/fuzz_targets/fuzz_persistence_io.rs",
+        "fuzz/fuzz_targets/fuzz_prompt_and_mock.rs",
+        "fuzz/fuzz_targets/fuzz_validate_plan.rs"
+      ],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "140538b7842e5067d895d230114679ff490cf7ec1e13846efc7b805bbfd894c6",
+          "path": "fuzz/Cargo.toml"
+        },
+        {
+          "hash": "0c73b3a47ea04f3fe350bb10996995d079d25e638e06b0ac12c7648b1380b994",
+          "importsFiles": [
+            "crates/runtime-persistence/src/schema.rs",
+            "crates/runtime-persistence/src/settings.rs",
+            "crates/runtime-persistence/src/workflow.rs"
+          ],
+          "path": "fuzz/fuzz_targets/fuzz_persistence_io.rs"
+        },
+        {
+          "hash": "f260aebb8aceb83726476c86c5dea06b382da3890bd8379c663ea586f980800c",
+          "importsFiles": [
+            "crates/runtime-planner/src/mock.rs",
+            "crates/runtime-planner/src/prompt.rs",
+            "crates/runtime-planner/src/status.rs",
+            "crates/runtime-planner/src/types.rs"
+          ],
+          "path": "fuzz/fuzz_targets/fuzz_prompt_and_mock.rs"
+        },
+        {
+          "hash": "8c57d9c85096d3441f586c68209e47d1f12dc3dd37449aca176f39b5174d3ad6",
+          "importsFiles": [
+            "crates/runtime-planner/src/types.rs",
+            "crates/runtime-planner/src/validate.rs"
+          ],
+          "path": "fuzz/fuzz_targets/fuzz_validate_plan.rs"
+        }
+      ],
+      "globs": [
+        "fuzz/**"
+      ],
+      "importConfidence": "full",
+      "name": "fuzz",
+      "origin": "authored",
+      "role": "test",
+      "testedBy": 0,
       "unresolvedSites": 0
     },
     {
@@ -8242,7 +8353,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "b990b11c68ab8d9c75b65ac9290079ce470f77e0725824b5a3b3e717851607fa",
+          "hash": "268500b77e55662947e34f8fc2397b7954447ab26f7c37f3c6b1e721dd9bec13",
           "path": ".gitignore"
         },
         {
@@ -8254,7 +8365,11 @@
           "path": "CHANGELOG.md"
         },
         {
-          "hash": "5dd3138754d6f324cd2a00d5818e8b6d61e6cb62f8e45c99a6148d9465adab7a",
+          "hash": "321223500ea1b00b9e929657a07e587f37462265ddcd3bfd9a84965f84dc0aa0",
+          "path": "CONTRIBUTING.md"
+        },
+        {
+          "hash": "b4268465abf1359f68c0c963fa4de6568549606b76b0f728c8c5eb908adc030c",
           "path": "Cargo.lock"
         },
         {
@@ -8286,7 +8401,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "31dfcb7ce74538c80904542c7427090edcfd7163d5dcbe180e9b52e763a32d23",
+          "hash": "c494f9a1aa2976c2a67394bc5bfc868bfe63af4ba05611b92b28327026aa4dfc",
           "path": "README.md"
         },
         {
@@ -8314,11 +8429,15 @@
           "path": "codecov.yml"
         },
         {
+          "hash": "75078ce6898347ca394b0670ed59f026e569898aec15de845406164f69b1552c",
+          "path": "osv-scanner.toml"
+        },
+        {
           "hash": "af3dc60f5229498a6a5b3640e37a3ac3299d855c3a0c630f79dd4beeb321d42b",
           "path": "package.json"
         },
         {
-          "hash": "cbab6c8a9890d135743dbc6880549a4fe8319a467e16358f295c719277194842",
+          "hash": "5f9739593cc996c6f85801958cf0c55282bf7eee976ac66f043ce31438856a4f",
           "path": "pnpm-lock.yaml"
         },
         {
@@ -8351,7 +8470,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "73eaf7bfcc2cf25015870777e00fe9bd386f125b2566ce0a97407af52264f631",
+          "hash": "0541121e62dc7a04db8242eeba3a11bc81f11091fe574f02289247bdd02617bf",
           "path": "crates/runtime-core/Cargo.toml"
         },
         {
@@ -8360,19 +8479,20 @@
           "testsInside": true
         },
         {
-          "hash": "2c33b9cc2a9285c7eba477c619ff627aa2e9510347767deba399bcaac76f5017",
+          "hash": "01c6ab26c5b6c4d9e30efb63b4725a0bf96fda61dd5161bfc1b9cffc714e3708",
           "path": "crates/runtime-core/src/events.rs",
           "testsInside": true
         },
         {
-          "hash": "d712ca49dd17fc9c5864dd03e2364040f7e5ed9eab3749fea441db0daac1a5d3",
+          "hash": "d1103626a841465a4c47e59998fff77ba369c000b3402fce679450eeac86a228",
           "importsFiles": [
             "crates/runtime-core/src/errors.rs",
             "crates/runtime-core/src/events.rs",
             "crates/runtime-core/src/parity.rs",
             "crates/runtime-core/src/pty.rs",
             "crates/runtime-core/src/services/mod.rs",
-            "crates/runtime-core/src/session.rs"
+            "crates/runtime-core/src/session.rs",
+            "crates/runtime-core/src/time.rs"
           ],
           "path": "crates/runtime-core/src/lib.rs",
           "testsInside": true
@@ -8431,25 +8551,25 @@
             {
               "in": "spawn_reader_with_exit",
               "kind": "match-err",
-              "line": 1368
+              "line": 1377
             },
             {
               "in": "spawn_reader_with_exit",
               "kind": "match-err",
-              "line": 1442
+              "line": 1451
             },
             {
               "in": "spawn_reader_with_exit",
               "kind": "match-err",
-              "line": 1456
+              "line": 1465
             },
             {
               "in": "decode_utf8_stream",
               "kind": "match-err",
-              "line": 1510
+              "line": 1519
             }
           ],
-          "hash": "dad70857e08464018df1b3fe8ed2684798be0fd1d35748976cdac27c6b3389c0",
+          "hash": "f9f6d0699aaf186df4058b5d297ca2ab85d6736b206a321268b5583822b6f3f6",
           "path": "crates/runtime-core/src/pty.rs",
           "testsInside": true
         },
@@ -8504,11 +8624,12 @@
               "line": 627
             }
           ],
-          "hash": "0543e745d2d0da0a6ab0133920adee479ffe2bcafa045eeafe5526f4232cd7df",
+          "hash": "4500edca00db00b6a1b626e3029505029949cd3c2d1db4697df5aeedd7ae1d73",
           "importsFiles": [
             "crates/runtime-core/src/events.rs",
             "crates/runtime-core/src/pty.rs",
-            "crates/runtime-core/src/session.rs"
+            "crates/runtime-core/src/session.rs",
+            "crates/runtime-core/src/time.rs"
           ],
           "path": "crates/runtime-core/src/services/session_service.rs",
           "sequences": [
@@ -8621,24 +8742,26 @@
               "line": 402
             }
           ],
-          "hash": "b05f0c7228f1f3eb6418988a9da99bbfbbdfa96bacd7720f736fc814a9c95ad7",
+          "hash": "f6f4565b410ef3770aec05af181237e17809be917522de5459a29d6fbe1e4dac",
           "importOrder": [
             "crates/runtime-core/src/events.rs",
             "crates/runtime-core/src/pty.rs",
             "crates/runtime-core/src/session.rs",
+            "crates/runtime-core/src/time.rs",
             "crates/runtime-core/src/services/session_service.rs"
           ],
           "importsFiles": [
             "crates/runtime-core/src/events.rs",
             "crates/runtime-core/src/pty.rs",
             "crates/runtime-core/src/services/session_service.rs",
-            "crates/runtime-core/src/session.rs"
+            "crates/runtime-core/src/session.rs",
+            "crates/runtime-core/src/time.rs"
           ],
           "path": "crates/runtime-core/src/services/terminal_service.rs",
           "testsInside": true
         },
         {
-          "hash": "155d18545953e9bc5ad64a2b488847f6f43994c65522bbf3e40953992669db97",
+          "hash": "c7e947c1ae48e2edacccb8f8e8de147c5dd6ad2571797cac1de8d5d4aa700932",
           "importsFiles": [
             "crates/runtime-core/src/pty.rs"
           ],
@@ -8646,7 +8769,16 @@
           "testsInside": true
         },
         {
-          "hash": "3ac05be4ef34512e241ecd11ad173f43266169811d1f674b3b7932dd25ec1cf0",
+          "exports": [
+            "format_unix_rfc3339",
+            "utc_now_rfc3339"
+          ],
+          "hash": "2e699b92dbd8f58dcfc1ea7b961c8e1c06d01b7803816ce78c45d8a84ab5aeda",
+          "path": "crates/runtime-core/src/time.rs",
+          "testsInside": true
+        },
+        {
+          "hash": "843d8c2597f76be43d2eace45087905026528f2411ddbd9d7e22b0d29392d63b",
           "importOrder": [
             "crates/runtime-core/src/events.rs",
             "crates/runtime-core/src/services/session_service.rs",
@@ -8686,7 +8818,7 @@
       "testRunners": [
         "cargo test"
       ],
-      "testedBy": 9,
+      "testedBy": 10,
       "unresolvedSites": 0
     },
     {
@@ -8700,7 +8832,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "4740ad1a41dd8142bf00412b36d7d316c578d791dbb1d4cd308e988345f45334",
+          "hash": "08c808b0842ac9536422e23f82066d5c6f070841623b030862d40e656b19c38c",
           "path": "crates/runtime-persistence/Cargo.toml"
         },
         {
@@ -8733,13 +8865,14 @@
           "testsInside": true
         },
         {
-          "hash": "68a05bdc9605dbf7c49993c2c72e03a2960adf94ac742ec9425925b67cefd481",
+          "hash": "bfad0f3e0928313c89a3265488fff4bff5c2557136636d1fc3d607f65decec4c",
           "importsFiles": [
             "crates/runtime-persistence/src/db.rs",
             "crates/runtime-persistence/src/history.rs",
             "crates/runtime-persistence/src/memory.rs",
             "crates/runtime-persistence/src/schema.rs",
             "crates/runtime-persistence/src/settings.rs",
+            "crates/runtime-persistence/src/time.rs",
             "crates/runtime-persistence/src/workflow.rs"
           ],
           "path": "crates/runtime-persistence/src/lib.rs"
@@ -8777,9 +8910,14 @@
               "line": 217
             }
           ],
-          "hash": "4976deae9b73e19d3389d0568fa589359b8ce1227d654f36fbce156de975672b",
-          "importsFiles": [
+          "hash": "5ae6b75de988e6aed1edd48bfa83b0657c372cb71f74670a70f8cc7f6f4a542a",
+          "importOrder": [
+            "crates/runtime-persistence/src/time.rs",
             "crates/runtime-persistence/src/schema.rs"
+          ],
+          "importsFiles": [
+            "crates/runtime-persistence/src/schema.rs",
+            "crates/runtime-persistence/src/time.rs"
           ],
           "path": "crates/runtime-persistence/src/memory.rs",
           "testsInside": true
@@ -8846,6 +8984,14 @@
         },
         {
           "exports": [
+            "utc_now_rfc3339"
+          ],
+          "hash": "256a50f5ebf2c6c26c82d0131eeecb0218524340646cf15acc98e8b8f32af1fd",
+          "path": "crates/runtime-persistence/src/time.rs",
+          "testsInside": true
+        },
+        {
+          "exports": [
             "add",
             "delete",
             "list"
@@ -8875,7 +9021,7 @@
       "testRunners": [
         "cargo test"
       ],
-      "testedBy": 6,
+      "testedBy": 7,
       "testedInside": true,
       "unresolvedSites": 0
     },
@@ -8890,7 +9036,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "5006529fd1e2fe8e7bafe7c6703692fb21a59bf238be9d397100cf8b1b8fa3de",
+          "hash": "c7a6eb7a51c804a9ef391a4348afd54c0b6f7e0f870a7ac49d5351dbe42e3070",
           "path": "crates/runtime-planner/Cargo.toml"
         },
         {
@@ -8913,9 +9059,16 @@
               "line": 131
             }
           ],
-          "hash": "73f3a215888880227719147db5abfb4e6e0a4d41901856a1380836ef2f24e7d2",
+          "hash": "f72e9ced4eb40ec38ffa1e61bbee691798fcb1cd2e9912e55f8fd7baa70f86ac",
+          "importOrder": [
+            "crates/runtime-planner/src/prompt.rs",
+            "crates/runtime-planner/src/types.rs",
+            "crates/runtime-planner/src/validate.rs",
+            "crates/runtime-planner/src/time.rs"
+          ],
           "importsFiles": [
             "crates/runtime-planner/src/prompt.rs",
+            "crates/runtime-planner/src/time.rs",
             "crates/runtime-planner/src/types.rs",
             "crates/runtime-planner/src/validate.rs"
           ],
@@ -8932,26 +9085,27 @@
             {
               "in": "answer_for",
               "kind": "match-err",
-              "line": 24
+              "line": 25
             },
             {
               "in": "answer_for",
               "kind": "match-err",
-              "line": 46
+              "line": 47
             },
             {
               "in": "probe_status",
               "kind": "match-err",
-              "line": 76
+              "line": 77
             }
           ],
-          "hash": "12f3b200147d46c2248ae464980753e9935a422d30d9fd2904f19cdc24c677f0",
+          "hash": "0addcf18b32ba22fb74e14fd6ba4d20010bdcccc25d5021aae50943ec0e9d220",
           "importsFiles": [
             "crates/runtime-planner/src/client.rs",
             "crates/runtime-planner/src/mock.rs",
             "crates/runtime-planner/src/parity.rs",
             "crates/runtime-planner/src/prompt.rs",
             "crates/runtime-planner/src/status.rs",
+            "crates/runtime-planner/src/time.rs",
             "crates/runtime-planner/src/types.rs",
             "crates/runtime-planner/src/validate.rs"
           ],
@@ -8962,8 +9116,13 @@
           "exports": [
             "generate"
           ],
-          "hash": "2c1f21105229f50e67101144e710773e201de0eddd662ce6236b0a32da6e6b01",
+          "hash": "d803dcaacd7c2570cdd224f752a0d29d1169619bd859a166df085c4088738d6d",
+          "importOrder": [
+            "crates/runtime-planner/src/types.rs",
+            "crates/runtime-planner/src/time.rs"
+          ],
           "importsFiles": [
+            "crates/runtime-planner/src/time.rs",
             "crates/runtime-planner/src/types.rs"
           ],
           "path": "crates/runtime-planner/src/mock.rs",
@@ -8990,7 +9149,7 @@
           "exports": [
             "build_planner_prompt"
           ],
-          "hash": "c9c435ef838bfe1cfd5d06fe5c7687d8030949066b841c6bd29ce19441ca6d8c",
+          "hash": "7d77522fa4fcfabd832fb139b8770016c1ecd75e047674d362d0eebeac701251",
           "importsFiles": [
             "crates/runtime-planner/src/types.rs"
           ],
@@ -9006,7 +9165,7 @@
             "plan_for_user",
             "status_for"
           ],
-          "hash": "d905011db976799c4c650353da3ac06bdb2ce916e9e1fba8055423e852fdd2e8",
+          "hash": "b00cbd1039e7fbe9fbde0928deee76f9ab3ff99490b58f63bfb1773ed2569118",
           "importOrder": [
             "crates/runtime-planner/src/types.rs",
             "crates/runtime-planner/src/client.rs",
@@ -9021,7 +9180,15 @@
           "testsInside": true
         },
         {
-          "hash": "16a2182575676b69918cd7b7fe587db068ee455e2ec1794cf8fa6a012863ac73",
+          "exports": [
+            "utc_now_rfc3339"
+          ],
+          "hash": "256a50f5ebf2c6c26c82d0131eeecb0218524340646cf15acc98e8b8f32af1fd",
+          "path": "crates/runtime-planner/src/time.rs",
+          "testsInside": true
+        },
+        {
+          "hash": "e708cd75e6b1db4b17eb63c5a5c17f93b74f3307ad4eb8c0f640e8b15414488b",
           "path": "crates/runtime-planner/src/types.rs",
           "testsInside": true
         },
@@ -9079,11 +9246,24 @@
               "line": 62
             }
           ],
-          "hash": "df54939348955cf19803e65d430f3fa8ee9898692a0f14923f94320f111cb1d0",
+          "hash": "7d6cebea2a5d68b0da8bdeafa94c16a5bfcd31e1c380e64a6d78b59c3d448ba5",
           "importsFiles": [
             "crates/runtime-planner/src/types.rs"
           ],
           "path": "crates/runtime-planner/src/validate.rs",
+          "testsInside": true
+        },
+        {
+          "hash": "40bde95ec4a985a3a54a3773f54563c15b9bf3baa144d1c7f98c524f6fb853ce",
+          "importsFiles": [
+            "crates/runtime-planner/src/mock.rs",
+            "crates/runtime-planner/src/prompt.rs",
+            "crates/runtime-planner/src/status.rs",
+            "crates/runtime-planner/src/types.rs",
+            "crates/runtime-planner/src/validate.rs"
+          ],
+          "library": "crates/runtime-planner/src/lib.rs",
+          "path": "crates/runtime-planner/tests/fuzz_corpus.rs",
           "testsInside": true
         }
       ],
@@ -9097,8 +9277,7 @@
       "testRunners": [
         "cargo test"
       ],
-      "testedBy": 8,
-      "testedInside": true,
+      "testedBy": 10,
       "unresolvedSites": 0
     },
     {
@@ -9805,7 +9984,7 @@
   ],
   "doors": [
     {
-      "checksCount": 4,
+      "checksCount": 8,
       "commands": [
         {
           "dir": "",
@@ -9822,6 +10001,14 @@
             "sudo"
           ],
           "step": "Install system dependencies"
+        },
+        {
+          "dir": "",
+          "job": "check-and-test",
+          "programs": [
+            "cargo"
+          ],
+          "step": "Cargo clippy (strict warnings)"
         },
         {
           "dir": "",
@@ -9943,7 +10130,7 @@
                   "range": ">=22.0.0 <23.0.0-0"
                 }
               ],
-              "step": "2",
+              "step": "3",
               "uses": "actions/setup-node",
               "version": "22"
             }
@@ -10000,17 +10187,17 @@
         {
           "boundary": "console",
           "depth": 0,
-          "files": 7
+          "files": 8
         },
         {
           "boundary": "desktop",
           "depth": 0,
-          "files": 125
+          "files": 137
         },
         {
           "boundary": "domain",
           "depth": 0,
-          "files": 10
+          "files": 11
         },
         {
           "boundary": "packaging",
@@ -10020,17 +10207,17 @@
         {
           "boundary": "runtime-core",
           "depth": 0,
-          "files": 10
+          "files": 11
         },
         {
           "boundary": "runtime-persistence",
           "depth": 0,
-          "files": 6
+          "files": 8
         },
         {
           "boundary": "runtime-planner",
           "depth": 0,
-          "files": 8
+          "files": 10
         },
         {
           "boundary": "state",
@@ -10069,6 +10256,13 @@
         {
           "job": "check-and-test",
           "matched": true,
+          "path": "apps/console/src/main.rs",
+          "runKind": "checks",
+          "via": "cargo clippy"
+        },
+        {
+          "job": "check-and-test",
+          "matched": true,
           "path": "apps/console/src/model.rs",
           "runKind": "executes",
           "via": "cargo test"
@@ -10099,7 +10293,7 @@
           "matched": true,
           "path": "apps/desktop/src-tauri/build.rs",
           "runKind": "executes",
-          "via": "cargo test"
+          "via": "cargo clippy"
         },
         {
           "job": "check-and-test",
@@ -10128,6 +10322,20 @@
           "path": "apps/desktop/src-tauri/src/events/tauri_sink.rs",
           "runKind": "executes",
           "via": "cargo test"
+        },
+        {
+          "job": "check-and-test",
+          "matched": true,
+          "path": "apps/desktop/src-tauri/src/lib.rs",
+          "runKind": "checks",
+          "via": "cargo clippy"
+        },
+        {
+          "job": "check-and-test",
+          "matched": true,
+          "path": "apps/desktop/src-tauri/src/main.rs",
+          "runKind": "checks",
+          "via": "cargo clippy"
         },
         {
           "job": "check-and-test",
@@ -10191,7 +10399,7 @@
           "matched": true,
           "path": "crates/runtime-core/src/lib.rs",
           "runKind": "executes",
-          "via": "cargo test"
+          "via": "cargo clippy"
         },
         {
           "job": "windows-shells",
@@ -10271,6 +10479,20 @@
           "via": "cargo test"
         },
         {
+          "job": "check-and-test",
+          "matched": true,
+          "path": "crates/runtime-core/src/time.rs",
+          "runKind": "executes",
+          "via": "cargo test"
+        },
+        {
+          "job": "windows-shells",
+          "matched": true,
+          "path": "crates/runtime-core/src/time.rs",
+          "runKind": "executes",
+          "via": "cargo test"
+        },
+        {
           "directory": true,
           "job": "check-and-test",
           "matched": true,
@@ -10303,6 +10525,13 @@
         {
           "job": "check-and-test",
           "matched": true,
+          "path": "crates/runtime-persistence/src/lib.rs",
+          "runKind": "checks",
+          "via": "cargo clippy"
+        },
+        {
+          "job": "check-and-test",
+          "matched": true,
           "path": "crates/runtime-persistence/src/memory.rs",
           "runKind": "executes",
           "via": "cargo test"
@@ -10318,6 +10547,13 @@
           "job": "check-and-test",
           "matched": true,
           "path": "crates/runtime-persistence/src/settings.rs",
+          "runKind": "executes",
+          "via": "cargo test"
+        },
+        {
+          "job": "check-and-test",
+          "matched": true,
+          "path": "crates/runtime-persistence/src/time.rs",
           "runKind": "executes",
           "via": "cargo test"
         },
@@ -10362,6 +10598,13 @@
         {
           "job": "check-and-test",
           "matched": true,
+          "path": "packages/domain/src/fuzz.test.ts",
+          "runKind": "executes",
+          "via": "vitest"
+        },
+        {
+          "job": "check-and-test",
+          "matched": true,
           "path": "packages/domain/src/memoryDetectors.test.ts",
           "runKind": "executes",
           "via": "vitest"
@@ -10402,7 +10645,7 @@
           "runKind": "executes"
         }
       ],
-      "runsCount": 41,
+      "runsCount": 48,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -10418,7 +10661,7 @@
       "tests": [
         {
           "coverage": true,
-          "files": 37,
+          "files": 41,
           "job": "check-and-test",
           "runner": "cargo test",
           "step": "Cargo test with coverage (crates)"
@@ -10451,7 +10694,7 @@
         {
           "coverage": true,
           "dir": "packages/domain",
-          "files": 2,
+          "files": 3,
           "job": "check-and-test",
           "runner": "vitest",
           "step": "pnpm test with coverage",
@@ -10494,7 +10737,7 @@
           ]
         },
         {
-          "files": 9,
+          "files": 10,
           "job": "windows-shells",
           "runner": "cargo test",
           "step": "Cargo test (runtime-core, live shells)"
@@ -10519,6 +10762,8 @@
             "atlas/**",
             "codecov.yml",
             "crates/**",
+            "fuzz/**",
+            "osv-scanner.toml",
             "package.json",
             "packages/**",
             "packaging/**",
@@ -10543,6 +10788,7 @@
         "actions/upload-artifact",
         "codecov/codecov-action",
         "dtolnay/rust-toolchain",
+        "google/osv-scanner-action/osv-scanner-action",
         "pnpm/action-setup",
         "taiki-e/install-action"
       ],
@@ -10717,7 +10963,7 @@
       "usesWorkflowToken": false
     },
     {
-      "checksCount": 1,
+      "checksCount": 2,
       "commands": [
         {
           "dir": "",
@@ -10750,28 +10996,39 @@
             "./packaging/pack-msix.ps1"
           ],
           "step": "Pack unsigned Store MSIX"
+        },
+        {
+          "dir": "",
+          "job": "publish-release",
+          "programs": [
+            "cd",
+            "echo",
+            "find",
+            "ls",
+            "mkdir",
+            "release-assets/",
+            "sha256sum"
+          ],
+          "step": "Stage release assets and checksums"
+        },
+        {
+          "dir": "",
+          "job": "publish-release",
+          "programs": [
+            "1",
+            "cp",
+            "echo",
+            "gh",
+            "ls",
+            "mktemp",
+            "node",
+            "rm"
+          ],
+          "step": "Stage Sigstore bundle and create draft GitHub Release"
         }
       ],
       "elsewhere": [],
       "file": ".github/workflows/release-desktop.yml",
-      "gated": [
-        {
-          "jobs": [
-            "build-windows",
-            "publish-release"
-          ],
-          "pushes": false,
-          "sends": [
-            "assets:msi",
-            "assets:msix",
-            "assets:nsis"
-          ],
-          "stages": [],
-          "when": {
-            "event": "release"
-          }
-        }
-      ],
       "jobs": [
         {
           "basis": "declared",
@@ -10821,11 +11078,18 @@
       "landings": [
         "apps/desktop/src-tauri/gen/schemas"
       ],
-      "mentions": [],
+      "mentions": [
+        {
+          "job": "publish-release",
+          "path": "CHANGELOG.md"
+        }
+      ],
       "name": "Release Desktop",
       "permissions": [
+        "attestations:write",
         "contents:read",
-        "contents:write"
+        "contents:write",
+        "id-token:write"
       ],
       "pushes": false,
       "reach": [
@@ -10873,7 +11137,7 @@
             "file": "crates/runtime-core/src/services/session_service.rs",
             "from": "apps/desktop/src-tauri/src/commands/session.rs"
           },
-          "files": 6
+          "files": 7
         },
         {
           "boundary": "runtime-persistence",
@@ -10882,7 +11146,7 @@
             "file": "crates/runtime-persistence/src/db.rs",
             "from": "apps/desktop/src-tauri/src/commands/history.rs"
           },
-          "files": 6
+          "files": 7
         },
         {
           "boundary": "runtime-planner",
@@ -10891,7 +11155,7 @@
             "file": "crates/runtime-planner/src/lib.rs",
             "from": "apps/desktop/src-tauri/src/commands/planner.rs"
           },
-          "files": 8
+          "files": 9
         }
       ],
       "readers": [],
@@ -10911,11 +11175,10 @@
           "via": "tauri build"
         },
         {
-          "built": true,
           "job": "build-windows",
           "matched": true,
           "path": "apps/desktop/src-tauri/src/main.rs",
-          "runKind": "executes",
+          "runKind": "checks",
           "via": "tauri build"
         },
         {
@@ -10936,10 +11199,7 @@
         {
           "job": "build-windows",
           "path": "packaging/check-release-version.mjs",
-          "runKind": "executes",
-          "when": {
-            "event": "release"
-          }
+          "runKind": "executes"
         },
         {
           "job": "build-windows",
@@ -10957,14 +11217,14 @@
         "opensPullRequests": false,
         "publishes": false,
         "publishesTo": [],
-        "releases": false
+        "releases": true
       },
       "stages": [],
       "triggers": [
         {
-          "event": "release",
-          "types": [
-            "published"
+          "event": "push",
+          "tags": [
+            "v*"
           ]
         },
         {
@@ -10973,13 +11233,82 @@
       ],
       "uses": [
         "Swatinem/rust-cache",
+        "actions/attest-build-provenance",
         "actions/checkout",
         "actions/download-artifact",
         "actions/setup-node",
         "actions/upload-artifact",
         "dtolnay/rust-toolchain",
-        "pnpm/action-setup",
-        "softprops/action-gh-release"
+        "pnpm/action-setup"
+      ],
+      "usesWorkflowToken": true
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "37 9 * * 3",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
       ],
       "usesWorkflowToken": false
     },
@@ -11007,7 +11336,7 @@
             "file": "crates/runtime-core/src/services/session_service.rs",
             "from": "apps/console/src/main.rs"
           },
-          "files": 5
+          "files": 6
         },
         {
           "boundary": "runtime-planner",
@@ -11016,7 +11345,7 @@
             "file": "crates/runtime-planner/src/lib.rs",
             "from": "apps/console/src/app.rs"
           },
-          "files": 8
+          "files": 9
         }
       ],
       "readers": [],
@@ -11069,7 +11398,7 @@
             "file": "crates/runtime-core/src/services/session_service.rs",
             "from": "apps/desktop/src-tauri/src/commands/session.rs"
           },
-          "files": 6
+          "files": 7
         },
         {
           "boundary": "runtime-persistence",
@@ -11078,7 +11407,7 @@
             "file": "crates/runtime-persistence/src/db.rs",
             "from": "apps/desktop/src-tauri/src/commands/history.rs"
           },
-          "files": 6
+          "files": 7
         },
         {
           "boundary": "runtime-planner",
@@ -11087,7 +11416,7 @@
             "file": "crates/runtime-planner/src/lib.rs",
             "from": "apps/desktop/src-tauri/src/commands/planner.rs"
           },
-          "files": 8
+          "files": 9
         }
       ],
       "readers": [],
@@ -11111,6 +11440,162 @@
       },
       "stages": [],
       "triggers": [],
+      "uses": [],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": "fuzz/Cargo.toml",
+      "kind": "command",
+      "landings": [],
+      "mentions": [],
+      "name": "fuzz_persistence_io",
+      "permissions": [],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 1
+        },
+        {
+          "boundary": "runtime-persistence",
+          "depth": 1,
+          "enters": {
+            "file": "crates/runtime-persistence/src/schema.rs",
+            "from": "fuzz/fuzz_targets/fuzz_persistence_io.rs"
+          },
+          "files": 3
+        }
+      ],
+      "readers": [],
+      "runs": [
+        {
+          "path": "fuzz/fuzz_targets/fuzz_persistence_io.rs",
+          "runKind": "executes"
+        }
+      ],
+      "runsCount": 1,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [],
+      "unshipped": true,
+      "uses": [],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": "fuzz/Cargo.toml",
+      "kind": "command",
+      "landings": [],
+      "mentions": [],
+      "name": "fuzz_prompt_and_mock",
+      "permissions": [],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 1
+        },
+        {
+          "boundary": "runtime-planner",
+          "depth": 1,
+          "enters": {
+            "file": "crates/runtime-planner/src/mock.rs",
+            "from": "fuzz/fuzz_targets/fuzz_prompt_and_mock.rs"
+          },
+          "files": 7
+        }
+      ],
+      "readers": [],
+      "runs": [
+        {
+          "path": "fuzz/fuzz_targets/fuzz_prompt_and_mock.rs",
+          "runKind": "executes"
+        }
+      ],
+      "runsCount": 1,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [],
+      "unshipped": true,
+      "uses": [],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": "fuzz/Cargo.toml",
+      "kind": "command",
+      "landings": [],
+      "mentions": [],
+      "name": "fuzz_validate_plan",
+      "permissions": [],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 1
+        },
+        {
+          "boundary": "runtime-planner",
+          "depth": 1,
+          "enters": {
+            "file": "crates/runtime-planner/src/types.rs",
+            "from": "fuzz/fuzz_targets/fuzz_validate_plan.rs"
+          },
+          "files": 2
+        }
+      ],
+      "readers": [],
+      "runs": [
+        {
+          "path": "fuzz/fuzz_targets/fuzz_validate_plan.rs",
+          "runKind": "executes"
+        }
+      ],
+      "runsCount": 1,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [],
+      "unshipped": true,
       "uses": [],
       "usesWorkflowToken": false
     }
@@ -11162,6 +11647,16 @@
       "to": "state"
     },
     {
+      "from": "fuzz",
+      "kind": "file",
+      "to": "runtime-persistence"
+    },
+    {
+      "from": "fuzz",
+      "kind": "file",
+      "to": "runtime-planner"
+    },
+    {
       "from": "state",
       "kind": "file",
       "to": "api-contract"
@@ -11174,10 +11669,20 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "9ec0aa69c0031ac59d477ec47b74f60e2edab041",
-    "tracked": 465
+    "commit": "be282ca3ff94b1cf35be6a5a20bcb0fafe520f5e",
+    "tracked": 476
   },
   "landings": [
+    {
+      "readers": [
+        {
+          "by": ".github/workflows/release-desktop.yml",
+          "confidence": "config"
+        }
+      ],
+      "target": "CHANGELOG.md",
+      "writers": []
+    },
     {
       "readers": [
         {
@@ -11404,6 +11909,11 @@
           "by": "apps/desktop/src-tauri/Cargo.toml",
           "call": "configuration",
           "confidence": "config"
+        },
+        {
+          "by": "fuzz/Cargo.toml",
+          "call": "configuration",
+          "confidence": "config"
         }
       ],
       "target": "crates/runtime-persistence",
@@ -11425,6 +11935,11 @@
           "by": "apps/desktop/src-tauri/Cargo.toml",
           "call": "configuration",
           "confidence": "config"
+        },
+        {
+          "by": "fuzz/Cargo.toml",
+          "call": "configuration",
+          "confidence": "config"
         }
       ],
       "target": "crates/runtime-planner",
@@ -11439,6 +11954,39 @@
         }
       ],
       "target": "crates/runtime-planner/src/validate.rs",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "fuzz/Cargo.toml",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "fuzz/fuzz_targets/fuzz_persistence_io.rs",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "fuzz/Cargo.toml",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "fuzz/fuzz_targets/fuzz_prompt_and_mock.rs",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "fuzz/Cargo.toml",
+          "call": "configuration",
+          "confidence": "config"
+        }
+      ],
+      "target": "fuzz/fuzz_targets/fuzz_validate_plan.rs",
       "writers": []
     },
     {
@@ -11905,6 +12453,16 @@
       "field": "devDependencies",
       "kind": "registry",
       "manifest": "packages/domain/package.json",
+      "name": "fast-check",
+      "purl": "pkg:npm/fast-check",
+      "range": "^4.11.0",
+      "version": "4.11.0",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/domain/package.json",
       "name": "vitest",
       "purl": "pkg:npm/vitest",
       "range": "^4.1.12",
@@ -12026,7 +12584,7 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 94,
+  "testFiles": 99,
   "unassigned": [],
   "workspaces": [
     "apps/desktop",

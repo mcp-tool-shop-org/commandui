@@ -1,17 +1,3 @@
-// Pulls in the comctl32 v6 manifest. Bins already get that from tauri-build.
-#[cfg(windows)]
-#[link(name = "commandui_test_manifest", kind = "static", modifiers = "+whole-archive")]
-extern "C" {
-    fn commandui_test_manifest_anchor();
-}
-
-fn keep_windows_manifest_linked() {
-    #[cfg(windows)]
-    unsafe {
-        commandui_test_manifest_anchor();
-    }
-}
-
 use crate::state::AppState;
 use commandui_runtime_core::events::{NoopSink, RuntimeEventSink};
 use commandui_runtime_core::session::SessionExecState;
@@ -32,7 +18,6 @@ fn new_state() -> AppState {
 }
 
 fn test_app() -> (tauri::App<MockRuntime>, WebviewWindow<MockRuntime>) {
-    keep_windows_manifest_linked();
     let app = mock_builder()
         .manage(new_state())
         .invoke_handler(tauri::generate_handler![
