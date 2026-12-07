@@ -14,6 +14,7 @@
   <a href="https://mcp-tool-shop-org.github.io/commandui/"><img src="https://img.shields.io/badge/Landing_Page-live-blue" alt="Landing Page" /></a>
   <a href="https://mcp-tool-shop-org.github.io/commandui/handbook/"><img src="https://img.shields.io/badge/Handbook-read-blue" alt="Handbook" /></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/mcp-tool-shop-org/commandui"><img src="https://api.scorecard.dev/projects/github.com/mcp-tool-shop-org/commandui/badge" alt="OpenSSF Scorecard" /></a>
+  <a href="https://www.bestpractices.dev/projects/17721"><img src="https://www.bestpractices.dev/projects/17721/badge" alt="OpenSSF Best Practices" /></a>
 </p>
 
 A shell for people the terminal shuts out. CommandUI explains every result in plain words, lets you ask for a command in plain words, and never runs a drafted command until you have seen it and approved it.
