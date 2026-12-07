@@ -56,6 +56,11 @@ fn test_app() -> (tauri::App<MockRuntime>, WebviewWindow<MockRuntime>) {
     (app, webview)
 }
 
+#[cfg(windows)]
+const LOCAL_IPC_ORIGIN: &str = "http://tauri.localhost";
+#[cfg(not(windows))]
+const LOCAL_IPC_ORIGIN: &str = "tauri://localhost";
+
 fn ipc(webview: &WebviewWindow<MockRuntime>, cmd: &str, body: Value) -> Result<Value, Value> {
     match get_ipc_response(
         webview,
@@ -63,7 +68,7 @@ fn ipc(webview: &WebviewWindow<MockRuntime>, cmd: &str, body: Value) -> Result<V
             cmd: cmd.into(),
             callback: tauri::ipc::CallbackFn(0),
             error: tauri::ipc::CallbackFn(1),
-            url: "http://tauri.localhost".parse().unwrap(),
+            url: LOCAL_IPC_ORIGIN.parse().unwrap(),
             body: tauri::ipc::InvokeBody::Json(body),
             headers: Default::default(),
             invoke_key: INVOKE_KEY.to_string(),
