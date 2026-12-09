@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.4] - 2026-12-08
+
+- chore(security): OpenSSF Scorecard & Best Practices hardening, Dependabot config, pinned GitHub Actions/Atlas (`1.28.0`), OSV/lockfile advisory cleanup, and immutable draft release workflow (#19, #20, #21, #22, #23)
+- test(fuzz): add Rust cargo-fuzz targets + planner fuzz corpus regression tests and TypeScript domain property-based fuzz tests (#22)
+- fix(ci): resolve Tauri IPC origin test on Windows/Linux and Linux clippy mut-binding warning (#22)
+
 ## [1.0.3] - 2026-12-01
 
 - fix(deps): bump @babel/core to 7.29.16 via pnpm-workspace override (GHSA-4x5r-pxfx-6jf8) (#17)

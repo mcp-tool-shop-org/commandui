@@ -1,6 +1,6 @@
 import type { SessionExecState } from "@commandui/api-contract";
 
-export const APP_VERSION = "1.0.2";
+export const APP_VERSION = "1.0.4";
 /** How long a session may stay in "booting" before the UI offers Resync and Close. */
 export const BOOT_STALL_MS = 20_000;
 /** How long a typed command (or an interrupt) may hold a session before the UI explains the way out. */
