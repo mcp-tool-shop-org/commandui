@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.5] - 2026-12-09
+
+- fix(desktop): align `@tauri-apps/api` and `@tauri-apps/cli` (`2.13.0`) with Rust `tauri` `2.13.0` so `tauri build` passes version verification
+
 ## [1.0.4] - 2026-12-08
 
 - chore(security): OpenSSF Scorecard & Best Practices hardening, Dependabot config, pinned GitHub Actions/Atlas (`1.28.0`), OSV/lockfile advisory cleanup, and immutable draft release workflow (#19, #20, #21, #22, #23)
