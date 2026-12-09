@@ -109,7 +109,7 @@ describe("AppShell on the mock bridge", () => {
   it("boots a guided session in browser preview", async () => {
     await boot();
     expect(screen.getByText(/You are looking at CommandUI in a browser/)).toBeInTheDocument();
-    expect(screen.getByText(/v1\.0\.4/)).toBeInTheDocument();
+    expect(screen.getByText(/v1\.0\.5/)).toBeInTheDocument();
     expect(document.querySelector(".plan-column")).toHaveTextContent("Switch to Ask and describe a task.");
     expect(screen.getByRole("tab", { name: "Session 1" })).toBeInTheDocument();
   });

@@ -447,7 +447,7 @@ dependencies = [
 
 [[package]]
 name = "commandui-desktop"
-version = "1.0.4"
+version = "1.0.5"
 dependencies = [
  "commandui-runtime-core",
  "commandui-runtime-persistence",
