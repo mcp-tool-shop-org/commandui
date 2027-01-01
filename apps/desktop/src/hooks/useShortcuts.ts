@@ -14,6 +14,13 @@ export function useShortcuts(shortcuts: ShortcutDef[]): void {
   useEffect(() => {
     function handler(event: KeyboardEvent) {
       const match = resolveShortcut(shortcuts, event, currentZone);
+      if (match?.context.includes("plan")) {
+        // A zone can be stale during a focus transition or panel unmount.
+        const panel = document.activeElement?.closest(".plan-panel");
+        if (!panel || (event.target instanceof Element && !panel.contains(event.target))) return;
+      }
+      if (match && match.id.startsWith("plan-") &&
+          document.querySelector('[role="dialog"][aria-modal="true"]')) return;
       if (match) {
         event.preventDefault();
         event.stopPropagation();

@@ -134,8 +134,20 @@ fn scan_for_truncating_redirect(chars: &[char], literal: &[usize]) -> Scan {
                     }
                     let mut j = i + 1;
                     if chars.get(j) == Some(&'&') {
-                        i = j + 1;
-                        continue;
+                        // Descriptor duplication/close is not a file write.
+                        j += 1;
+                        let start = j;
+                        while chars.get(j).is_some_and(char::is_ascii_digit) {
+                            j += 1;
+                        }
+                        if chars.get(j) == Some(&'-') {
+                            j += 1;
+                        }
+                        if j > start && chars.get(j).is_none_or(|c| c.is_whitespace() || matches!(c, ';' | '|' | '&' | ')')) {
+                            i = j;
+                            continue;
+                        }
+                        j = start;
                     }
                     if chars.get(j) == Some(&'|') {
                         j += 1;
@@ -228,15 +240,15 @@ fn pipes_into_a_code_runner(command: &str) -> bool {
                         continue;
                     }
                     let rest: String = chars[i + 1..].iter().collect();
-                    let first = command_tokens(&rest).into_iter().next().unwrap_or_default();
-                    // `sudo sh` and `env sh` are the same thing.
-                    let first = if matches!(token_base(&first), "sudo" | "env" | "doas" | "command" | "exec" | "xargs") {
-                        command_tokens(&rest).into_iter().nth(1).unwrap_or_default()
-                    } else {
-                        first
-                    };
-                    if is_code_runner(token_base(&first)) {
-                        return true;
+                    let tokens = command_tokens(&rest);
+                    if let Some(first) = tokens.first() {
+                        let base = token_base(first);
+                        let wrapper = matches!(base, "sudo" | "env" | "doas" | "command" | "exec" | "xargs" | "timeout" | "nice" | "nohup" | "stdbuf");
+                        // Wrappers may nest and have options with operands. Treat an
+                        // interpreter anywhere in that stage as requiring review.
+                        if is_code_runner(base) || (wrapper && tokens[1..].iter().any(|t| is_code_runner(token_base(t)))) {
+                            return true;
+                        }
                     }
                 }
             }
@@ -298,6 +310,21 @@ fn overwrites_file_by_command(tokens: &[String]) -> bool {
 }
 
 pub fn command_floor(command: &str) -> CommandFloor {
+    let mut floor = scan_command(command);
+    // Preserve Windows path classification. A shell may instead consume
+    // backslashes as escapes, so the second reading can only add safeguards.
+    if command.contains('\\') {
+        let joined = command.replace("\\\r\n", "").replace("\\\n", "").replace('\\', "");
+        let other = scan_command(&joined);
+        floor.destructive |= other.destructive;
+        floor.escalates_privileges |= other.escalates_privileges;
+        floor.truncates_file |= other.truncates_file;
+        floor.high_risk |= other.high_risk;
+    }
+    floor
+}
+
+fn scan_command(command: &str) -> CommandFloor {
     let mut floor = CommandFloor {
         destructive: false,
         escalates_privileges: false,
@@ -306,7 +333,9 @@ pub fn command_floor(command: &str) -> CommandFloor {
     };
     let tokens = command_tokens(command);
     let raw = raw_tokens(command);
-    if overwrites_file_by_command(&tokens) {
+    // An append option only applies within its own command.
+    if command.split([';', '|', '&', '\n', '\r', '(', ')', '{', '}'])
+        .any(|stage| overwrites_file_by_command(&command_tokens(stage))) {
         floor.truncates_file = true;
     }
     let has_after = |start: usize, wanted: &str| tokens[start + 1..].iter().any(|t| t == wanted);
@@ -963,6 +992,23 @@ format E:",
         // A real quoted `>` is still ignored.
         for cmd in ["echo 'a > b'", "echo \"it's > b\"", "echo 'it''s > b'"] {
             assert!(!command_floor(cmd).truncates_file, "{cmd}");
+        }
+    }
+
+    #[test]
+    fn review_covers_ambiguous_syntax_and_preserves_descriptor_copies() {
+        for text in [r"te\e", "sample >& notes.txt", "tee first; tee -a second", "sample | env -- command node"] {
+            let mut plan = valid_plan();
+            plan.command = text.into();
+            accept_llm_plan(&mut plan).unwrap();
+            assert!(plan.requires_approval);
+            assert_ne!(plan.risk, "low");
+        }
+        for text in ["sample 2>&1", "sample >&-", "tee -a notes", "sample | env sort"] {
+            let mut plan = valid_plan();
+            plan.command = text.into();
+            accept_llm_plan(&mut plan).unwrap();
+            assert!(!plan.requires_approval);
         }
     }
 

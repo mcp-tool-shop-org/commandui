@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { WelcomeScreen } from "./WelcomeScreen";
 
 function setup(showAtStartup = true) {
@@ -115,4 +116,13 @@ describe("WelcomeScreen", () => {
     fireEvent.click(box);
     expect(onShowAtStartupChange).toHaveBeenLastCalledWith(true);
   });
+});
+
+it("wraps forward to the startup checkbox and back to Get started", async () => {
+  const user = userEvent.setup();
+  setup();
+  await user.tab();
+  expect(screen.getByRole("checkbox")).toHaveFocus();
+  await user.tab({ shift: true });
+  expect(screen.getByRole("button", { name: "Get started" })).toHaveFocus();
 });
