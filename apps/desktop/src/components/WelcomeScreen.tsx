@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useModalDialog } from "../lib/useModalDialog";
 import mark from "../assets/commandui-mark.png";
 
 type Props = {
@@ -18,53 +18,7 @@ const SHORTCUTS: Array<[string, string]> = [
 ];
 
 export function WelcomeScreen({ onStart, showAtStartup, onShowAtStartupChange, plannerModel }: Props) {
-  const dialogRef = useRef<HTMLElement>(null);
-  const startRef = useRef<HTMLButtonElement>(null);
-  const onStartRef = useRef(onStart);
-  onStartRef.current = onStart;
-
-  // Modal while open. The terminal takes focus when its shell becomes ready,
-  // which can be after this opens: focus is pulled back, and keys aimed
-  // anywhere else are held so nothing is typed into the shell behind.
-  // Enter (outside the checkbox) and Escape close it from anywhere.
-  useEffect(() => {
-    const inside = (node: EventTarget | null) =>
-      node instanceof Node && dialogRef.current !== null && dialogRef.current.contains(node);
-    // A dialog rendered later (help, a confirm) is on top. This one yields so it
-    // does not close itself or pull focus out of that dialog.
-    const isTop = () => {
-      const root = dialogRef.current;
-      if (!root) return false;
-      const dialogs = document.querySelectorAll("[role='dialog'][aria-modal='true']");
-      return dialogs.length === 0 || dialogs[dialogs.length - 1] === root;
-    };
-    const onKey = (e: KeyboardEvent) => {
-      if (!isTop()) return;
-      const onCheckbox = e.target instanceof HTMLInputElement && e.target.type === "checkbox";
-      if (e.key === "Escape" || (e.key === "Enter" && !onCheckbox)) {
-        e.preventDefault();
-        e.stopPropagation();
-        onStartRef.current();
-        return;
-      }
-      if (!inside(e.target)) {
-        e.preventDefault();
-        e.stopPropagation();
-        startRef.current?.focus();
-      }
-    };
-    const onFocus = (e: FocusEvent) => {
-      if (!isTop()) return;
-      if (!inside(e.target)) startRef.current?.focus();
-    };
-    startRef.current?.focus();
-    window.addEventListener("keydown", onKey, true);
-    document.addEventListener("focusin", onFocus, true);
-    return () => {
-      window.removeEventListener("keydown", onKey, true);
-      document.removeEventListener("focusin", onFocus, true);
-    };
-  }, []);
+  const dialogRef = useModalDialog<HTMLElement>(true, onStart, "welcome");
 
   return (
     <div className="welcome-overlay">
@@ -134,7 +88,7 @@ export function WelcomeScreen({ onStart, showAtStartup, onShowAtStartupChange, p
             />{" "}
             Show this when CommandUI opens
           </label>
-          <button ref={startRef} type="button" className="primary" onClick={onStart}>
+          <button data-autofocus type="button" className="primary" onClick={onStart}>
             Get started
           </button>
         </footer>
