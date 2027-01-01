@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { MemorySuggestion } from "@commandui/domain";
 import {
@@ -450,10 +450,18 @@ describe("AppShell on the mock bridge", () => {
   it("closes a session that still has a command running", async () => {
     const user = await boot();
     await user.click(screen.getByRole("button", { name: "Command" }));
-    await user.type(screen.getByPlaceholderText("Type a command…"), "echo hello{Enter}");
-    await screen.findByRole("button", { name: "Stop the command" });
-    await user.click(screen.getByRole("button", { name: "Close Session 1" }));
-    await user.click(screen.getByRole("button", { name: "Close session" }));
+    // Hold the simulated completion timer while the user reviews the dialog.
+    // The machine's rendering speed must not decide whether the command finished.
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    try {
+      await user.type(screen.getByPlaceholderText("Type a command…"), "echo hello{Enter}");
+      await act(async () => { await vi.advanceTimersByTimeAsync(60); });
+      expect(screen.getByRole("button", { name: "Stop the command" })).toBeInTheDocument();
+      await user.click(screen.getByRole("button", { name: "Close Session 1" }));
+      await user.click(screen.getByRole("button", { name: "Close session" }));
+    } finally {
+      vi.useRealTimers();
+    }
     await waitFor(() => {
       expect(screen.queryByRole("tab", { name: "Session 1" })).toBeNull();
     });
