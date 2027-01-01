@@ -12,7 +12,11 @@ for (const key of ['USERPROFILE', 'CARGO_HOME', 'RUSTUP_HOME', 'GITHUB_WORKSPACE
       if (index < 0) continue;
       const next = binary.subarray(index, index + 320).toString(encoding).replaceAll('\\', '/');
       const kind = next.includes('/registry/') ? 'registry' : next.includes('/toolchains/') ? 'toolchain' : 'other';
-      throw new Error('Build path embedded in the Store executable (' + key + ', ' + kind + ', ' + encoding + ')');
+      // Classify only known source types. Never print bytes from the executable.
+      const extension = next.split('\0', 1)[0].match(/\.(rs|c|cc|cpp|h|hpp|pdb)\b/i)?.[1] ?? 'unknown';
+      const dependency = next.match(/\/(aws-lc-sys|libsqlite3-sys|ring|tauri|tokio|windows)-\d/)?.[1] ?? 'other';
+      throw new Error('Build path embedded in the Store executable (' +
+        [key, kind, encoding, extension, dependency].join(', ') + ')');
     }
   }
 }
