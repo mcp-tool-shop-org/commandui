@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { MemorySuggestion } from "@commandui/domain";
 import {
@@ -360,6 +360,26 @@ describe("AppShell on the mock bridge", () => {
     await waitFor(() => {
       expect(within(drawer).queryAllByText("echo hello")).toEqual([]);
     });
+  });
+
+  it("refuses an approval shortcut when the session folder changed before React repainted", async () => {
+    const user = await boot();
+    await user.type(screen.getByPlaceholderText("Describe what you want to do…"), "show files{Enter}");
+    const run = await screen.findByRole("button", { name: "Run Plan" });
+    expect(run).toBeEnabled();
+    const { activeSessionId, updateSession } = useSessionStore.getState();
+    if (!activeSessionId) throw new Error("No session");
+    act(() => {
+      run.focus();
+      // One turn, before the panel can send a new confirmation to the shell.
+      updateSession(activeSessionId, { cwd: "/archive/projects" });
+      run.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", ctrlKey: true, bubbles: true }));
+    });
+    expect(await screen.findByText(/The working folder changed. Review the plan again/)).toBeInTheDocument();
+    expect(screen.queryByText(/Approved:/)).toBeNull();
+    expect(run).toBeDisabled();
+    await user.type(screen.getByLabelText("Type projects to run this"), "projects");
+    expect(run).toBeEnabled();
   });
 
   it("remembers an edited plan command as a substitution", async () => {
