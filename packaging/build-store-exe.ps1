@@ -6,19 +6,7 @@
 $ErrorActionPreference = 'Stop'
 
 $RepoRoot = Split-Path $PSScriptRoot -Parent
-$userProfile = $env:USERPROFILE
-if (-not $userProfile) { throw 'USERPROFILE is not set' }
-
-$prefixes = @(
-    ('\\?\' + $userProfile),
-    $userProfile,
-    ($userProfile -replace '\\', '/')
-)
-if ($env:CARGO_HOME) {
-    $prefixes += $env:CARGO_HOME
-    $prefixes += ($env:CARGO_HOME -replace '\\', '/')
-}
-$env:RUSTFLAGS = ($prefixes | ForEach-Object { "--remap-path-prefix=$_=/src" }) -join ' '
+& "$PSScriptRoot/set-store-paths.ps1"
 
 Set-Location $RepoRoot
 pnpm --filter @commandui/desktop exec tauri build --no-bundle

@@ -105,6 +105,8 @@ Assert-Identity $sourceId 'packaging/msix/AppxManifest.xml'
 
 if (-not $Exe) { $Exe = Find-Exe }
 if (-not (Test-Path $Exe)) { throw "Executable not found: $Exe" }
+& node "$PSScriptRoot/check-build-paths.mjs" $Exe
+if ($LASTEXITCODE -ne 0) { throw 'Build path check failed' }
 $exeItem = Get-Item $Exe
 if ($exeItem.Length -lt 1MB) {
     throw "Executable is $($exeItem.Length) bytes. A Tauri release binary is larger than that."

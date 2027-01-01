@@ -75,7 +75,12 @@ jobs:
       - run: pnpm install --frozen-lockfile
 
       - name: Build Tauri app
-        run: pnpm --filter @commandui/desktop tauri:build
+        shell: pwsh
+        run: |
+          node packaging/check-tauri.mjs
+          if ($LASTEXITCODE -ne 0) { throw 'Tauri version mismatch' }
+          ./packaging/set-store-paths.ps1
+          pnpm --filter @commandui/desktop tauri:build
 
       - name: Pack unsigned Store MSIX
         shell: pwsh
