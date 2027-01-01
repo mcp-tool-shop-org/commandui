@@ -63,6 +63,7 @@ const mockWorkflows: Array<Record<string, unknown>> = [];
 const mockMemoryItems: Array<Record<string, unknown>> = [];
 const mockMemorySuggestions: Array<Record<string, unknown>> = [];
 const mockRunningExecs = new Set<string>();
+let completionDelayMs: number | undefined;
 const pendingTimers = new Set<ReturnType<typeof setTimeout>>();
 
 function later(fn: () => void, ms: number) {
@@ -74,7 +75,8 @@ function later(fn: () => void, ms: number) {
 }
 
 /** Drop leftover sessions and timers so one test cannot leak into the next. */
-export function resetMockBridge() {
+export function resetMockBridge(options: { completionDelayMs?: number } = {}) {
+  completionDelayMs = options.completionDelayMs;
   for (const id of pendingTimers) clearTimeout(id);
   pendingTimers.clear();
   sessionCounter = 0;
@@ -190,7 +192,7 @@ const handlers: Record<string, (args: Record<string, unknown>) => unknown> = {
         execState: "ready",
         changedAt: new Date().toISOString(),
       });
-    }, 200 + outputLines.length * 80);
+    }, completionDelayMs ?? 200 + outputLines.length * 80);
 
     return {
       execution: {
