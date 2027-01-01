@@ -71,6 +71,7 @@ fn fuzz_corpus_json_plan_payloads_fail_closed() {
 #[test]
 fn fuzz_corpus_generated_commands_preserve_safety_floor() {
     let tokens = [
+        "env", "command", "timeout", "--", ">&", r"te\e", "--append", "Out-File", "-Append",
         "ls", "echo", "git", "push", "--force", "rm", "-rf", "sudo", "curl", "|", "sh", ">",
         ">>", "2>&1", "/dev/null", "out.txt", "'", "\"", "r''m", "pwsh", "-enc", "AAAA", ";",
         "&&", "$(whoami)", "`id`", "Remove-Item", "-Recurse", "Set-Content", "tee", "-a",
