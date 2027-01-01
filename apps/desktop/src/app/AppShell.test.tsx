@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { MemorySuggestion } from "@commandui/domain";
 import {
@@ -362,12 +362,36 @@ describe("AppShell on the mock bridge", () => {
     });
   });
 
+  it("refuses an approval shortcut when the session folder changed before React repainted", async () => {
+    const user = await boot();
+    await user.type(screen.getByPlaceholderText("Describe what you want to do…"), "show files{Enter}");
+    const run = await screen.findByRole("button", { name: "Run Plan" });
+    expect(run).toBeEnabled();
+    const { activeSessionId, updateSession } = useSessionStore.getState();
+    if (!activeSessionId) throw new Error("No session");
+    act(() => {
+      run.focus();
+      // One turn, before the panel can send a new confirmation to the shell.
+      updateSession(activeSessionId, { cwd: "/archive/projects" });
+      run.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", ctrlKey: true, bubbles: true }));
+    });
+    expect(await screen.findByText(/The working folder changed. Review the plan again/)).toBeInTheDocument();
+    expect(screen.queryByText(/Approved:/)).toBeNull();
+    expect(run).toBeDisabled();
+    await user.type(screen.getByLabelText("Type projects to run this"), "projects");
+    expect(run).toBeEnabled();
+  });
+
   it("remembers an edited plan command as a substitution", async () => {
     const user = await boot();
     await user.type(screen.getByPlaceholderText("Describe what you want to do…"), "say hello{Enter}");
     const draft = await screen.findByDisplayValue(/practice plan for: say hello/);
     await user.clear(draft);
     await user.type(draft, "echo edited");
+    expect(screen.getByRole("button", { name: "Run Plan" })).toBeDisabled();
+    await user.keyboard("{Control>}{Enter}{/Control}");
+    expect(screen.queryByText(/Approved: echo edited/)).toBeNull();
+    await user.type(screen.getByLabelText("Type projects to run this"), "projects");
     await user.click(screen.getByRole("button", { name: "Run Plan" }));
     expect(await screen.findByText(/Approved: echo edited/)).toBeInTheDocument();
     expect(await screen.findByText(/Use "echo edited" instead of/)).toBeInTheDocument();
