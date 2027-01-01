@@ -146,6 +146,6 @@ describe("AppShell against the Tauri bridge", () => {
     expect(await screen.findByRole("heading", { name: "CommandUI could not start" })).toBeInTheDocument();
     expect(screen.getByText(/backend down/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Retry" }));
-    expect(navigationErrors).toContain("Not implemented: navigation (except hash changes)");
+    expect(navigationErrors).toContain("Not implemented: navigation to another Document");
   });
 });

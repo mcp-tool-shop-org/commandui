@@ -39,7 +39,7 @@ describe("ErrorBoundary", () => {
     expect(writeText).toHaveBeenCalledWith(expect.stringContaining("render blew up"));
 
     await user.click(screen.getByRole("button", { name: "Reload App" }));
-    expect(navigationErrors).toContain("Not implemented: navigation (except hash changes)");
+    expect(navigationErrors).toContain("Not implemented: navigation to another Document");
 
     error.mockRestore();
   });

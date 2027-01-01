@@ -448,6 +448,9 @@ describe("AppShell on the mock bridge", () => {
   });
 
   it("closes a session that still has a command running", async () => {
+    // Keep just the mock command alive throughout the interaction. The
+    // normal five-second test timeout is well inside this command's lifetime.
+    resetMockBridge({ completionDelayMs: 30_000 });
     const user = await boot();
     await user.click(screen.getByRole("button", { name: "Command" }));
     await user.type(screen.getByPlaceholderText("Type a command…"), "echo hello{Enter}");
