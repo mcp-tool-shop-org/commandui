@@ -19,8 +19,12 @@ function undoButton(): HTMLElement | null {
  * A dialog rendered later in the document is treated as on top, so a confirm
  * can sit over a drawer without the drawer stealing Escape or focus.
  */
-export function useModalDialog(open: boolean, onClose: () => void) {
-  const ref = useRef<HTMLDivElement>(null);
+export function useModalDialog<T extends HTMLElement = HTMLDivElement>(
+  open: boolean,
+  onClose: () => void,
+  mode: "drawer" | "strict" | "welcome" = "drawer",
+) {
+  const ref = useRef<T>(null);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
 
@@ -49,13 +53,26 @@ export function useModalDialog(open: boolean, onClose: () => void) {
         onCloseRef.current();
         return;
       }
+      if (mode === "welcome" && event.key === "Enter" &&
+          !(event.target instanceof HTMLInputElement && event.target.type === "checkbox")) {
+        event.preventDefault();
+        event.stopPropagation();
+        onCloseRef.current();
+        return;
+      }
+      if (mode !== "drawer" && (!(event.target instanceof Node) || !root.contains(event.target))) {
+        event.preventDefault();
+        event.stopPropagation();
+        focusFirst();
+        return;
+      }
       if (event.key !== "Tab") return;
       const items = focusable(root);
       if (items.length === 0) {
         event.preventDefault();
         return;
       }
-      const undo = undoButton();
+      const undo = mode === "drawer" ? undoButton() : null;
       const active = document.activeElement as HTMLElement | null;
       const inUndo = undo != null && active === undo;
       if (inUndo) {
@@ -84,7 +101,7 @@ export function useModalDialog(open: boolean, onClose: () => void) {
     const onFocus = (event: FocusEvent) => {
       if (!root || !isTop()) return;
       if (event.target instanceof Node && root.contains(event.target)) return;
-      if (event.target instanceof Element && event.target.closest(".undo-bar")) return;
+      if (mode === "drawer" && event.target instanceof Element && event.target.closest(".undo-bar")) return;
       focusFirst();
     };
 
@@ -96,7 +113,7 @@ export function useModalDialog(open: boolean, onClose: () => void) {
       document.removeEventListener("focusin", onFocus, true);
       previous?.focus();
     };
-  }, [open]);
+  }, [open, mode]);
 
   return ref;
 }

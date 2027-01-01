@@ -255,6 +255,12 @@ export function PlanPanel({
       tabIndex={0}
       aria-label="Command plan"
       onFocus={() => setFocusZone("plan")}
+      onBlur={(event) => {
+        if (event.relatedTarget instanceof Node && event.currentTarget.contains(event.relatedTarget)) return;
+        if (useFocusStore.getState().currentZone === "plan") {
+          useFocusStore.setState({ currentZone: null, previousZone: "plan" });
+        }
+      }}
     >
       {plannerSource === "mock" && (
         <div className="plan-practice-notice muted">

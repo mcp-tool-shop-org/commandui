@@ -2732,6 +2732,7 @@ export function AppShell() {
   }, [settingsOpen]);
 
   const shellStyle = { "--ui-scale": String(fontScale(fontSize)) } as CSSProperties;
+  const backgroundInert = welcomeOpen || pendingConfirm !== null;
   const shellClass = narrowLayout ? "app-shell layout-narrow" : "app-shell";
 
   useLayoutEffect(() => {
@@ -2789,7 +2790,7 @@ export function AppShell() {
   // --- Render ---
   return (
     <div ref={shellRef} className={shellClass} style={shellStyle}>
-      <header className="topbar">
+      <header className="topbar" inert={backgroundInert}>
         <h1 className="visually-hidden">CommandUI</h1>
         <div className="visually-hidden" role="status" aria-atomic="true">
           {liveMessage}
@@ -2826,7 +2827,7 @@ export function AppShell() {
       </header>
 
       {undoMessage && (
-        <div className="undo-bar" role="status">
+        <div className="undo-bar" role="status" inert={backgroundInert}>
           <span>{undoMessage}</span>
           <button type="button" onClick={undoPending}>
             Undo
@@ -2841,6 +2842,7 @@ export function AppShell() {
       )}
 
       <main
+        inert={backgroundInert}
         className={`main-layout ${!showPlanColumn ? "classic-no-plan" : ""}`}
       >
         <section className="terminal-column">
