@@ -264,7 +264,7 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "e0ee90f44cd4a402ee73e21158d1ff2f9bb0fe74ed60e7649d03377d8d52794f",
+          "hash": "a9656ee3788f6b5603ca5dc51c417e9039bc9dee4f738d4f044c467cab3ee26e",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -272,7 +272,7 @@
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "00f68841c1183c5be5f991962f9fb95feab997bafb0008c0461644d318a3a940",
+          "hash": "6b1970b8bc7f60e8e189a47dc8d6264441bb2377cee07001066497034a16617f",
           "path": ".github/workflows/release-desktop.yml"
         },
         {
@@ -640,7 +640,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 21,
+      "testedBy": 23,
       "unresolvedSites": 0
     },
     {
@@ -950,7 +950,7 @@
           "path": "apps/desktop/index.html"
         },
         {
-          "hash": "d0a43e056a0db330bb3f825248ec0c2529676515d730b463e8090251fe5fe042",
+          "hash": "c26b4829ae80a91400153b9f9cac4cbee7fee78e32850386413998dc9b9b8626",
           "path": "apps/desktop/package.json"
         },
         {
@@ -978,7 +978,7 @@
           "path": "apps/desktop/playwright.config.ts"
         },
         {
-          "hash": "c063035162e7c5ec6512e1c9cd6e6c8c3263083dfc8d397b5a953ee3e040b31b",
+          "hash": "c25a95911f332329dc41c94b2c56f9d8597f3e7311a3dca6c7ea2106c5a4da13",
           "path": "apps/desktop/src-tauri/Cargo.toml"
         },
         {
@@ -1147,20 +1147,20 @@
             {
               "in": "ipc",
               "kind": "match-err",
-              "line": 73
+              "line": 78
             },
             {
               "in": "ipc",
               "kind": "err",
-              "line": 73
+              "line": 78
             },
             {
               "in": "session_and_terminal_commands_cover_lifecycle",
               "kind": "match-err",
-              "line": 593
+              "line": 598
             }
           ],
-          "hash": "e51b3090f130aab4b51e47cc0a0b1343301667456f28b237de90aee02e9579f7",
+          "hash": "44b212d3c60b10a2c81367337263ef57b4f4a67b3f5de082ba10a4e9257a8083",
           "importOrder": [
             "apps/desktop/src-tauri/src/state.rs",
             "crates/runtime-core/src/events.rs",
@@ -1498,7 +1498,7 @@
           "path": "apps/desktop/src-tauri/src/types/mod.rs"
         },
         {
-          "hash": "797a87e3e3303833e15309d139847afa73fd79877b607ccdb786a8ea3bf61a15",
+          "hash": "5d427e07d006a4b39ed303e0b4107da1b67ffc93e06a65d2ec3e5871fe02b18b",
           "path": "apps/desktop/src-tauri/tauri.conf.json"
         },
         {
@@ -1686,6 +1686,140 @@
           "testFramework": "vitest"
         },
         {
+          "hash": "9a88fa5b8ab836bf60a4f2bcca929143a96d2fb5b5757314dba69eb9aff8a2b2",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "afterEach"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "vi"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "act"
+                },
+                {
+                  "name": "cleanup"
+                },
+                {
+                  "name": "render"
+                },
+                {
+                  "name": "screen"
+                },
+                {
+                  "name": "waitFor"
+                }
+              ],
+              "purl": "pkg:npm/%40testing-library/react",
+              "specifier": "@testing-library/react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40testing-library/user-event",
+              "specifier": "@testing-library/user-event",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "useComposerStore"
+                },
+                {
+                  "name": "useExecutionStore"
+                },
+                {
+                  "name": "useFocusStore"
+                },
+                {
+                  "name": "useHistoryStore"
+                },
+                {
+                  "name": "useMemoryStore"
+                },
+                {
+                  "name": "useSessionStore"
+                },
+                {
+                  "name": "useSettingsStore"
+                },
+                {
+                  "name": "useWorkflowRunStore"
+                },
+                {
+                  "name": "useWorkflowStore"
+                }
+              ],
+              "purl": "pkg:npm/%40commandui/state",
+              "specifier": "@commandui/state",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/state/src/index.ts",
+            "apps/desktop/src/lib/mockBridge.ts",
+            "apps/desktop/src/app/AppShell.tsx"
+          ],
+          "importsFiles": [
+            "apps/desktop/src/app/AppShell.tsx",
+            "apps/desktop/src/lib/mockBridge.ts",
+            "packages/state/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/%40commandui/state"
+            },
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/%40testing-library/react"
+            },
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/%40testing-library/user-event"
+            },
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "apps/desktop/src/app/AppShell.resilience.test.tsx",
+          "testFramework": "vitest"
+        },
+        {
           "hash": "3a631e473d1e2c48b4d20394d380e12200e07abf8b703f82c6ac30b4a1700de7",
           "importNames": [
             {
@@ -1839,7 +1973,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "d9c6963fcedb588b67353d25ca872301cf9b97d428bc2b93f194c0c82499fc2f",
+          "hash": "80f4548e22e2ad6880933c5a1fe5b1d1acbe03c74b3fb034521f9bd42b8f0da1",
           "importNames": [
             {
               "form": "import",
@@ -1970,7 +2104,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "0ef8ecf9b97b9dded4fcb70c96bdb381f1cf123f24f343c318201c283a305fd5",
+          "hash": "df433ef9b220a0eb112e9017e903b3bd6249a69ec98973226992d504f8228454",
           "importNames": [
             {
               "form": "import",
@@ -2003,6 +2137,9 @@
               "form": "import",
               "line": 2,
               "names": [
+                {
+                  "name": "act"
+                },
                 {
                   "name": "cleanup"
                 },
@@ -2128,192 +2265,32 @@
           ],
           "failurePaths": [
             {
-              "in": "refreshSessionStatuses",
-              "kind": "catch",
-              "line": 480
-            },
-            {
-              "in": "reconcileSessionStates",
-              "kind": "catch",
-              "line": 569
-            },
-            {
-              "in": "boot",
-              "kind": "catch",
-              "line": 623
-            },
-            {
-              "in": "boot",
-              "kind": "catch",
-              "line": 631
-            },
-            {
-              "in": "boot",
-              "kind": "catch",
-              "line": 657
-            },
-            {
-              "in": "boot",
-              "kind": "catch",
-              "line": 677
-            },
-            {
-              "in": "boot",
-              "kind": "catch",
-              "line": 685
-            },
-            {
-              "in": "boot",
-              "kind": "catch",
-              "line": 692
-            },
-            {
-              "in": "boot",
-              "kind": "catch",
-              "line": 700
-            },
-            {
-              "in": "boot",
-              "kind": "catch",
-              "line": 708
-            },
-            {
               "in": "handleSubmit",
               "kind": "catch",
-              "line": 1390
-            },
-            {
-              "in": "handleSubmit",
-              "kind": "throw",
-              "line": 1392
-            },
-            {
-              "in": "handleSubmit",
-              "kind": "catch",
-              "line": 1458
+              "line": 644
             },
             {
               "in": "handleApprovePlan",
               "kind": "catch",
-              "line": 1598
-            },
-            {
-              "in": "handleApprovePlan",
-              "kind": "throw",
-              "line": 1608
+              "line": 800
             },
             {
               "in": "handleApprovePlan",
               "kind": "catch",
-              "line": 1622
-            },
-            {
-              "in": "handleApprovePlan",
-              "kind": "catch",
-              "line": 1632
-            },
-            {
-              "in": "handleSaveWorkflow",
-              "kind": "catch",
-              "line": 1701
-            },
-            {
-              "in": "handleInterrupt",
-              "kind": "catch",
-              "line": 1770
-            },
-            {
-              "in": "handleResync",
-              "kind": "catch",
-              "line": 1792
-            },
-            {
-              "in": "handleCreateSession",
-              "kind": "catch",
-              "line": 1810
-            },
-            {
-              "in": "handleCloseSession",
-              "kind": "catch",
-              "line": 1857
+              "line": 808
             },
             {
               "in": "handleRerunHistoryItem",
               "kind": "catch",
-              "line": 1933
-            },
-            {
-              "in": "handleRerunHistoryItem",
-              "kind": "throw",
-              "line": 1935
-            },
-            {
-              "in": "handleRerunHistoryItem",
-              "kind": "catch",
-              "line": 1941
-            },
-            {
-              "in": "handleSaveWorkflowFromHistory",
-              "kind": "catch",
-              "line": 2029
-            },
-            {
-              "in": "handleRunWorkflow",
-              "kind": "catch",
-              "line": 2217
-            },
-            {
-              "in": "handleRunWorkflow",
-              "kind": "throw",
-              "line": 2219
-            },
-            {
-              "in": "handleRunWorkflow",
-              "kind": "catch",
-              "line": 2295
-            },
-            {
-              "in": "handleAcceptSuggestion",
-              "kind": "throw",
-              "line": 2375
-            },
-            {
-              "in": "handleAcceptSuggestion",
-              "kind": "catch",
-              "line": 2387
-            },
-            {
-              "in": "handleAcceptSuggestion",
-              "kind": "catch",
-              "line": 2404
-            },
-            {
-              "in": "handleWorkflowEditorConfirm",
-              "kind": "catch",
-              "line": 2468
-            },
-            {
-              "in": "handleWorkflowEditorConfirm",
-              "kind": "catch",
-              "line": 2481
-            },
-            {
-              "in": "handleDismissSuggestion",
-              "kind": "catch",
-              "line": 2495
-            },
-            {
-              "in": "generateSuggestions",
-              "kind": "catch",
-              "line": 2565
+              "line": 903
             },
             {
               "in": "refreshPlannerStatus",
               "kind": "catch",
-              "line": 2676
+              "line": 1089
             }
           ],
-          "hash": "4a59020f28c105ea39cb40f35428f739c417d26e4b1b616e5d2f2c08a1ed6971",
+          "hash": "370bf2e692d2d21f9909d111c705fd160c2ee04867e322654c0d1926e0b51fdc",
           "importNames": [
             {
               "form": "import",
@@ -2327,9 +2304,6 @@
                 },
                 {
                   "name": "useLayoutEffect"
-                },
-                {
-                  "name": "useMemo"
                 },
                 {
                   "name": "useRef"
@@ -2370,22 +2344,6 @@
                 {
                   "name": "MemorySuggestion",
                   "type": true
-                },
-                {
-                  "name": "SessionSummary",
-                  "type": true
-                },
-                {
-                  "name": "Workflow",
-                  "type": true
-                },
-                {
-                  "name": "WorkflowRun",
-                  "type": true
-                },
-                {
-                  "name": "WorkflowStepRun",
-                  "type": true
                 }
               ],
               "purl": "pkg:npm/%40commandui/domain",
@@ -2394,19 +2352,7 @@
             },
             {
               "form": "import",
-              "line": 12,
-              "names": [
-                {
-                  "name": "runDetectors"
-                }
-              ],
-              "purl": "pkg:npm/%40commandui/domain",
-              "specifier": "@commandui/domain",
-              "typeOnly": false
-            },
-            {
-              "form": "import",
-              "line": 13,
+              "line": 8,
               "names": [
                 {
                   "name": "PlannerGeneratePlanResponse",
@@ -2435,7 +2381,7 @@
             },
             {
               "form": "import",
-              "line": 20,
+              "line": 15,
               "names": [
                 {
                   "name": "useComposerStore"
@@ -2447,22 +2393,19 @@
                   "name": "useHistoryStore"
                 },
                 {
-                  "name": "useSessionStore"
+                  "name": "useMemoryStore"
                 },
                 {
-                  "name": "useMemoryStore"
+                  "name": "useSessionStore"
                 },
                 {
                   "name": "useSettingsStore"
                 },
                 {
-                  "name": "useWorkflowStore"
-                },
-                {
                   "name": "useWorkflowRunStore"
                 },
                 {
-                  "name": "useFocusStore"
+                  "name": "useWorkflowStore"
                 }
               ],
               "purl": "pkg:npm/%40commandui/state",
@@ -2474,12 +2417,8 @@
             "packages/domain/src/index.ts",
             "packages/api-contract/src/index.ts",
             "packages/state/src/index.ts",
-            "apps/desktop/src/lib/shortcuts.ts",
             "apps/desktop/src/lib/buildPlannerContext.ts",
             "apps/desktop/src/lib/persistInBackground.ts",
-            "apps/desktop/src/hooks/useShortcuts.ts",
-            "apps/desktop/src/features/terminal/terminalClient.ts",
-            "apps/desktop/src/features/terminal/terminalEvents.ts",
             "apps/desktop/src/features/planner/plannerClient.ts",
             "apps/desktop/src/features/persistence/persistenceClient.ts",
             "apps/desktop/src/features/memory/memoryClient.ts",
@@ -2507,21 +2446,31 @@
             "apps/desktop/src/lib/commandError.ts",
             "apps/desktop/src/lib/plannerSource.ts",
             "apps/desktop/src/components/ConfirmDialog.tsx",
-            "apps/desktop/src/lib/mockBridge.ts",
             "apps/desktop/src/lib/displayPath.ts",
             "apps/desktop/src/lib/fontScale.ts",
-            "apps/desktop/src/lib/welcomePref.ts",
             "apps/desktop/src/components/WelcomeScreen.tsx",
-            "apps/desktop/src/app/workflowStepWait.ts",
             "apps/desktop/src/app/execState.ts",
             "apps/desktop/src/app/sessionWatch.ts",
-            "apps/desktop/src/app/terminalReplay.ts"
+            "apps/desktop/src/app/useBootHydration.ts",
+            "apps/desktop/src/app/useCommandLock.ts",
+            "apps/desktop/src/app/useConfirmAndUndo.ts",
+            "apps/desktop/src/app/useMemoryActions.ts",
+            "apps/desktop/src/app/useSessionLifecycle.ts",
+            "apps/desktop/src/app/useShellOverlays.ts",
+            "apps/desktop/src/app/useTerminalBridge.ts",
+            "apps/desktop/src/app/useWorkflowActions.ts"
           ],
           "importsFiles": [
             "apps/desktop/src/app/execState.ts",
             "apps/desktop/src/app/sessionWatch.ts",
-            "apps/desktop/src/app/terminalReplay.ts",
-            "apps/desktop/src/app/workflowStepWait.ts",
+            "apps/desktop/src/app/useBootHydration.ts",
+            "apps/desktop/src/app/useCommandLock.ts",
+            "apps/desktop/src/app/useConfirmAndUndo.ts",
+            "apps/desktop/src/app/useMemoryActions.ts",
+            "apps/desktop/src/app/useSessionLifecycle.ts",
+            "apps/desktop/src/app/useShellOverlays.ts",
+            "apps/desktop/src/app/useTerminalBridge.ts",
+            "apps/desktop/src/app/useWorkflowActions.ts",
             "apps/desktop/src/components/CommandPalette.tsx",
             "apps/desktop/src/components/ConfirmDialog.tsx",
             "apps/desktop/src/components/FoldPanel.tsx",
@@ -2544,9 +2493,6 @@
             "apps/desktop/src/features/memory/memoryClient.ts",
             "apps/desktop/src/features/persistence/persistenceClient.ts",
             "apps/desktop/src/features/planner/plannerClient.ts",
-            "apps/desktop/src/features/terminal/terminalClient.ts",
-            "apps/desktop/src/features/terminal/terminalEvents.ts",
-            "apps/desktop/src/hooks/useShortcuts.ts",
             "apps/desktop/src/lib/buildPlannerContext.ts",
             "apps/desktop/src/lib/commandError.ts",
             "apps/desktop/src/lib/commandResult.ts",
@@ -2554,12 +2500,9 @@
             "apps/desktop/src/lib/displaySafe.ts",
             "apps/desktop/src/lib/fontScale.ts",
             "apps/desktop/src/lib/layoutWidth.ts",
-            "apps/desktop/src/lib/mockBridge.ts",
             "apps/desktop/src/lib/persistInBackground.ts",
             "apps/desktop/src/lib/plannerSource.ts",
-            "apps/desktop/src/lib/shortcuts.ts",
             "apps/desktop/src/lib/tauriInvoke.ts",
-            "apps/desktop/src/lib/welcomePref.ts",
             "packages/api-contract/src/index.ts",
             "packages/domain/src/index.ts",
             "packages/state/src/index.ts"
@@ -2812,7 +2755,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "60de09aea0b4c90d71a9c150bb129c4b032af3ce05ea454abce7d6daef554695",
+          "hash": "ee1a11c5a2d95aa524ec258eb0e83b97c818d370bdfef206c9fc9b7f2d91c4d2",
           "importNames": [
             {
               "form": "import",
@@ -2987,7 +2930,7 @@
             "foregroundStuckDue",
             "simplifyText"
           ],
-          "hash": "f78022ab0cc0bce1609e23f5a35cc6126eab97fde55a1bfb5c36d93c6bc0deb4",
+          "hash": "090fe9c182fc0a47bb06905bd3e2618a62367476aa35c470901e975919e17d8a",
           "importNames": [
             {
               "form": "import",
@@ -3059,6 +3002,962 @@
           ],
           "hash": "64ea2fbb3954198f4b0f49bad99271b6e0f77b9de73689b8cb5fbd585f602522",
           "path": "apps/desktop/src/app/terminalReplay.ts"
+        },
+        {
+          "exports": [
+            "useBootHydration"
+          ],
+          "failurePaths": [
+            {
+              "in": "runOptionalStep",
+              "kind": "catch",
+              "line": 77
+            },
+            {
+              "in": "boot",
+              "kind": "catch",
+              "line": 170
+            }
+          ],
+          "hash": "8f09e3446c7c212ad5564a82738789aa67c7d961e710c8868a70d2ae753e193b",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "useEffect"
+                },
+                {
+                  "name": "useRef"
+                },
+                {
+                  "name": "useState"
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "MutableRefObject",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": true
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "SessionSummary",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40commandui/domain",
+              "specifier": "@commandui/domain",
+              "typeOnly": true
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "useHistoryStore"
+                },
+                {
+                  "name": "useMemoryStore"
+                },
+                {
+                  "name": "useSessionStore"
+                },
+                {
+                  "name": "useSettingsStore"
+                },
+                {
+                  "name": "useWorkflowStore"
+                }
+              ],
+              "purl": "pkg:npm/%40commandui/state",
+              "specifier": "@commandui/state",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/domain/src/index.ts",
+            "packages/state/src/index.ts",
+            "apps/desktop/src/features/memory/memoryClient.ts",
+            "apps/desktop/src/features/persistence/persistenceClient.ts",
+            "apps/desktop/src/features/terminal/terminalClient.ts",
+            "apps/desktop/src/lib/commandError.ts",
+            "apps/desktop/src/lib/displaySafe.ts",
+            "apps/desktop/src/lib/persistInBackground.ts"
+          ],
+          "importsFiles": [
+            "apps/desktop/src/features/memory/memoryClient.ts",
+            "apps/desktop/src/features/persistence/persistenceClient.ts",
+            "apps/desktop/src/features/terminal/terminalClient.ts",
+            "apps/desktop/src/lib/commandError.ts",
+            "apps/desktop/src/lib/displaySafe.ts",
+            "apps/desktop/src/lib/persistInBackground.ts",
+            "packages/domain/src/index.ts",
+            "packages/state/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/%40commandui/domain"
+            },
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/%40commandui/state"
+            },
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/react"
+            }
+          ],
+          "path": "apps/desktop/src/app/useBootHydration.ts"
+        },
+        {
+          "hash": "f8c5cc6423174bb4fa44643cea9b9c524b8bb5a894be3aa76f3e99aa6f2a11c2",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "act"
+                },
+                {
+                  "name": "renderHook"
+                }
+              ],
+              "purl": "pkg:npm/%40testing-library/react",
+              "specifier": "@testing-library/react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "vi"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "apps/desktop/src/app/useCommandLock.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/%40testing-library/react"
+            },
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "apps/desktop/src/app/useCommandLock.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "exports": [
+            "useCommandLock"
+          ],
+          "failurePaths": [
+            {
+              "in": "useCommandLock",
+              "kind": "catch",
+              "line": 97
+            },
+            {
+              "in": "useCommandLock",
+              "kind": "throw",
+              "line": 101
+            }
+          ],
+          "hash": "acaadbd21fbd57171f4f6997ce56dc133e255db89cf2c6ec05ff4ebfc72da1ae",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "useCallback"
+                },
+                {
+                  "name": "useRef"
+                },
+                {
+                  "name": "useState"
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "apps/desktop/src/features/terminal/terminalClient.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/react"
+            }
+          ],
+          "path": "apps/desktop/src/app/useCommandLock.ts"
+        },
+        {
+          "exports": [
+            "useConfirmAndUndo"
+          ],
+          "hash": "40e9eae968e7e164ec2c3be2a5b14b83dfab64df4601ee3e7773cddb77bf7192",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "useCallback"
+                },
+                {
+                  "name": "useEffect"
+                },
+                {
+                  "name": "useRef"
+                },
+                {
+                  "name": "useState"
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/react"
+            }
+          ],
+          "path": "apps/desktop/src/app/useConfirmAndUndo.ts"
+        },
+        {
+          "exports": [
+            "useMemoryActions"
+          ],
+          "failurePaths": [
+            {
+              "in": "useMemoryActions",
+              "kind": "throw",
+              "line": 43
+            },
+            {
+              "in": "useMemoryActions",
+              "kind": "catch",
+              "line": 55
+            },
+            {
+              "in": "useMemoryActions",
+              "kind": "catch",
+              "line": 73
+            },
+            {
+              "in": "useMemoryActions",
+              "kind": "catch",
+              "line": 95
+            },
+            {
+              "in": "useMemoryActions",
+              "kind": "catch",
+              "line": 163
+            }
+          ],
+          "hash": "09d013affaa29707c408b7d32220e8859d52bd1fae6693189697bb6ee66f176d",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "useCallback"
+                },
+                {
+                  "name": "useRef"
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "MemorySuggestion",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40commandui/domain",
+              "specifier": "@commandui/domain",
+              "typeOnly": true
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "runDetectors"
+                }
+              ],
+              "purl": "pkg:npm/%40commandui/domain",
+              "specifier": "@commandui/domain",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "useHistoryStore"
+                },
+                {
+                  "name": "useMemoryStore"
+                },
+                {
+                  "name": "useSessionStore"
+                }
+              ],
+              "purl": "pkg:npm/%40commandui/state",
+              "specifier": "@commandui/state",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/domain/src/index.ts",
+            "packages/state/src/index.ts",
+            "apps/desktop/src/features/memory/memoryClient.ts",
+            "apps/desktop/src/lib/commandError.ts",
+            "apps/desktop/src/app/useConfirmAndUndo.ts",
+            "apps/desktop/src/app/useWorkflowActions.ts"
+          ],
+          "importsFiles": [
+            "apps/desktop/src/app/useConfirmAndUndo.ts",
+            "apps/desktop/src/app/useWorkflowActions.ts",
+            "apps/desktop/src/features/memory/memoryClient.ts",
+            "apps/desktop/src/lib/commandError.ts",
+            "packages/domain/src/index.ts",
+            "packages/state/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/%40commandui/domain"
+            },
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/%40commandui/state"
+            },
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/react"
+            }
+          ],
+          "path": "apps/desktop/src/app/useMemoryActions.ts"
+        },
+        {
+          "exports": [
+            "busyMessage",
+            "execStateOf",
+            "useSessionLifecycle"
+          ],
+          "failurePaths": [
+            {
+              "in": "useSessionLifecycle",
+              "kind": "catch",
+              "line": 190
+            },
+            {
+              "in": "useSessionLifecycle",
+              "kind": "catch",
+              "line": 262
+            },
+            {
+              "in": "useSessionLifecycle",
+              "kind": "catch",
+              "line": 324
+            },
+            {
+              "in": "useSessionLifecycle",
+              "kind": "catch",
+              "line": 343
+            },
+            {
+              "in": "useSessionLifecycle",
+              "kind": "catch",
+              "line": 360
+            },
+            {
+              "in": "useSessionLifecycle",
+              "kind": "catch",
+              "line": 392
+            }
+          ],
+          "hash": "d990c75f3cec3dc1c680f1aabe02a1230ad62f138646a27fc8fbd1e1d354f123",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "useCallback"
+                },
+                {
+                  "name": "useEffect"
+                },
+                {
+                  "name": "useRef"
+                },
+                {
+                  "name": "useState"
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "MutableRefObject",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": true
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "SessionSummary",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40commandui/domain",
+              "specifier": "@commandui/domain",
+              "typeOnly": true
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "SessionExecState",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40commandui/api-contract",
+              "specifier": "@commandui/api-contract",
+              "typeOnly": true
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "useExecutionStore"
+                },
+                {
+                  "name": "useHistoryStore"
+                },
+                {
+                  "name": "useSessionStore"
+                }
+              ],
+              "purl": "pkg:npm/%40commandui/state",
+              "specifier": "@commandui/state",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/domain/src/index.ts",
+            "packages/api-contract/src/index.ts",
+            "packages/state/src/index.ts",
+            "apps/desktop/src/features/persistence/persistenceClient.ts",
+            "apps/desktop/src/features/terminal/terminalClient.ts",
+            "apps/desktop/src/lib/commandError.ts",
+            "apps/desktop/src/lib/displaySafe.ts",
+            "apps/desktop/src/lib/persistInBackground.ts",
+            "apps/desktop/src/app/execState.ts",
+            "apps/desktop/src/app/sessionWatch.ts",
+            "apps/desktop/src/app/useConfirmAndUndo.ts"
+          ],
+          "importsFiles": [
+            "apps/desktop/src/app/execState.ts",
+            "apps/desktop/src/app/sessionWatch.ts",
+            "apps/desktop/src/app/useConfirmAndUndo.ts",
+            "apps/desktop/src/features/persistence/persistenceClient.ts",
+            "apps/desktop/src/features/terminal/terminalClient.ts",
+            "apps/desktop/src/lib/commandError.ts",
+            "apps/desktop/src/lib/displaySafe.ts",
+            "apps/desktop/src/lib/persistInBackground.ts",
+            "packages/api-contract/src/index.ts",
+            "packages/domain/src/index.ts",
+            "packages/state/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/%40commandui/api-contract"
+            },
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/%40commandui/domain"
+            },
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/%40commandui/state"
+            },
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/react"
+            }
+          ],
+          "path": "apps/desktop/src/app/useSessionLifecycle.ts"
+        },
+        {
+          "exports": [
+            "useShellOverlays"
+          ],
+          "hash": "336d8642136b3504263101776ad118cfa5f3b06e82216ec27de31444a964603c",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "useCallback"
+                },
+                {
+                  "name": "useMemo"
+                },
+                {
+                  "name": "useRef"
+                },
+                {
+                  "name": "useState"
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "MutableRefObject",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": true
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "SessionSummary",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40commandui/domain",
+              "specifier": "@commandui/domain",
+              "typeOnly": true
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "SessionExecState",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40commandui/api-contract",
+              "specifier": "@commandui/api-contract",
+              "typeOnly": true
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "useComposerStore"
+                },
+                {
+                  "name": "useFocusStore"
+                }
+              ],
+              "purl": "pkg:npm/%40commandui/state",
+              "specifier": "@commandui/state",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/domain/src/index.ts",
+            "packages/api-contract/src/index.ts",
+            "packages/state/src/index.ts",
+            "apps/desktop/src/components/CommandPalette.tsx",
+            "apps/desktop/src/components/PlanPanel.tsx",
+            "apps/desktop/src/hooks/useShortcuts.ts",
+            "apps/desktop/src/lib/shortcuts.ts",
+            "apps/desktop/src/lib/welcomePref.ts"
+          ],
+          "importsFiles": [
+            "apps/desktop/src/components/CommandPalette.tsx",
+            "apps/desktop/src/components/PlanPanel.tsx",
+            "apps/desktop/src/hooks/useShortcuts.ts",
+            "apps/desktop/src/lib/shortcuts.ts",
+            "apps/desktop/src/lib/welcomePref.ts",
+            "packages/api-contract/src/index.ts",
+            "packages/domain/src/index.ts",
+            "packages/state/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/%40commandui/api-contract"
+            },
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/%40commandui/domain"
+            },
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/%40commandui/state"
+            },
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/react"
+            }
+          ],
+          "path": "apps/desktop/src/app/useShellOverlays.ts"
+        },
+        {
+          "exports": [
+            "useTerminalBridge"
+          ],
+          "hash": "10d0384a2933acbba9503cbeab78555004c48d7aa1efce8f0a37dc3c645d4cb4",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "useCallback"
+                },
+                {
+                  "name": "useEffect"
+                },
+                {
+                  "name": "useRef"
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "MutableRefObject",
+                  "type": true
+                },
+                {
+                  "name": "RefObject",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": true
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "SessionExecState",
+                  "type": true
+                },
+                {
+                  "name": "TerminalExecutionFinishedEvent",
+                  "type": true
+                },
+                {
+                  "name": "TerminalExecutionStartedEvent",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40commandui/api-contract",
+              "specifier": "@commandui/api-contract",
+              "typeOnly": true
+            },
+            {
+              "form": "import",
+              "line": 8,
+              "names": [
+                {
+                  "name": "useExecutionStore"
+                }
+              ],
+              "purl": "pkg:npm/%40commandui/state",
+              "specifier": "@commandui/state",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/api-contract/src/index.ts",
+            "packages/state/src/index.ts",
+            "apps/desktop/src/components/TerminalPane.tsx",
+            "apps/desktop/src/features/terminal/terminalClient.ts",
+            "apps/desktop/src/features/terminal/terminalEvents.ts",
+            "apps/desktop/src/lib/commandError.ts",
+            "apps/desktop/src/lib/mockBridge.ts",
+            "apps/desktop/src/app/terminalReplay.ts"
+          ],
+          "importsFiles": [
+            "apps/desktop/src/app/terminalReplay.ts",
+            "apps/desktop/src/components/TerminalPane.tsx",
+            "apps/desktop/src/features/terminal/terminalClient.ts",
+            "apps/desktop/src/features/terminal/terminalEvents.ts",
+            "apps/desktop/src/lib/commandError.ts",
+            "apps/desktop/src/lib/mockBridge.ts",
+            "packages/api-contract/src/index.ts",
+            "packages/state/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/%40commandui/api-contract"
+            },
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/%40commandui/state"
+            },
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/react"
+            }
+          ],
+          "path": "apps/desktop/src/app/useTerminalBridge.ts"
+        },
+        {
+          "exports": [
+            "useWorkflowActions"
+          ],
+          "failurePaths": [
+            {
+              "in": "useWorkflowActions",
+              "kind": "catch",
+              "line": 174
+            },
+            {
+              "in": "useWorkflowActions",
+              "kind": "catch",
+              "line": 203
+            },
+            {
+              "in": "useWorkflowActions",
+              "kind": "catch",
+              "line": 424
+            },
+            {
+              "in": "useWorkflowActions",
+              "kind": "catch",
+              "line": 533
+            },
+            {
+              "in": "useWorkflowActions",
+              "kind": "catch",
+              "line": 546
+            }
+          ],
+          "hash": "e7b501a12856049bb15cd2e77c572209939879d09515c9d2b8b5332c58a5a5fc",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "useCallback"
+                },
+                {
+                  "name": "useEffect"
+                },
+                {
+                  "name": "useRef"
+                },
+                {
+                  "name": "useState"
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "MutableRefObject",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/react",
+              "specifier": "react",
+              "typeOnly": true
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "CommandPlan",
+                  "type": true
+                },
+                {
+                  "name": "HistoryItem",
+                  "type": true
+                },
+                {
+                  "name": "SessionSummary",
+                  "type": true
+                },
+                {
+                  "name": "Workflow",
+                  "type": true
+                },
+                {
+                  "name": "WorkflowRun",
+                  "type": true
+                },
+                {
+                  "name": "WorkflowStepRun",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40commandui/domain",
+              "specifier": "@commandui/domain",
+              "typeOnly": true
+            },
+            {
+              "form": "import",
+              "line": 11,
+              "names": [
+                {
+                  "name": "useHistoryStore"
+                },
+                {
+                  "name": "useMemoryStore"
+                },
+                {
+                  "name": "useWorkflowRunStore"
+                },
+                {
+                  "name": "useWorkflowStore"
+                }
+              ],
+              "purl": "pkg:npm/%40commandui/state",
+              "specifier": "@commandui/state",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/domain/src/index.ts",
+            "packages/state/src/index.ts",
+            "apps/desktop/src/features/memory/memoryClient.ts",
+            "apps/desktop/src/features/persistence/persistenceClient.ts",
+            "apps/desktop/src/lib/commandError.ts",
+            "apps/desktop/src/lib/displayPath.ts",
+            "apps/desktop/src/lib/displaySafe.ts",
+            "apps/desktop/src/lib/persistInBackground.ts",
+            "apps/desktop/src/app/execState.ts",
+            "apps/desktop/src/app/useCommandLock.ts",
+            "apps/desktop/src/app/useConfirmAndUndo.ts",
+            "apps/desktop/src/app/useSessionLifecycle.ts",
+            "apps/desktop/src/app/workflowStepWait.ts"
+          ],
+          "importsFiles": [
+            "apps/desktop/src/app/execState.ts",
+            "apps/desktop/src/app/useCommandLock.ts",
+            "apps/desktop/src/app/useConfirmAndUndo.ts",
+            "apps/desktop/src/app/useSessionLifecycle.ts",
+            "apps/desktop/src/app/workflowStepWait.ts",
+            "apps/desktop/src/features/memory/memoryClient.ts",
+            "apps/desktop/src/features/persistence/persistenceClient.ts",
+            "apps/desktop/src/lib/commandError.ts",
+            "apps/desktop/src/lib/displayPath.ts",
+            "apps/desktop/src/lib/displaySafe.ts",
+            "apps/desktop/src/lib/persistInBackground.ts",
+            "packages/domain/src/index.ts",
+            "packages/state/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/%40commandui/domain"
+            },
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/%40commandui/state"
+            },
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/react"
+            }
+          ],
+          "path": "apps/desktop/src/app/useWorkflowActions.ts"
         },
         {
           "hash": "ec8a66049fa4391aa1927854fdd70d8a543ee2ded7cc2fb49427341735aa8201",
@@ -3421,37 +4320,86 @@
           "path": "apps/desktop/src/components/CommandPalette.tsx"
         },
         {
-          "exports": [
-            "ConfirmDialog"
-          ],
-          "hash": "85b25c91bbd5ba4f5e2bf6cde14d1f4eea1646ad1f99bbef795c0727dc402932",
+          "hash": "987a1612762dd519e0b31ec0cdf85405c1ccc50dbe8c36178f6581ab55346407",
           "importNames": [
             {
               "form": "import",
               "line": 1,
               "names": [
                 {
-                  "name": "useEffect"
+                  "name": "expect"
                 },
                 {
-                  "name": "useRef"
+                  "name": "it"
+                },
+                {
+                  "name": "vi"
                 }
               ],
-              "purl": "pkg:npm/react",
-              "specifier": "react",
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "render"
+                },
+                {
+                  "name": "screen"
+                }
+              ],
+              "purl": "pkg:npm/%40testing-library/react",
+              "specifier": "@testing-library/react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40testing-library/user-event",
+              "specifier": "@testing-library/user-event",
               "typeOnly": false
             }
+          ],
+          "importsFiles": [
+            "apps/desktop/src/components/ConfirmDialog.tsx"
           ],
           "packages": [
             {
               "manifest": "apps/desktop/package.json",
-              "purl": "pkg:npm/react"
+              "purl": "pkg:npm/%40testing-library/react"
+            },
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/%40testing-library/user-event"
+            },
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/vitest"
             }
+          ],
+          "path": "apps/desktop/src/components/ConfirmDialog.test.tsx",
+          "testFramework": "vitest"
+        },
+        {
+          "exports": [
+            "ConfirmDialog"
+          ],
+          "hash": "f1de0e4ce04fa6177feb854b2351e256e1cae38c4814feac3fcffd7634214310",
+          "importsFiles": [
+            "apps/desktop/src/lib/useModalDialog.ts"
           ],
           "path": "apps/desktop/src/components/ConfirmDialog.tsx"
         },
         {
-          "hash": "b46a44a383551e5068fb2d07621bc18e7d0d55e5c4f85349f898bab7c1eb7d3d",
+          "hash": "de136267533b08664c19e8f130113c72d6a2d27f1dcea6a79b72a6269e63ba48",
           "importNames": [
             {
               "form": "import",
@@ -4310,7 +5258,7 @@
           "path": "apps/desktop/src/components/OutputView.tsx"
         },
         {
-          "hash": "65c269cac857d702135561e2991186119a054b4ecc2d9ce89249fdfeaba7c46c",
+          "hash": "d7ab1a6bcc0ec73e33dd4760c672643281aafaf34eecd6cafe75cb97153e8512",
           "importNames": [
             {
               "form": "import",
@@ -4359,12 +5307,33 @@
               "purl": "pkg:npm/%40testing-library/user-event",
               "specifier": "@testing-library/user-event",
               "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "useFocusStore"
+                }
+              ],
+              "purl": "pkg:npm/%40commandui/state",
+              "specifier": "@commandui/state",
+              "typeOnly": false
             }
           ],
-          "importsFiles": [
+          "importOrder": [
+            "packages/state/src/index.ts",
             "apps/desktop/src/components/PlanPanel.tsx"
           ],
+          "importsFiles": [
+            "apps/desktop/src/components/PlanPanel.tsx",
+            "packages/state/src/index.ts"
+          ],
           "packages": [
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/%40commandui/state"
+            },
             {
               "manifest": "apps/desktop/package.json",
               "purl": "pkg:npm/%40testing-library/react"
@@ -4386,9 +5355,10 @@
             "PlanPanel",
             "contextInWords",
             "planCanRun",
-            "planNeedsConfirmation"
+            "planNeedsConfirmation",
+            "reviewRisk"
           ],
-          "hash": "9427ae3f6f653037eb7d39cacd03d0a1c1477e235137232584da49f227bdbf21",
+          "hash": "2ea78b3bc9255d77f47040e91c50b07453ab852a9b82cc98318281580256f1c6",
           "importNames": [
             {
               "form": "import",
@@ -5088,7 +6058,7 @@
           "path": "apps/desktop/src/components/TerminalPane.tsx"
         },
         {
-          "hash": "43dd6db835a3a323c239491960e42ea4822b7deb9e6e56254e6851455187b343",
+          "hash": "667b8ba8524cd2508ee8f680c50c6cb2a5d1a622cfe0a806877194815634cf8f",
           "importNames": [
             {
               "form": "import",
@@ -5128,6 +6098,18 @@
               "purl": "pkg:npm/%40testing-library/react",
               "specifier": "@testing-library/react",
               "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40testing-library/user-event",
+              "specifier": "@testing-library/user-event",
+              "typeOnly": false
             }
           ],
           "importsFiles": [
@@ -5137,6 +6119,10 @@
             {
               "manifest": "apps/desktop/package.json",
               "purl": "pkg:npm/%40testing-library/react"
+            },
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/%40testing-library/user-event"
             },
             {
               "manifest": "apps/desktop/package.json",
@@ -5150,32 +6136,14 @@
           "exports": [
             "WelcomeScreen"
           ],
-          "hash": "5369657f3bbef9233c35d515b1d4dd146d2850b94bfc79f0e0be3e0a26ed9670",
-          "importNames": [
-            {
-              "form": "import",
-              "line": 1,
-              "names": [
-                {
-                  "name": "useEffect"
-                },
-                {
-                  "name": "useRef"
-                }
-              ],
-              "purl": "pkg:npm/react",
-              "specifier": "react",
-              "typeOnly": false
-            }
-          ],
-          "importsFiles": [
+          "hash": "83e26b84f1abae4893291f6dc76c22ea1adea5d4db00b23513e5bc9b79fb2f27",
+          "importOrder": [
+            "apps/desktop/src/lib/useModalDialog.ts",
             "apps/desktop/src/assets/commandui-mark.png"
           ],
-          "packages": [
-            {
-              "manifest": "apps/desktop/package.json",
-              "purl": "pkg:npm/react"
-            }
+          "importsFiles": [
+            "apps/desktop/src/assets/commandui-mark.png",
+            "apps/desktop/src/lib/useModalDialog.ts"
           ],
           "path": "apps/desktop/src/components/WelcomeScreen.tsx"
         },
@@ -6254,7 +7222,7 @@
           "path": "apps/desktop/src/hooks/useFocusZone.ts"
         },
         {
-          "hash": "d30c80b577d5693c9a33eb0d26d1935769e19afbfafa23d1518d862fb739032f",
+          "hash": "7f7971ab4a2c2b5294591985c3f32d5053611c94253f89a69eca50b82c2c4cdc",
           "importNames": [
             {
               "form": "import",
@@ -6336,7 +7304,7 @@
           "exports": [
             "useShortcuts"
           ],
-          "hash": "cd90476ac268bff3b060739b7b785be93a5236c63912d2ee97523b625abb249f",
+          "hash": "f74d0f84d5d58da12a00e1050cd0e0761f03c39d7f927e0a5e56dd8edeaaee1c",
           "importNames": [
             {
               "form": "import",
@@ -6915,7 +7883,7 @@
             "onMockEvent",
             "resetMockBridge"
           ],
-          "hash": "8aeeecaf619d6465a2cc7cc1c3cc429e481f76f42ff174bb2ca0418c4553b840",
+          "hash": "33abfa2308174b794b93aac05f7eb626aaf0543e57994482cb6e8a3b56366c36",
           "path": "apps/desktop/src/lib/mockBridge.ts"
         },
         {
@@ -7279,7 +8247,7 @@
           "exports": [
             "useModalDialog"
           ],
-          "hash": "13c4e32a10467190ad64be39415d3408cbd8461db8af4bdf30ee75e0e2ae2197",
+          "hash": "308fe5e89ed0c4a19687ee4b1b030f1a1fee0ea98964a4ce3128dd37dbc6fc98",
           "importNames": [
             {
               "form": "import",
@@ -7648,7 +8616,7 @@
         "cargo test",
         "vitest"
       ],
-      "testedBy": 57,
+      "testedBy": 60,
       "unresolvedNamed": [
         {
           "path": "apps/desktop/src/app/AppShell.honesty.test.tsx",
@@ -8091,7 +9059,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 21,
+      "testedBy": 23,
       "unresolvedSites": 0
     },
     {
@@ -8157,8 +9125,18 @@
       "externals": 0,
       "files": [
         {
-          "hash": "6c1ac35a6dd016ae7913a83657fd82b54c066907a6b9b3215c868000b1be6131",
+          "hash": "3093477568f193a6f141e2ee7fcc97af23e0100ce4e7dfa3b7c257b198c9c53e",
           "path": "packaging/build-store-exe.ps1"
+        },
+        {
+          "failurePaths": [
+            {
+              "kind": "throw",
+              "line": 18
+            }
+          ],
+          "hash": "8140a11ba30fc2775b09115c5fbaf798d8f50d70ebf69640acd4294f7c6a4a15",
+          "path": "packaging/check-build-paths.mjs"
         },
         {
           "entry": "read",
@@ -8174,7 +9152,20 @@
           "sequences": []
         },
         {
-          "hash": "d51bc1bb450e09ce422f414ac0ba4a630f434a9183705421fc9b8996cd5f83dc",
+          "entry": "line",
+          "entryRule": 1,
+          "failurePaths": [
+            {
+              "kind": "throw",
+              "line": 9
+            }
+          ],
+          "hash": "1367316013df2b0abe719faf7fb2c5eb1ac7db2ab7b761e6a63f5aa3d935bd65",
+          "path": "packaging/check-tauri.mjs",
+          "sequences": []
+        },
+        {
+          "hash": "47f8a35f6b978f4554b6b5be2f3b7ff0cbbd4baee9b35494547835f3ab0a3f1a",
           "path": "packaging/msix/AppxManifest.xml"
         },
         {
@@ -8330,8 +9321,12 @@
           "path": "packaging/msix/resources.pri"
         },
         {
-          "hash": "8ef4af26c13f12d4ddb87acdd1706e358b3888c276eb115c7eb7288d369aeffa",
+          "hash": "c7d0fda6e3c232398df778228f50143c70b00e9e03af547e1973d063a8cd56e8",
           "path": "packaging/pack-msix.ps1"
+        },
+        {
+          "hash": "af4d1b2213bc1bfcae7535af9f6084bc995361b41bf271dc90121d069a274955",
+          "path": "packaging/set-store-paths.ps1"
         }
       ],
       "globs": [
@@ -8340,6 +9335,16 @@
       "importConfidence": "full",
       "name": "packaging",
       "origin": "authored",
+      "outsidePlaces": [
+        {
+          "reads": 1,
+          "where": [
+            "caller"
+          ],
+          "writes": 0
+        }
+      ],
+      "outsideReads": 1,
       "role": "config",
       "testedBy": 0,
       "unresolvedSites": 0
@@ -8361,7 +9366,7 @@
           "path": ".prettierignore"
         },
         {
-          "hash": "3b998e569619e325266f1567c427f46e650dfefa18dde13b979b67da1e6ec5ce",
+          "hash": "d42318a48fae5e5b0bebf76aff058847244d36668cc3c0ba2d26b02039ced547",
           "path": "CHANGELOG.md"
         },
         {
@@ -8369,7 +9374,7 @@
           "path": "CONTRIBUTING.md"
         },
         {
-          "hash": "b4268465abf1359f68c0c963fa4de6568549606b76b0f728c8c5eb908adc030c",
+          "hash": "1b2d95745d3ab2f7407e88d928f8a60f3a7b10f522e41aed698bb675157a6c96",
           "path": "Cargo.lock"
         },
         {
@@ -8401,7 +9406,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "c494f9a1aa2976c2a67394bc5bfc868bfe63af4ba05611b92b28327026aa4dfc",
+          "hash": "11eb99acd9751966fb4c2c179933fbd5f0804d6507e0466f6b4eda88a0586ea3",
           "path": "README.md"
         },
         {
@@ -8433,15 +9438,15 @@
           "path": "osv-scanner.toml"
         },
         {
-          "hash": "af3dc60f5229498a6a5b3640e37a3ac3299d855c3a0c630f79dd4beeb321d42b",
+          "hash": "ee4f015101d6abee25a972f944de0989eef25b1041c2926ab59a03d016f41440",
           "path": "package.json"
         },
         {
-          "hash": "5f9739593cc996c6f85801958cf0c55282bf7eee976ac66f043ce31438856a4f",
+          "hash": "cac7fa10476f22edd05e26bf7b814cfcee41651113ec6f6b518cb59fa712d15e",
           "path": "pnpm-lock.yaml"
         },
         {
-          "hash": "996958be9f026ec375e0065ec8a81aa58aea56dee778ab94d52770ecd1af2524",
+          "hash": "47eb3fdbce23e75cb39c4e58657b1ed6f7ec7a2295c5deda31121d77c57d7160",
           "path": "pnpm-workspace.yaml"
         },
         {
@@ -8551,25 +9556,25 @@
             {
               "in": "spawn_reader_with_exit",
               "kind": "match-err",
-              "line": 1377
+              "line": 1379
             },
             {
               "in": "spawn_reader_with_exit",
               "kind": "match-err",
-              "line": 1451
+              "line": 1453
             },
             {
               "in": "spawn_reader_with_exit",
               "kind": "match-err",
-              "line": 1465
+              "line": 1467
             },
             {
               "in": "decode_utf8_stream",
               "kind": "match-err",
-              "line": 1519
+              "line": 1521
             }
           ],
-          "hash": "f9f6d0699aaf186df4058b5d297ca2ab85d6736b206a321268b5583822b6f3f6",
+          "hash": "85f2bbdd508793a1e2e44f87c2b6e053ec767859ae30b93e7a78fe3cf5a0976c",
           "path": "crates/runtime-core/src/pty.rs",
           "testsInside": true
         },
@@ -9246,7 +10251,7 @@
               "line": 62
             }
           ],
-          "hash": "7d6cebea2a5d68b0da8bdeafa94c16a5bfcd31e1c380e64a6d78b59c3d448ba5",
+          "hash": "5cd898d7fd297d3e006a6090e4c5f2e92a458ba8f0b597e47cf19c413e38081e",
           "importsFiles": [
             "crates/runtime-planner/src/types.rs"
           ],
@@ -9254,7 +10259,7 @@
           "testsInside": true
         },
         {
-          "hash": "40bde95ec4a985a3a54a3773f54563c15b9bf3baa144d1c7f98c524f6fb853ce",
+          "hash": "76fec5c59f14c5ac825e188ba17ab59f6ba4e6ac59a157672d9094078409d165",
           "importsFiles": [
             "crates/runtime-planner/src/mock.rs",
             "crates/runtime-planner/src/prompt.rs",
@@ -9345,11 +10350,11 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "57c093139453db3f2935185ab209b1c677c085b40f4e62191e24830a9dad8fe4",
+          "hash": "2d47a1658e3637db2cb3aabe8a247d69f87be5d64da916930f11136cd26f71dc",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "037225d8df8be227b6c88489220d900df1645bf0cf2948f284586a73d8c15744",
+          "hash": "abf3be9dcc7ea01750d7bded7d0fa85bfa557de45e48a8c1294344aab6d0f840",
           "path": "site/package.json"
         },
         {
@@ -9913,7 +10918,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 15,
+      "testedBy": 16,
       "unresolvedSites": 0
     },
     {
@@ -10102,6 +11107,38 @@
             "cargo"
           ],
           "step": "Cargo test (runtime-core, live shells)"
+        },
+        {
+          "dir": "",
+          "job": "windows-shells",
+          "programs": [
+            "pnpm"
+          ],
+          "step": "6"
+        },
+        {
+          "dir": "",
+          "job": "windows-shells",
+          "programs": [
+            "node"
+          ],
+          "step": "Check Tauri API and Rust crate parity"
+        },
+        {
+          "dir": "",
+          "job": "windows-shells",
+          "programs": [
+            "./packaging/build-store-exe.ps1"
+          ],
+          "step": "Build Tauri with Store path remapping"
+        },
+        {
+          "dir": "",
+          "job": "windows-shells",
+          "programs": [
+            "./packaging/pack-msix.ps1"
+          ],
+          "step": "Validate unsigned MSIX and check embedded build paths"
         }
       ],
       "elsewhere": [],
@@ -10165,6 +11202,19 @@
                 "os": "win32"
               }
             }
+          ],
+          "setup": [
+            {
+              "ranges": [
+                {
+                  "from": "22",
+                  "range": ">=22.0.0 <23.0.0-0"
+                }
+              ],
+              "step": "5",
+              "uses": "actions/setup-node",
+              "version": "22"
+            }
           ]
         }
       ],
@@ -10192,7 +11242,7 @@
         {
           "boundary": "desktop",
           "depth": 0,
-          "files": 137
+          "files": 148
         },
         {
           "boundary": "domain",
@@ -10202,7 +11252,7 @@
         {
           "boundary": "packaging",
           "depth": 0,
-          "files": 1
+          "files": 4
         },
         {
           "boundary": "runtime-core",
@@ -10640,12 +11690,27 @@
           "via": "tsc packages/ui/tsconfig.json"
         },
         {
+          "job": "windows-shells",
+          "path": "packaging/build-store-exe.ps1",
+          "runKind": "executes"
+        },
+        {
           "job": "check-and-test",
           "path": "packaging/check-release-version.mjs",
           "runKind": "executes"
+        },
+        {
+          "job": "windows-shells",
+          "path": "packaging/check-tauri.mjs",
+          "runKind": "executes"
+        },
+        {
+          "job": "windows-shells",
+          "path": "packaging/pack-msix.ps1",
+          "runKind": "executes"
         }
       ],
-      "runsCount": 48,
+      "runsCount": 51,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -10670,7 +11735,7 @@
           "config": "apps/desktop/vite.config.ts",
           "coverage": true,
           "dir": "apps/desktop",
-          "files": 53,
+          "files": 56,
           "job": "check-and-test",
           "runner": "vitest",
           "step": "pnpm test with coverage",
@@ -10985,7 +12050,10 @@
           "dir": "",
           "job": "build-windows",
           "programs": [
-            "pnpm"
+            "./packaging/set-store-paths.ps1",
+            "node",
+            "pnpm",
+            "throw"
           ],
           "step": "Build Tauri app"
         },
@@ -11096,12 +12164,12 @@
         {
           "boundary": "desktop",
           "depth": 0,
-          "files": 137
+          "files": 148
         },
         {
           "boundary": "packaging",
           "depth": 0,
-          "files": 2
+          "files": 4
         },
         {
           "boundary": "api-contract",
@@ -11203,11 +12271,21 @@
         },
         {
           "job": "build-windows",
+          "path": "packaging/check-tauri.mjs",
+          "runKind": "executes"
+        },
+        {
+          "job": "build-windows",
           "path": "packaging/pack-msix.ps1",
+          "runKind": "executes"
+        },
+        {
+          "job": "build-windows",
+          "path": "packaging/set-store-paths.ps1",
           "runKind": "executes"
         }
       ],
-      "runsCount": 7,
+      "runsCount": 9,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -11669,8 +12747,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "be282ca3ff94b1cf35be6a5a20bcb0fafe520f5e",
-    "tracked": 476
+    "commit": "207c6c9cda9a0d48dee4a3f1db99eea7c4961d28",
+    "tracked": 490
   },
   "landings": [
     {
@@ -11681,6 +12759,17 @@
         }
       ],
       "target": "CHANGELOG.md",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "packaging/check-tauri.mjs",
+          "call": "readFileSync",
+          "confidence": "ast"
+        }
+      ],
+      "target": "Cargo.lock",
       "writers": []
     },
     {
@@ -11726,6 +12815,17 @@
         }
       ],
       "target": "apps/console/src/main.rs",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "packaging/check-tauri.mjs",
+          "call": "readFileSync",
+          "confidence": "ast"
+        }
+      ],
+      "target": "apps/desktop",
       "writers": []
     },
     {
@@ -12096,7 +13196,7 @@
       "private": true,
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.0.3"
+      "version": "1.0.5"
     },
     {
       "name": "commandui",
@@ -12104,7 +13204,7 @@
       "private": true,
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "1.0.3"
+      "version": "1.0.5"
     },
     {
       "name": "@commandui/api-contract",
@@ -12195,8 +13295,8 @@
       "manifest": "apps/desktop/package.json",
       "name": "@tauri-apps/api",
       "purl": "pkg:npm/%40tauri-apps/api",
-      "range": "^2.3.0",
-      "version": "2.10.1",
+      "range": "^2.13.0",
+      "version": "2.13.0",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12265,8 +13365,8 @@
       "manifest": "apps/desktop/package.json",
       "name": "@tauri-apps/cli",
       "purl": "pkg:npm/%40tauri-apps/cli",
-      "range": "^2.3.0",
-      "version": "2.10.1",
+      "range": "^2.13.0",
+      "version": "2.13.0",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12355,8 +13455,8 @@
       "manifest": "apps/desktop/package.json",
       "name": "jsdom",
       "purl": "pkg:npm/jsdom",
-      "range": "^26.0.0",
-      "version": "26.1.0",
+      "range": "^27.4.0",
+      "version": "27.4.0",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -12584,7 +13684,7 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 99,
+  "testFiles": 102,
   "unassigned": [],
   "workspaces": [
     "apps/desktop",
