@@ -7,8 +7,12 @@ for (const key of ['USERPROFILE', 'CARGO_HOME', 'RUSTUP_HOME', 'GITHUB_WORKSPACE
   const root = process.env[key];
   if (!root) continue;
   for (const path of [root, root.replaceAll('\\', '/')]) {
-    if (binary.includes(Buffer.from(path)) || binary.includes(Buffer.from(path, 'utf16le'))) {
-      throw new Error('Build path embedded in the Store executable (' + key + ')');
+    for (const encoding of ['utf8', 'utf16le']) {
+      const index = binary.indexOf(Buffer.from(path, encoding));
+      if (index < 0) continue;
+      const next = binary.subarray(index, index + 320).toString(encoding).replaceAll('\\', '/');
+      const kind = next.includes('/registry/') ? 'registry' : next.includes('/toolchains/') ? 'toolchain' : 'other';
+      throw new Error('Build path embedded in the Store executable (' + key + ', ' + kind + ', ' + encoding + ')');
     }
   }
 }

@@ -1,5 +1,5 @@
 #Requires -Version 7
-# Use a unit separator so a path containing spaces remains one rustc argument.
+# Tauri reads RUSTFLAGS when preparing Cargo. Preserve encoded flags for paths with spaces.
 $ErrorActionPreference = 'Stop'
 if (-not $env:USERPROFILE) { throw 'USERPROFILE is not set' }
 $roots = @($env:USERPROFILE, $env:CARGO_HOME, $env:RUSTUP_HOME, (Split-Path $PSScriptRoot -Parent))
@@ -13,4 +13,10 @@ $existing = if ($env:CARGO_ENCODED_RUSTFLAGS) {
 } elseif ($env:RUSTFLAGS) {
     $env:RUSTFLAGS -split ' ' | Where-Object { $_ }
 }
-$env:CARGO_ENCODED_RUSTFLAGS = (@($existing) + $flags | Where-Object { $_ }) -join [char]31
+$allFlags = @(@($existing) + $flags | Where-Object { $_ })
+if ($allFlags -match ' ') {
+    $env:CARGO_ENCODED_RUSTFLAGS = $allFlags -join [char]31
+} else {
+    $env:RUSTFLAGS = $allFlags -join ' '
+    Remove-Item Env:CARGO_ENCODED_RUSTFLAGS -ErrorAction SilentlyContinue
+}
