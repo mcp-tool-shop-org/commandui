@@ -73,7 +73,7 @@ import {
 } from "../features/memory/memoryClient";
 import { InputComposer } from "../components/InputComposer";
 import type { InputComposerHandle } from "../components/InputComposer";
-import { PlanPanel, planCanRun } from "../components/PlanPanel";
+import { PlanPanel, planCanRun, reviewRisk } from "../components/PlanPanel";
 import { PlannerStatusCard } from "../components/PlannerStatusCard";
 import { commandProblem, escapeForNote, escapeForTerminal } from "../lib/displaySafe";
 import { layoutIsNarrow, layoutWidth } from "../lib/layoutWidth";
@@ -1429,7 +1429,7 @@ export function AppShell() {
 
         planGateRef.current = { command: "", confirmed: false };
         setPlanNotice(null);
-        setPlan({ plan: res.plan, review: res.review, status: res.status });
+        setPlan({ plan: { ...res.plan, cwd: session.cwd ?? "." }, review: res.review, status: res.status });
         setPlanNonce((n) => n + 1);
         setCurrentPlanHistoryId(historyId);
 
@@ -1470,7 +1470,7 @@ export function AppShell() {
     if (!plan) return;
     // Execute on the session the plan was made for, never on whichever tab is active now.
     const planSessionId = plan.plan.sessionId;
-    const session = sessions.find((s) => s.id === planSessionId) ?? null;
+    const session = useSessionStore.getState().sessions.find((s) => s.id === planSessionId) ?? null;
     if (!session) {
       setError("The session this plan was made for is closed. Run it in the current session instead, or reject the plan.");
       return;
@@ -1493,10 +1493,14 @@ export function AppShell() {
     // Same rule as PlanPanel's Run button. Shortcuts pass the edited command
     // the panel reported; a different string (the original plan command) does not run.
     if (trimmed.length === 0 || trimmed !== gate.command) return;
+    if (gate.cwd !== session.cwd) {
+      setError("The working folder changed. Review the plan again.");
+      return;
+    }
     if (
       !planCanRun({
         command: trimmed,
-        risk: plan.plan.risk,
+        risk: reviewRisk(plan.plan.risk, plan.plan.command, trimmed, plan.plan.cwd, session.cwd),
         confirmed: gate.confirmed,
         flags: plan.plan,
       })
@@ -2985,6 +2989,7 @@ export function AppShell() {
                 intent={plan.plan.userIntent}
                 command={plan.plan.command}
                 risk={plan.plan.risk}
+                plannedCwd={plan.plan.cwd}
                 explanation={displayExplanation}
                 contextSources={plan.review.retrievedContext}
                 plannerSource={plan.plan.source}

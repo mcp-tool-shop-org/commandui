@@ -368,6 +368,10 @@ describe("AppShell on the mock bridge", () => {
     const draft = await screen.findByDisplayValue(/practice plan for: say hello/);
     await user.clear(draft);
     await user.type(draft, "echo edited");
+    expect(screen.getByRole("button", { name: "Run Plan" })).toBeDisabled();
+    await user.keyboard("{Control>}{Enter}{/Control}");
+    expect(screen.queryByText(/Approved: echo edited/)).toBeNull();
+    await user.type(screen.getByLabelText("Type projects to run this"), "projects");
     await user.click(screen.getByRole("button", { name: "Run Plan" }));
     expect(await screen.findByText(/Approved: echo edited/)).toBeInTheDocument();
     expect(await screen.findByText(/Use "echo edited" instead of/)).toBeInTheDocument();

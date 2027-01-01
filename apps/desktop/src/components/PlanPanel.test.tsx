@@ -22,6 +22,8 @@ describe("PlanPanel", () => {
     const textarea = screen.getByDisplayValue("git status --short");
     await userEvent.clear(textarea);
     await userEvent.type(textarea, "git diff --stat");
+    expect(screen.getByText("Run Plan")).toBeDisabled();
+    await userEvent.type(screen.getByLabelText("Type confirm to run this"), "confirm");
     await userEvent.click(screen.getByText("Run Plan"));
 
     expect(onApprove).toHaveBeenCalledWith("git diff --stat");
@@ -120,8 +122,25 @@ describe("PlanPanel", () => {
     await userEvent.type(textarea, "  git fetch ");
     expect(onRunGate).toHaveBeenLastCalledWith({
       command: "git fetch",
+      confirmed: false,
+    });
+    expect(screen.getByText("Run Plan")).toBeDisabled();
+    await userEvent.type(screen.getByLabelText("Type confirm to run this"), "confirm");
+    expect(onRunGate).toHaveBeenLastCalledWith({
+      command: "git fetch",
       confirmed: true,
     });
+  });
+
+  it("invalidates the phrase when the full working folder changes, even with the same name", async () => {
+    const props = { ...defaultProps, plannedCwd: "/old/notes" };
+    const view = render(<PlanPanel {...props} target={{ label: "Terminal", cwd: "/new/notes" }} />);
+    expect(screen.getByText("Run Plan")).toBeDisabled();
+    await userEvent.type(screen.getByLabelText("Type notes to run this"), "notes");
+    expect(screen.getByText("Run Plan")).toBeEnabled();
+    view.rerender(<PlanPanel {...props} target={{ label: "Terminal", cwd: "/other/notes" }} />);
+    expect(screen.getByText("Run Plan")).toBeDisabled();
+    expect(screen.getByLabelText("Type notes to run this")).toHaveValue("");
   });
 
   it("reports an empty gate when there is no command", () => {

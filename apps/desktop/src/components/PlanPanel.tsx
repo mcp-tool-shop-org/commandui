@@ -62,6 +62,7 @@ export function contextInWords(sources: string[] | undefined): string {
 export type PlanRunGate = {
   command: string;
   confirmed: boolean;
+  cwd?: string;
 };
 
 /** Flags the planner reported next to `risk`; any one of them gates the run like high risk. */
@@ -71,12 +72,18 @@ export type PlanSafetyFlags = {
   escalatesPrivileges?: boolean;
 };
 
-/** Friction is only for a high-risk plan, or one that deletes or raises permissions. */
+// The planner reviewed only the original text in its original folder.
+// Treat any other command or folder as unreviewed, even for a low-risk plan.
+export function reviewRisk(risk: PlanRisk, original: string, draft: string, plannedCwd?: string, cwd?: string): PlanRisk {
+  return original.trim() !== draft.trim() || (plannedCwd !== undefined && plannedCwd !== cwd)
+    ? "high" : risk;
+}
+
 export function planNeedsConfirmation(
   risk: PlanRisk,
   flags?: PlanSafetyFlags,
 ): boolean {
-  return risk === "high" || flags?.destructive === true || flags?.escalatesPrivileges === true;
+  return risk === "high" || flags?.requiresConfirmation === true || flags?.destructive === true || flags?.escalatesPrivileges === true;
 }
 
 /**
@@ -122,6 +129,7 @@ type Props = {
   ambiguityFlags?: string[];
   /** The session this plan will run in. */
   target?: { label: string; cwd?: string };
+  plannedCwd?: string;
   /** When set, Run is disabled and this says why (wrong tab, closed or exited session). */
   blockedReason?: string;
   /** A one-off note, e.g. that a reopened plan was moved to the open session. */
@@ -147,6 +155,7 @@ export function PlanPanel({
   safetyFlags,
   ambiguityFlags,
   target,
+  plannedCwd,
   blockedReason,
   notice,
   onGoToTarget,
@@ -161,6 +170,11 @@ export function PlanPanel({
   const [typedConfirm, setTypedConfirm] = useState("");
   const [commandSync, setCommandSync] = useState(command);
   const [targetSync, setTargetSync] = useState(sessionId);
+  const [cwdSync, setCwdSync] = useState(target?.cwd);
+  function edit(value: string) {
+    setEditedCommand(value);
+    setTypedConfirm("");
+  }
   const panelRef = useRef<HTMLDivElement>(null);
   const commandTextareaRef = useRef<HTMLTextAreaElement>(null);
   const setFocusZone = useFocusStore((s) => s.setFocusZone);
@@ -173,7 +187,8 @@ export function PlanPanel({
     setTypedConfirm("");
   }
   // A plan moved to another session (different cwd) needs a fresh confirmation too.
-  if (sessionId !== targetSync) {
+  if (sessionId !== targetSync || target?.cwd !== cwdSync) {
+    setCwdSync(target?.cwd);
     setTargetSync(sessionId);
     setTypedConfirm("");
   }
@@ -193,6 +208,7 @@ export function PlanPanel({
     onRunGate?.({
       // A command with hidden characters reports as empty so no shortcut can run it.
       command: command && !hasHiddenChars(editedCommand) ? editedCommand.trim() : "",
+      ...(target?.cwd !== undefined ? { cwd: target.cwd } : {}),
       confirmed: command ? confirmationMatches(typedConfirm, confirmationPhrase(target?.cwd)) : false,
     });
   }, [command, editedCommand, typedConfirm, target?.cwd, onRunGate]);
@@ -206,20 +222,23 @@ export function PlanPanel({
   }
 
   const phrase = confirmationPhrase(target?.cwd);
-  const needsConfirmation = planNeedsConfirmation(risk, flags);
+  const reviewedRisk = reviewRisk(risk, command, editedCommand, plannedCwd, target?.cwd);
+  const edited = command.trim() !== editedCommand.trim();
+  const moved = plannedCwd !== undefined && plannedCwd !== target?.cwd;
+  const needsConfirmation = planNeedsConfirmation(reviewedRisk, flags);
   const confirmed = needsConfirmation && confirmationMatches(typedConfirm, phrase);
   const hiddenWarning = describeHiddenChars(editedCommand);
   const canRun =
     !blockedReason &&
     planCanRun({
       command: editedCommand,
-      risk,
+      risk: reviewedRisk,
       confirmed,
       flags,
     });
   const explained = explainCommand(editedCommand);
   const lookedAt = contextInWords(contextSources);
-  const riskWords = riskInWords(risk, flags?.destructive === true, flags?.escalatesPrivileges === true);
+  const riskWords = riskInWords(reviewedRisk, flags?.destructive === true, flags?.escalatesPrivileges === true);
   const flagWords = uniqueWords([
     ...(safetyFlags ?? []).map((code) => flagInWords(code)),
     flags?.destructive ? flagInWords("DESTRUCTIVE_OPERATION") : "",
@@ -287,7 +306,7 @@ export function PlanPanel({
           ref={commandTextareaRef}
           className="plan-command-input"
           value={editedCommand}
-          onChange={(e) => setEditedCommand(e.target.value)}
+          onChange={(e) => edit(e.target.value)}
           rows={3}
         />
         {hiddenWarning && (
@@ -297,7 +316,7 @@ export function PlanPanel({
             <pre className="plan-hidden-preview">{markHiddenChars(editedCommand)}</pre>
             <button
               type="button"
-              onClick={() => setEditedCommand(stripHiddenChars(editedCommand))}
+              onClick={() => edit(stripHiddenChars(editedCommand))}
             >
               Remove hidden characters
             </button>
@@ -324,6 +343,8 @@ export function PlanPanel({
 
       <div className="plan-section">
         <span className="plan-label">Risk</span>
+        {edited && <p>The command changed. Review the edited text before confirming.</p>}
+        {moved && <p>The working folder changed from {displayPath(plannedCwd)}. Confirm the current folder before running.</p>}
         <p>{riskWords}</p>
         {flagWords.map((words) => (
           <p key={words}>{words}</p>
