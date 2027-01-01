@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { useFocusStore } from "@commandui/state";
 import { PlanPanel } from "./PlanPanel";
 
 describe("PlanPanel", () => {
@@ -14,6 +15,17 @@ describe("PlanPanel", () => {
     onReject: vi.fn(),
     onSaveWorkflow: vi.fn(),
   };
+
+  it("clears the plan zone on exit and retains it across controls", async () => {
+    const user = userEvent.setup();
+    render(<><PlanPanel {...defaultProps} /><button>Header</button></>);
+    await user.click(screen.getByDisplayValue(defaultProps.command));
+    expect(useFocusStore.getState().currentZone).toBe("plan");
+    await user.tab();
+    expect(useFocusStore.getState().currentZone).toBe("plan");
+    await user.click(screen.getByText("Header"));
+    expect(useFocusStore.getState().currentZone).toBeNull();
+  });
 
   it("calls onApprove with edited command", async () => {
     const onApprove = vi.fn();
