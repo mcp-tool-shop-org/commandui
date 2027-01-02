@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { describe, it, expect, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -17,6 +18,73 @@ const selectedLabel = () =>
     ?.textContent;
 
 describe("CommandPalette keyboard handling", () => {
+  it("exposes combobox ARIA bindings and tracks aria-activedescendant across navigation and empty filters", async () => {
+    const { input } = setup();
+    const listbox = screen.getByRole("listbox", { name: "Matching commands" });
+    expect(input).toHaveAttribute("role", "combobox");
+    expect(input).toHaveAttribute("aria-autocomplete", "list");
+    expect(input).toHaveAttribute("aria-expanded", "true");
+    expect(input).toHaveAttribute("aria-controls", listbox.id);
+
+    const options = screen.getAllByRole("option");
+    expect(options[0].id).toBeTruthy();
+    expect(input).toHaveAttribute("aria-activedescendant", options[0].id);
+
+    fireEvent.keyDown(input, { key: "ArrowDown" });
+    expect(input).toHaveAttribute("aria-activedescendant", options[1].id);
+    expect(options[1]).toHaveClass("palette-item-selected");
+
+    await userEvent.type(input, "zzz");
+    expect(input).not.toHaveAttribute("aria-activedescendant");
+  });
+
+  it("does not clobber focus moved by an executed command while still restoring focus on Escape", async () => {
+    const user = userEvent.setup();
+    function Harness() {
+      const [open, setOpen] = useState(false);
+      return (
+        <>
+          <button type="button" onClick={() => setOpen(true)}>
+            Open palette
+          </button>
+          <input aria-label="Composer target" />
+          <CommandPalette
+            isOpen={open}
+            onClose={() => setOpen(false)}
+            actions={[
+              {
+                id: "focus-composer",
+                label: "Focus Composer",
+                action: () => {
+                  screen.getByLabelText("Composer target").focus();
+                },
+              },
+            ]}
+          />
+        </>
+      );
+    }
+
+    render(<Harness />);
+    const opener = screen.getByRole("button", { name: "Open palette" });
+    const composer = screen.getByLabelText("Composer target");
+
+    // Escape closes and restores focus to the opener.
+    opener.focus();
+    await user.click(opener);
+    expect(screen.getByRole("combobox")).toBeInTheDocument();
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("combobox")).not.toBeInTheDocument();
+    expect(opener).toHaveFocus();
+
+    // Executing Focus Composer keeps focus on the composer instead of returning to opener.
+    await user.click(opener);
+    const combobox = screen.getByRole("combobox");
+    fireEvent.keyDown(combobox, { key: "Enter" });
+    expect(screen.queryByRole("combobox")).not.toBeInTheDocument();
+    expect(composer).toHaveFocus();
+  });
+
   it("does nothing on arrows or Enter when the filter matches nothing", async () => {
     const { fns, onClose, input } = setup();
     await userEvent.type(input, "zzz");

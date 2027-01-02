@@ -13,6 +13,9 @@ it("traps Tab, prefers Cancel, and restores the opener on close", async () => {
   const confirm = vi.fn();
   const view = render(<ConfirmDialog title="Review" message="Proceed?" confirmLabel="Continue"
     onCancel={cancel} onConfirm={confirm} />);
+  const dialog = screen.getByRole("dialog", { name: "Review" });
+  expect(dialog).toHaveAttribute("aria-describedby", "confirm-message");
+  expect(dialog).toHaveAccessibleDescription("Proceed?");
   expect(screen.getByText("Cancel")).toHaveFocus();
   await user.tab({ shift: true });
   expect(screen.getByText("Continue")).toHaveFocus();
@@ -33,7 +36,8 @@ it("cycles Tab and Shift+Tab across all multi-button undo bar controls above a d
     const ref = useModalDialog<HTMLDivElement>(true, onClose, "drawer");
     return (
       <>
-        <div className="undo-bar" role="status">
+        <div className="undo-bar">
+          <span role="status" aria-atomic="true">Deleted workflow.</span>
           <button type="button">Undo</button>
           <button type="button">Keep open</button>
           <button type="button">Dismiss</button>
