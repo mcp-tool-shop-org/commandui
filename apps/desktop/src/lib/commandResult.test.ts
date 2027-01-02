@@ -348,4 +348,16 @@ describe("collapseRedraws and history labels", () => {
     expect(historyStatusLabel("unknown")).toBe("Could not tell");
     expect(historyStatusLabel("failure").toLowerCase()).not.toBe("failure");
   });
+
+  it("caps scrolled output past 5000 rows using O(1) head advancement and keeps the latest tail", () => {
+    const total = 6500;
+    const lines = Array.from({ length: total }, (_, idx) => `row-${idx}`);
+    const collapsed = collapseRedraws(lines.join("\n"));
+    const out = collapsed.split("\n");
+    expect(out).toHaveLength(5000);
+    expect(out[0]).toBe(`row-${total - 5000}`);
+    expect(out[out.length - 1]).toBe(`row-${total - 1}`);
+    // Second call hits the memoized cache with identical output
+    expect(collapseRedraws(lines.join("\n"))).toBe(collapsed);
+  });
 });

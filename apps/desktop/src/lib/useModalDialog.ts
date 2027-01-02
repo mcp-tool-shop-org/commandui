@@ -8,9 +8,9 @@ function focusable(root: HTMLElement): HTMLElement[] {
   );
 }
 
-/** The undo bar sits above a dialog. Tab must be able to reach it. */
-function undoButton(): HTMLElement | null {
-  return document.querySelector<HTMLElement>(".undo-bar button:not([disabled])");
+/** The undo bar sits above a dialog. Tab must be able to reach its controls. */
+function undoButtons(): HTMLElement[] {
+  return Array.from(document.querySelectorAll<HTMLElement>(".undo-bar button:not([disabled])"));
 }
 
 /**
@@ -72,12 +72,18 @@ export function useModalDialog<T extends HTMLElement = HTMLDivElement>(
         event.preventDefault();
         return;
       }
-      const undo = mode === "drawer" ? undoButton() : null;
+      const undoControls = mode === "drawer" ? undoButtons() : [];
       const active = document.activeElement as HTMLElement | null;
-      const inUndo = undo != null && active === undo;
-      if (inUndo) {
+      const undoIndex = active ? undoControls.indexOf(active) : -1;
+      if (undoIndex !== -1) {
         event.preventDefault();
-        (event.shiftKey ? items[items.length - 1] : items[0])?.focus();
+        if (!event.shiftKey) {
+          const nextUndo = undoControls[undoIndex + 1];
+          (nextUndo ?? items[0])?.focus();
+        } else {
+          const prevUndo = undoControls[undoIndex - 1];
+          (prevUndo ?? items[items.length - 1])?.focus();
+        }
         return;
       }
       const index = items.indexOf(active as HTMLElement);
@@ -90,8 +96,8 @@ export function useModalDialog<T extends HTMLElement = HTMLDivElement>(
       const leavingBackward = event.shiftKey && index === 0;
       if (leavingForward || leavingBackward) {
         event.preventDefault();
-        if (undo) {
-          undo.focus();
+        if (undoControls.length > 0) {
+          (leavingBackward ? undoControls[undoControls.length - 1] : undoControls[0]).focus();
           return;
         }
         items[leavingBackward ? items.length - 1 : 0].focus();

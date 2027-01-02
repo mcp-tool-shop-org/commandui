@@ -75,15 +75,33 @@ export function looksLikeRequest(text: string): boolean {
 }
 
 const MAX_SCREEN_ROWS = 5000;
+const MAX_COLLAPSE_CACHE_ENTRIES = 16;
+const collapseCache = new Map<string, string>();
 
 /**
  * What the output view should read. ConPTY repaints with cursor moves and
  * colour codes; a carriage-return split keeps only the last piece of a line
  * and prints those codes. This applies the codes and keeps every row that
  * was not overwritten.
+ *
+ * Results are memoized in a small LRU cache so multiple completion consumers
+ * (result summary, line count, output drawer) parse a given output string once.
  */
 export function collapseRedraws(text: string, command?: string): string {
-  return stripChrome(renderScreen(text), command).join("\n");
+  const key = `${command ?? ""}\0${text}`;
+  const cached = collapseCache.get(key);
+  if (cached !== undefined) {
+    collapseCache.delete(key);
+    collapseCache.set(key, cached);
+    return cached;
+  }
+  const rendered = stripChrome(renderScreen(text), command).join("\n");
+  collapseCache.set(key, rendered);
+  if (collapseCache.size > MAX_COLLAPSE_CACHE_ENTRIES) {
+    const oldest = collapseCache.keys().next().value;
+    if (oldest !== undefined) collapseCache.delete(oldest);
+  }
+  return rendered;
 }
 
 export function countOutputLines(text: string, command?: string): number {
@@ -132,16 +150,18 @@ function stripChrome(lines: string[], command?: string): string[] {
 
 function renderScreen(text: string): string[] {
   const rows: string[][] = [[]];
+  let head = 0;
   let row = 0;
   let col = 0;
   let saved: { row: number; col: number } | null = null;
 
+  const activeCount = () => rows.length - head;
   const ensure = (index: number) => {
-    while (rows.length <= index && rows.length < MAX_SCREEN_ROWS) rows.push([]);
+    while (activeCount() <= index && activeCount() < MAX_SCREEN_ROWS) rows.push([]);
   };
   const put = (ch: string) => {
     ensure(row);
-    const line = rows[row];
+    const line = rows[head + row];
     while (line.length < col) line.push(" ");
     if (col < line.length) line[col] = ch;
     else line.push(ch);
@@ -149,7 +169,7 @@ function renderScreen(text: string): string[] {
   };
   const eraseLine = (mode: number) => {
     ensure(row);
-    const line = rows[row];
+    const line = rows[head + row];
     if (mode === 0) line.splice(col);
     else if (mode === 1) {
       for (let at = 0; at <= col && at < line.length; at += 1) line[at] = " ";
@@ -158,12 +178,13 @@ function renderScreen(text: string): string[] {
   const eraseDisplay = (mode: number) => {
     if (mode === 0) {
       eraseLine(0);
-      rows.splice(row + 1);
+      rows.splice(head + row + 1);
     } else if (mode === 1) {
-      for (let i = 0; i < row; i += 1) rows[i] = [];
+      for (let i = 0; i < row; i += 1) rows[head + i] = [];
       eraseLine(1);
     } else {
       rows.splice(0, rows.length, []);
+      head = 0;
       row = 0;
       col = 0;
     }
@@ -190,11 +211,11 @@ function renderScreen(text: string): string[] {
           eraseDisplay,
           deleteChars(count: number) {
             ensure(row);
-            rows[row].splice(col, count);
+            rows[head + row].splice(col, count);
           },
           eraseChars(count: number) {
             ensure(row);
-            const line = rows[row];
+            const line = rows[head + row];
             for (let at = col; at < col + count && at < line.length; at += 1) line[at] = " ";
           },
           save() {
@@ -228,10 +249,17 @@ function renderScreen(text: string): string[] {
       row += 1;
       col = 0;
       if (row >= MAX_SCREEN_ROWS) {
-        rows.shift();
+        // Advance head in O(1) instead of shifting the entire 5,000-row array on every newline.
+        head += 1;
+        rows.push([]);
         row = MAX_SCREEN_ROWS - 1;
+        if (head >= MAX_SCREEN_ROWS) {
+          rows.splice(0, head);
+          head = 0;
+        }
+      } else {
+        ensure(row);
       }
-      ensure(row);
       continue;
     }
     if (ch === "\u0007" || ch === "\u0000") continue;
@@ -242,7 +270,11 @@ function renderScreen(text: string): string[] {
     put(ch);
   }
 
-  return rows.map((line) => line.join("").replace(/[ \t]+$/g, ""));
+  const out: string[] = [];
+  for (let r = head; r < rows.length; r += 1) {
+    out.push(rows[r].join("").replace(/[ \t]+$/g, ""));
+  }
+  return out;
 }
 
 type Csi = { next: number; params: number[]; privateMark: boolean; final: string };

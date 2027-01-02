@@ -69,7 +69,14 @@ export function useTerminalBridge(params: UseTerminalBridgeParams) {
     (sessionId: string, line: string) => {
       const runningExec = runningExecBySessionRef.current[sessionId];
       if (runningExec) {
-        outputByExecRef.current[runningExec] = (outputByExecRef.current[runningExec] ?? "") + line;
+        const combined = (outputByExecRef.current[runningExec] ?? "") + line;
+        // Cap per-execution buffered output (512 KiB tail) so verbose commands
+        // cannot grow heap memory without bound on the UI thread.
+        const MAX_EXEC_OUTPUT_CHARS = 512 * 1024;
+        outputByExecRef.current[runningExec] =
+          combined.length > MAX_EXEC_OUTPUT_CHARS
+            ? combined.slice(combined.length - MAX_EXEC_OUTPUT_CHARS)
+            : combined;
       }
       const buffers = terminalLinesBySessionRef.current;
       const current: ReplaySession = {
