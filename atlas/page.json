@@ -95,26 +95,47 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 7,
+      "added": 2,
       "assigned": 0,
-      "changed": 2,
+      "changed": 10,
       "moved": 0,
-      "parts": 3,
+      "parts": 8,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "CI's push trigger now also names `.nvmrc`.",
+        "subjects": [
+          ".github/workflows/ci.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "Deploy site to GitHub Pages's pull request trigger now also names `.nvmrc`.",
+        "subjects": [
+          ".github/workflows/pages.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "Deploy site to GitHub Pages's push trigger now also names `.nvmrc`.",
+        "subjects": [
+          ".github/workflows/pages.yml"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2027-01-01; 7 files added and 2 changed content.",
+        "sentence": "2 files added and 10 changed content, across 8 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "207c6c9cda9a0d48dee4a3f1db99eea7c4961d28",
-      "generatedAt": "2027-01-01T23:40:41.328Z"
+      "commit": "bd51cd15b682f5d51c4bb9d278fcd70f30e775b6",
+      "generatedAt": "2027-01-02T04:06:34.961Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [
     {
@@ -198,7 +219,7 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 6 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "bd51cd15b682f5d51c4bb9d278fcd70f30e775b6",
+  "commit": "de740d0f2e5ba9b882211ef887145fffac2d7305",
   "defaultBranch": "main",
   "derived": "17 parts, mostly TypeScript (160 files), Rust (65), JavaScript (4), CSS (3), PowerShell (3), Astro (2) and HTML (1). Work enters through 9 doors; the busiest is CI, which reaches 10 parts. It deploys a site to GitHub Pages. People install the commandui-desktop desktop app. commandui-console, fuzz_persistence_io, fuzz_prompt_and_mock and fuzz_validate_plan are commands built from apps/console and fuzz (nothing ships them).",
   "doors": [
@@ -327,7 +348,7 @@
       "stages": [],
       "triggers": [
         "on a pull request",
-        "on a push to main touching 21 paths",
+        "on a push to main touching 22 paths",
         "or by hand"
       ]
     },
@@ -434,8 +455,8 @@
       ],
       "stages": [],
       "triggers": [
-        "on a pull request touching 2 paths",
-        "on a push to main touching 2 paths",
+        "on a pull request touching 3 paths",
+        "on a push to main touching 3 paths",
         "or by hand"
       ]
     },
@@ -731,7 +752,7 @@
       ]
     }
   ],
-  "generatedAt": "2027-01-02T04:06:34.961Z",
+  "generatedAt": "2027-01-02T06:41:01.690Z",
   "limits": [
     "1 import could not be resolved: `apps/desktop/src/app/AppShell.honesty.test.tsx` imports `./AppShell.tsx?raw`, which is not in this repository.",
     "1 write and 2 reads use paths built at run time and are not named here.",

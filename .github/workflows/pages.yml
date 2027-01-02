@@ -9,12 +9,14 @@ on:
     branches: [main]
     paths:
       - 'site/**'
+      - '.nvmrc'
       - '.github/workflows/pages.yml'
   # Build-only on pull requests (same paths) so a broken site fails before
   # merge; the deploy job below stays main-only.
   pull_request:
     paths:
       - 'site/**'
+      - '.nvmrc'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -41,7 +43,7 @@ jobs:
 
       - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
         with:
-          node-version: 22
+          node-version-file: '.nvmrc'
 
       - name: Install site dependencies
         working-directory: site
