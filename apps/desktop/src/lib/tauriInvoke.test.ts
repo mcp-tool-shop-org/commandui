@@ -62,6 +62,30 @@ describe("tauriInvoke", () => {
     expect((error as Error).message).not.toMatch(/backend/i);
   });
 
+  it("deduplicates concurrent @tauri-apps/api/core dynamic imports on parallel invokes", async () => {
+    asTauri();
+    invoke.mockImplementation(async (command: string) => ({ ok: command }));
+
+    const results = await Promise.all([
+      tauriInvoke<{ ok: string }>("settings_get", {}),
+      tauriInvoke<{ ok: string }>("session_list", {}),
+      tauriInvoke<{ ok: string }>("history_list", { request: { limit: 100 } }),
+      tauriInvoke<{ ok: string }>("memory_list", {}),
+      tauriInvoke<{ ok: string }>("memory_list_resolved_suggestions", {}),
+      tauriInvoke<{ ok: string }>("workflow_list", {}),
+    ]);
+
+    expect(results.map((r) => r.ok)).toEqual([
+      "settings_get",
+      "session_list",
+      "history_list",
+      "memory_list",
+      "memory_list_resolved_suggestions",
+      "workflow_list",
+    ]);
+    expect(invoke).toHaveBeenCalledTimes(6);
+  });
+
   it("waits as long as a call asks, and says what that call's timeout means", async () => {
     asTauri();
     vi.useFakeTimers();

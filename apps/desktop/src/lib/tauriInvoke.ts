@@ -16,6 +16,18 @@ function isTauriRuntime(): boolean {
   return typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 }
 
+let tauriCorePromise: Promise<typeof import("@tauri-apps/api/core")> | null = null;
+
+function loadTauriCore(): Promise<typeof import("@tauri-apps/api/core")> {
+  if (!tauriCorePromise) {
+    tauriCorePromise = import("@tauri-apps/api/core").catch((err) => {
+      tauriCorePromise = null;
+      throw err;
+    });
+  }
+  return tauriCorePromise;
+}
+
 export async function tauriInvoke<T>(
   command: string,
   args?: Record<string, unknown>,
@@ -35,7 +47,7 @@ export async function tauriInvoke<T>(
   });
 
   try {
-    const invokePromise = import("@tauri-apps/api/core").then(({ invoke }) =>
+    const invokePromise = loadTauriCore().then(({ invoke }) =>
       invoke<T>(command, args),
     );
     return await Promise.race([invokePromise, timeout]);
