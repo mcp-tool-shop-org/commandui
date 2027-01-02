@@ -264,11 +264,11 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "a9656ee3788f6b5603ca5dc51c417e9039bc9dee4f738d4f044c467cab3ee26e",
+          "hash": "5738f3bbf92b46620ed2302e73b436906c06313a96e1c41e37a243e2fcc7a601",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "2d4a2de0beb0f02e3919a55dd42504efb3e817228c53f4b08fe4480cd703d734",
+          "hash": "cb03dc71bd97583b119b52dd402f486eef2b5abca47847c3d4605646b561213f",
           "path": ".github/workflows/pages.yml"
         },
         {
@@ -301,7 +301,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "4c3ed7c382a91b6b41ab28026c09e86261dd85a7680aefd6da6d9d44e388d3e3",
+          "hash": "bd89fcafb1cf42582e5446f1c609ce7f325e7fbe5e65283ebeeff419b035fa08",
           "path": "packages/api-contract/package.json"
         },
         {
@@ -950,7 +950,7 @@
           "path": "apps/desktop/index.html"
         },
         {
-          "hash": "c26b4829ae80a91400153b9f9cac4cbee7fee78e32850386413998dc9b9b8626",
+          "hash": "c814d11f5a79b11e85daaae6f9943be37dceeed7d003459561571d528fb2a371",
           "path": "apps/desktop/package.json"
         },
         {
@@ -978,7 +978,7 @@
           "path": "apps/desktop/playwright.config.ts"
         },
         {
-          "hash": "c25a95911f332329dc41c94b2c56f9d8597f3e7311a3dca6c7ea2106c5a4da13",
+          "hash": "24866859e43ee3cb2a52b2457839e8d3aadba87f64ffae0715f84b894f8e2dfb",
           "path": "apps/desktop/src-tauri/Cargo.toml"
         },
         {
@@ -9536,7 +9536,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "9de84aba33033426efda6c8c90ef986c9750f79977100867d47746994c7735a2",
+          "hash": "4cec3dbf0febf1bab0c244a60479ec62dadd19c74b5196fb604bedb5d2bd630e",
           "path": "packages/domain/package.json"
         },
         {
@@ -10066,6 +10066,10 @@
           "path": ".gitignore"
         },
         {
+          "hash": "f14b4987904bcb5814e4459a057ed4d20f58a633152288a761214dcd28780b56",
+          "path": ".nvmrc"
+        },
+        {
           "hash": "2cdcc7517393cf659d3db9ed05899251c1a1f1bd51eebd07ed4e84dd9347403e",
           "path": ".prettierignore"
         },
@@ -10142,7 +10146,7 @@
           "path": "osv-scanner.toml"
         },
         {
-          "hash": "ee4f015101d6abee25a972f944de0989eef25b1041c2926ab59a03d016f41440",
+          "hash": "44fbc27ebfdb5dbcc89de15a2b5580b15e1b8c1603a554e9ab4bda8f807820ad",
           "path": "package.json"
         },
         {
@@ -10152,6 +10156,10 @@
         {
           "hash": "47eb3fdbce23e75cb39c4e58657b1ed6f7ec7a2295c5deda31121d77c57d7160",
           "path": "pnpm-workspace.yaml"
+        },
+        {
+          "hash": "4d7d5425fe623392e565a964fc135c563c316ce125058199eb40b2953ba6ecbb",
+          "path": "rust-toolchain.toml"
         },
         {
           "hash": "31f69bdf37f08c3d1d5ea88d22316bd192435287b82e71b8eb64c7461392301c",
@@ -11058,7 +11066,7 @@
           "path": "site/package-lock.json"
         },
         {
-          "hash": "abf3be9dcc7ea01750d7bded7d0fa85bfa557de45e48a8c1294344aab6d0f840",
+          "hash": "41270bcc50c7b6dbcde2029f8fd8f9c2bcd19aa424fb39bfd2078d67010a91d7",
           "path": "site/package.json"
         },
         {
@@ -11410,7 +11418,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "99fa651dfcf543d950b5616ac9839a5660feb0517fd792a46d7324515af82489",
+          "hash": "145f2279d9e20d41efa12531217d1cb3696f2388961b42c625ecadf4f80b3fa8",
           "path": "packages/state/package.json"
         },
         {
@@ -11636,7 +11644,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "c94e0b3215d555c394db97e20b6c01941ef245074b7844e49f768acc8c2fc21b",
+          "hash": "7f23ec7bd889f759e22026b88d5ec9fb7be6e72d2b5849e2485e02c3ccfb7870",
           "path": "packages/ui/package.json"
         },
         {
@@ -11865,6 +11873,7 @@
           ],
           "setup": [
             {
+              "fileSays": "22",
               "ranges": [
                 {
                   "from": "22",
@@ -11873,7 +11882,7 @@
               ],
               "step": "3",
               "uses": "actions/setup-node",
-              "version": "22"
+              "versionFile": ".nvmrc"
             }
           ]
         },
@@ -11909,6 +11918,7 @@
           ],
           "setup": [
             {
+              "fileSays": "22",
               "ranges": [
                 {
                   "from": "22",
@@ -11917,7 +11927,7 @@
               ],
               "step": "5",
               "uses": "actions/setup-node",
-              "version": "22"
+              "versionFile": ".nvmrc"
             }
           ]
         }
@@ -12525,6 +12535,7 @@
             "**/tsconfig*.json",
             ".cargo/**",
             ".github/workflows/**",
+            ".nvmrc",
             "Cargo.lock",
             "Cargo.toml",
             "apps/**",
@@ -12622,6 +12633,7 @@
           ],
           "setup": [
             {
+              "fileSays": "22",
               "ranges": [
                 {
                   "from": "22",
@@ -12630,7 +12642,7 @@
               ],
               "step": "1",
               "uses": "actions/setup-node",
-              "version": "22"
+              "versionFile": ".nvmrc"
             }
           ]
         },
@@ -12706,6 +12718,7 @@
           "event": "pull_request",
           "paths": [
             ".github/workflows/pages.yml",
+            ".nvmrc",
             "site/**"
           ]
         },
@@ -12716,6 +12729,7 @@
           "event": "push",
           "paths": [
             ".github/workflows/pages.yml",
+            ".nvmrc",
             "site/**"
           ]
         },
@@ -13451,8 +13465,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "bd51cd15b682f5d51c4bb9d278fcd70f30e775b6",
-    "tracked": 497
+    "commit": "de740d0f2e5ba9b882211ef887145fffac2d7305",
+    "tracked": 499
   },
   "landings": [
     {

@@ -1,20 +1,23 @@
 # commandui: how it works
 
-Mapped at 2027-01-02 from commit bd51cd1 by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit de740d0 by Atlas 1.28.0.
 
 ## What this is
 
 17 parts, mostly TypeScript (160 files), Rust (65), JavaScript (4), CSS (3), PowerShell (3), Astro (2) and HTML (1). Work enters through 9 doors; the busiest is CI, which reaches 10 parts. It deploys a site to GitHub Pages. People install the commandui-desktop desktop app. commandui-console, fuzz_persistence_io, fuzz_prompt_and_mock and fuzz_validate_plan are commands built from apps/console and fuzz (nothing ships them).
 
-## What changed since 2027-01-01 (207c6c9)
+## What changed since 2027-01-02 (bd51cd1)
 
-Nothing structural changed since 2027-01-01; 7 files added and 2 changed content.
+- CI's push trigger now also names `.nvmrc`.
+- Deploy site to GitHub Pages's pull request trigger now also names `.nvmrc`.
+- Deploy site to GitHub Pages's push trigger now also names `.nvmrc`.
+- 2 files added and 10 changed content, across 8 parts.
 
 ## What comes in
 
-1. **CI.** On a pull request; on a push to main touching 21 paths; or by hand. Runs packaging/build-store-exe.ps1, packaging/check-release-version.mjs, packaging/check-tauri.mjs and 175 more; checks apps/console/src/main.rs, apps/desktop/src-tauri/src/lib.rs, apps/desktop/src-tauri/src/main.rs and 29 more.
+1. **CI.** On a pull request; on a push to main touching 22 paths; or by hand. Runs packaging/build-store-exe.ps1, packaging/check-release-version.mjs, packaging/check-tauri.mjs and 175 more; checks apps/console/src/main.rs, apps/desktop/src-tauri/src/lib.rs, apps/desktop/src-tauri/src/main.rs and 29 more.
 2. **Release Desktop.** When a tag matching `v*` is pushed; or by hand. Runs packaging/check-release-version.mjs, packaging/check-tauri.mjs, packaging/pack-msix.ps1 and 130 more; checks apps/desktop/src-tauri/src/lib.rs and apps/desktop/src-tauri/src/main.rs.
-3. **Deploy site to GitHub Pages.** On a pull request touching 2 paths; on a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
+3. **Deploy site to GitHub Pages.** On a pull request touching 3 paths; on a push to main touching 3 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`37 9 * * 3`), Wednesday at 09:37 UTC; or by hand. Runs no file this map can see.
 5. **commandui-desktop** (the desktop app people install). Runs apps/desktop/src-tauri/src/main.rs.
 6. **commandui-console** (a command built from apps/console, which nothing ships). Runs apps/console/src/main.rs.
