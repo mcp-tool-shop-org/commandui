@@ -6,8 +6,9 @@
 //! guard is alive, fd 2 / the STD_ERROR handle points at a log file under the
 //! temp dir; dropping the guard puts the original stream back.
 
-use std::fs::File;
-use std::path::PathBuf;
+use std::fs::{File, OpenOptions};
+use std::io;
+use std::path::{Path, PathBuf};
 
 pub struct StderrGuard {
     path: PathBuf,
@@ -16,16 +17,38 @@ pub struct StderrGuard {
 }
 
 pub fn log_path() -> PathBuf {
-    std::env::temp_dir().join("commandui-console-stderr.log")
+    let name = format!(
+        "commandui-console-stderr-{}-{}.log",
+        std::process::id(),
+        uuid::Uuid::new_v4()
+    );
+    std::env::temp_dir().join(name)
+}
+
+/// Create the stderr log file exclusively so pre-existing files or symlinks
+/// in the shared temp directory are never followed or truncated.
+fn create_log_file(path: &Path) -> io::Result<File> {
+    let mut options = OpenOptions::new();
+    options.write(true).create_new(true);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::OpenOptionsExt;
+        options.mode(0o600);
+    }
+    options.open(path)
 }
 
 impl StderrGuard {
-    /// Redirect stderr to the log file. Returns None (stderr untouched) when the
-    /// file cannot be opened or the redirect fails.
+    /// Redirect stderr to a freshly created log file. Returns None (stderr
+    /// untouched) when the file cannot be created exclusively or the redirect fails.
     pub fn redirect() -> Option<StderrGuard> {
         let path = log_path();
-        let file = File::create(&path).ok()?;
-        let saved = imp::redirect(&file)?;
+        let file = create_log_file(&path).ok()?;
+        let Some(saved) = imp::redirect(&file) else {
+            drop(file);
+            let _ = std::fs::remove_file(&path);
+            return None;
+        };
         Some(StderrGuard { path, file, saved })
     }
 
@@ -111,9 +134,71 @@ mod imp {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::io::Write;
 
     #[test]
     fn log_path_is_under_the_temp_dir() {
         assert!(log_path().starts_with(std::env::temp_dir()));
+    }
+
+    #[test]
+    fn log_path_is_unique_per_call() {
+        let first = log_path();
+        let second = log_path();
+        assert_ne!(first, second);
+        let name = first.file_name().and_then(|n| n.to_str()).unwrap_or("");
+        assert!(name.starts_with("commandui-console-stderr-"), "{name}");
+    }
+
+    #[test]
+    fn create_log_file_is_exclusive_and_private() {
+        let dir = std::env::temp_dir().join(format!(
+            "commandui-stderr-test-{}",
+            uuid::Uuid::new_v4()
+        ));
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("stderr.log");
+
+        let mut file = create_log_file(&path).unwrap();
+        file.write_all(b"keep").unwrap();
+        drop(file);
+
+        let err = create_log_file(&path).unwrap_err();
+        assert_eq!(err.kind(), io::ErrorKind::AlreadyExists);
+        assert_eq!(std::fs::read_to_string(&path).unwrap(), "keep");
+
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            let mode = std::fs::metadata(&path).unwrap().permissions().mode() & 0o777;
+            assert_eq!(mode, 0o600);
+        }
+
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn create_log_file_refuses_symlink_overwrite() {
+        let dir = std::env::temp_dir().join(format!(
+            "commandui-stderr-symlink-test-{}",
+            uuid::Uuid::new_v4()
+        ));
+        std::fs::create_dir_all(&dir).unwrap();
+        let target = dir.join("target.txt");
+        let link = dir.join("stderr.log");
+        std::fs::write(&target, "untouched").unwrap();
+
+        #[cfg(unix)]
+        let linked = std::os::unix::fs::symlink(&target, &link).is_ok();
+        #[cfg(windows)]
+        let linked = std::os::windows::fs::symlink_file(&target, &link).is_ok();
+
+        if linked {
+            let err = create_log_file(&link).unwrap_err();
+            assert_eq!(err.kind(), io::ErrorKind::AlreadyExists);
+            assert_eq!(std::fs::read_to_string(&target).unwrap(), "untouched");
+        }
+
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }

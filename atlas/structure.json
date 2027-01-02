@@ -640,14 +640,14 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 23,
+      "testedBy": 29,
       "unresolvedSites": 0
     },
     {
       "dynamicReads": 0,
       "dynamicSpawns": 0,
       "dynamicSpawnsInTests": 0,
-      "dynamicWrites": 1,
+      "dynamicWrites": 0,
       "entryPoints": [
         "apps/console/src/main.rs"
       ],
@@ -858,7 +858,7 @@
           "exports": [
             "log_path"
           ],
-          "hash": "8bcabd1af57ca0ebe78ecba5193c4b3720e0de5506a5586c173f7281ba14ea65",
+          "hash": "e66acba6f4a5ea074f7291fbacb320ebe5d273169fb05175b28d65b874b477a2",
           "path": "apps/console/src/stderr_guard.rs",
           "testsInside": true
         },
@@ -3004,6 +3004,101 @@
           "path": "apps/desktop/src/app/terminalReplay.ts"
         },
         {
+          "hash": "7316ced61e20fcf34c6786d29ab1e6f6dcdfed3ebf204c85d2809430184abfa9",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "act"
+                },
+                {
+                  "name": "renderHook"
+                },
+                {
+                  "name": "waitFor"
+                }
+              ],
+              "purl": "pkg:npm/%40testing-library/react",
+              "specifier": "@testing-library/react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "vi"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "useHistoryStore"
+                },
+                {
+                  "name": "useMemoryStore"
+                },
+                {
+                  "name": "useSessionStore"
+                },
+                {
+                  "name": "useSettingsStore"
+                },
+                {
+                  "name": "useWorkflowStore"
+                }
+              ],
+              "purl": "pkg:npm/%40commandui/state",
+              "specifier": "@commandui/state",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/state/src/index.ts",
+            "apps/desktop/src/app/useBootHydration.ts"
+          ],
+          "importsFiles": [
+            "apps/desktop/src/app/useBootHydration.ts",
+            "packages/state/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/%40commandui/state"
+            },
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/%40testing-library/react"
+            },
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "apps/desktop/src/app/useBootHydration.test.ts",
+          "testFramework": "vitest"
+        },
+        {
           "exports": [
             "useBootHydration"
           ],
@@ -3234,6 +3329,68 @@
           "path": "apps/desktop/src/app/useCommandLock.ts"
         },
         {
+          "hash": "73ce743e2388b433961c2077e580de471f6962866b389bd7eeb78539359b47a2",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "act"
+                },
+                {
+                  "name": "renderHook"
+                }
+              ],
+              "purl": "pkg:npm/%40testing-library/react",
+              "specifier": "@testing-library/react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "afterEach"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "vi"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "apps/desktop/src/app/useConfirmAndUndo.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/%40testing-library/react"
+            },
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "apps/desktop/src/app/useConfirmAndUndo.test.ts",
+          "testFramework": "vitest"
+        },
+        {
           "exports": [
             "useConfirmAndUndo"
           ],
@@ -3268,6 +3425,130 @@
             }
           ],
           "path": "apps/desktop/src/app/useConfirmAndUndo.ts"
+        },
+        {
+          "hash": "34f587122a8cde5d5d8888f98e5323257b664e1dbc023516057af751229ca218",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "act"
+                },
+                {
+                  "name": "renderHook"
+                }
+              ],
+              "purl": "pkg:npm/%40testing-library/react",
+              "specifier": "@testing-library/react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "vi"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "MemoryItem",
+                  "type": true
+                },
+                {
+                  "name": "MemorySuggestion",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40commandui/domain",
+              "specifier": "@commandui/domain",
+              "typeOnly": true
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "useHistoryStore"
+                },
+                {
+                  "name": "useMemoryStore"
+                },
+                {
+                  "name": "useSessionStore"
+                }
+              ],
+              "purl": "pkg:npm/%40commandui/state",
+              "specifier": "@commandui/state",
+              "typeOnly": false
+            },
+            {
+              "form": "type-import",
+              "line": 28,
+              "names": [
+                {
+                  "name": "*",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40commandui/domain",
+              "specifier": "@commandui/domain",
+              "typeOnly": true
+            }
+          ],
+          "importOrder": [
+            "packages/domain/src/index.ts",
+            "packages/state/src/index.ts",
+            "apps/desktop/src/lib/commandError.ts",
+            "apps/desktop/src/app/useMemoryActions.ts"
+          ],
+          "importsFiles": [
+            "apps/desktop/src/app/useMemoryActions.ts",
+            "apps/desktop/src/lib/commandError.ts",
+            "packages/domain/src/index.ts",
+            "packages/state/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/%40commandui/domain"
+            },
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/%40commandui/state"
+            },
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/%40testing-library/react"
+            },
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "apps/desktop/src/app/useMemoryActions.test.ts",
+          "testFramework": "vitest"
         },
         {
           "exports": [
@@ -3392,6 +3673,97 @@
             }
           ],
           "path": "apps/desktop/src/app/useMemoryActions.ts"
+        },
+        {
+          "hash": "b0ce8c32ebe04ca9bdc9f0f2030fbeace4eee47da03d86f41355f30082b5ba7c",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "act"
+                },
+                {
+                  "name": "renderHook"
+                }
+              ],
+              "purl": "pkg:npm/%40testing-library/react",
+              "specifier": "@testing-library/react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "afterEach"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "vi"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "useExecutionStore"
+                },
+                {
+                  "name": "useHistoryStore"
+                },
+                {
+                  "name": "useSessionStore"
+                }
+              ],
+              "purl": "pkg:npm/%40commandui/state",
+              "specifier": "@commandui/state",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/state/src/index.ts",
+            "apps/desktop/src/lib/commandError.ts",
+            "apps/desktop/src/app/useSessionLifecycle.ts"
+          ],
+          "importsFiles": [
+            "apps/desktop/src/app/useSessionLifecycle.ts",
+            "apps/desktop/src/lib/commandError.ts",
+            "packages/state/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/%40commandui/state"
+            },
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/%40testing-library/react"
+            },
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "apps/desktop/src/app/useSessionLifecycle.test.ts",
+          "testFramework": "vitest"
         },
         {
           "exports": [
@@ -3559,6 +3931,112 @@
           "path": "apps/desktop/src/app/useSessionLifecycle.ts"
         },
         {
+          "hash": "16c758c8c9edffc3d702bc913416ce6c52b9bb920170a8099959145a54a7a04d",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "act"
+                },
+                {
+                  "name": "renderHook"
+                }
+              ],
+              "purl": "pkg:npm/%40testing-library/react",
+              "specifier": "@testing-library/react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "vi"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "SessionSummary",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40commandui/domain",
+              "specifier": "@commandui/domain",
+              "typeOnly": true
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "useComposerStore"
+                },
+                {
+                  "name": "useFocusStore"
+                }
+              ],
+              "purl": "pkg:npm/%40commandui/state",
+              "specifier": "@commandui/state",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/domain/src/index.ts",
+            "packages/state/src/index.ts",
+            "apps/desktop/src/components/PlanPanel.tsx",
+            "apps/desktop/src/lib/shortcuts.ts",
+            "apps/desktop/src/app/useShellOverlays.ts"
+          ],
+          "importsFiles": [
+            "apps/desktop/src/app/useShellOverlays.ts",
+            "apps/desktop/src/components/PlanPanel.tsx",
+            "apps/desktop/src/lib/shortcuts.ts",
+            "packages/domain/src/index.ts",
+            "packages/state/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/%40commandui/domain"
+            },
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/%40commandui/state"
+            },
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/%40testing-library/react"
+            },
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "apps/desktop/src/app/useShellOverlays.test.ts",
+          "testFramework": "vitest"
+        },
+        {
           "exports": [
             "useShellOverlays"
           ],
@@ -3681,6 +4159,107 @@
           "path": "apps/desktop/src/app/useShellOverlays.ts"
         },
         {
+          "hash": "73be06c66a46ba73f11338703db4c71f8512659f8a27177778e26aa341d6a345",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "act"
+                },
+                {
+                  "name": "renderHook"
+                }
+              ],
+              "purl": "pkg:npm/%40testing-library/react",
+              "specifier": "@testing-library/react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "vi"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "SessionExecState",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40commandui/api-contract",
+              "specifier": "@commandui/api-contract",
+              "typeOnly": true
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "useExecutionStore"
+                }
+              ],
+              "purl": "pkg:npm/%40commandui/state",
+              "specifier": "@commandui/state",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/api-contract/src/index.ts",
+            "packages/state/src/index.ts",
+            "apps/desktop/src/components/TerminalPane.tsx",
+            "apps/desktop/src/app/useTerminalBridge.ts"
+          ],
+          "importsFiles": [
+            "apps/desktop/src/app/useTerminalBridge.ts",
+            "apps/desktop/src/components/TerminalPane.tsx",
+            "packages/api-contract/src/index.ts",
+            "packages/state/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/%40commandui/api-contract"
+            },
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/%40commandui/state"
+            },
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/%40testing-library/react"
+            },
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "apps/desktop/src/app/useTerminalBridge.test.ts",
+          "testFramework": "vitest"
+        },
+        {
           "exports": [
             "useTerminalBridge"
           ],
@@ -3790,6 +4369,131 @@
             }
           ],
           "path": "apps/desktop/src/app/useTerminalBridge.ts"
+        },
+        {
+          "hash": "f17d503abc55aa5c1384c2d0406ed617067ff29c0f08f43c4baa8d75b4cf9672",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "act"
+                },
+                {
+                  "name": "renderHook"
+                }
+              ],
+              "purl": "pkg:npm/%40testing-library/react",
+              "specifier": "@testing-library/react",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "vi"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "CommandPlan",
+                  "type": true
+                },
+                {
+                  "name": "HistoryItem",
+                  "type": true
+                },
+                {
+                  "name": "SessionSummary",
+                  "type": true
+                },
+                {
+                  "name": "Workflow",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40commandui/domain",
+              "specifier": "@commandui/domain",
+              "typeOnly": true
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "useExecutionStore"
+                },
+                {
+                  "name": "useHistoryStore"
+                },
+                {
+                  "name": "useMemoryStore"
+                },
+                {
+                  "name": "useWorkflowRunStore"
+                },
+                {
+                  "name": "useWorkflowStore"
+                }
+              ],
+              "purl": "pkg:npm/%40commandui/state",
+              "specifier": "@commandui/state",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/domain/src/index.ts",
+            "packages/state/src/index.ts",
+            "apps/desktop/src/lib/commandError.ts",
+            "apps/desktop/src/app/useWorkflowActions.ts"
+          ],
+          "importsFiles": [
+            "apps/desktop/src/app/useWorkflowActions.ts",
+            "apps/desktop/src/lib/commandError.ts",
+            "packages/domain/src/index.ts",
+            "packages/state/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/%40commandui/domain"
+            },
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/%40commandui/state"
+            },
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/%40testing-library/react"
+            },
+            {
+              "manifest": "apps/desktop/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "apps/desktop/src/app/useWorkflowActions.test.ts",
+          "testFramework": "vitest"
         },
         {
           "exports": [
@@ -8616,7 +9320,7 @@
         "cargo test",
         "vitest"
       ],
-      "testedBy": 60,
+      "testedBy": 67,
       "unresolvedNamed": [
         {
           "path": "apps/desktop/src/app/AppShell.honesty.test.tsx",
@@ -9059,7 +9763,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 23,
+      "testedBy": 29,
       "unresolvedSites": 0
     },
     {
@@ -10251,7 +10955,7 @@
               "line": 62
             }
           ],
-          "hash": "5cd898d7fd297d3e006a6090e4c5f2e92a458ba8f0b597e47cf19c413e38081e",
+          "hash": "8a34a0385958959b19ff8dc5a664ae63de838516153ee9e206c4c4285d47ab0b",
           "importsFiles": [
             "crates/runtime-planner/src/types.rs"
           ],
@@ -10918,7 +11622,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 16,
+      "testedBy": 22,
       "unresolvedSites": 0
     },
     {
@@ -11242,7 +11946,7 @@
         {
           "boundary": "desktop",
           "depth": 0,
-          "files": 148
+          "files": 155
         },
         {
           "boundary": "domain",
@@ -11735,7 +12439,7 @@
           "config": "apps/desktop/vite.config.ts",
           "coverage": true,
           "dir": "apps/desktop",
-          "files": 56,
+          "files": 63,
           "job": "check-and-test",
           "runner": "vitest",
           "step": "pnpm test with coverage",
@@ -12164,7 +12868,7 @@
         {
           "boundary": "desktop",
           "depth": 0,
-          "files": 148
+          "files": 155
         },
         {
           "boundary": "packaging",
@@ -12747,8 +13451,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "207c6c9cda9a0d48dee4a3f1db99eea7c4961d28",
-    "tracked": 490
+    "commit": "bd51cd15b682f5d51c4bb9d278fcd70f30e775b6",
+    "tracked": 497
   },
   "landings": [
     {
@@ -13684,7 +14388,7 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 102,
+  "testFiles": 109,
   "unassigned": [],
   "workspaces": [
     "apps/desktop",
