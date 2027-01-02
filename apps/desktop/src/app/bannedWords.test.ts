@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 const files = import.meta.glob(
-  ["../components/**/*.tsx", "../app/AppShell.tsx", "../lib/commandResult.ts", "../lib/commandError.ts", "../lib/planLanguage.ts"],
+  ["../components/**/*.tsx", "../app/AppShell.tsx", "../app/use*.ts", "../lib/commandResult.ts", "../lib/commandError.ts", "../lib/planLanguage.ts"],
   { query: "?raw", import: "default", eager: true },
 ) as Record<string, string>;
 

@@ -95,109 +95,59 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 13,
+      "added": 14,
       "assigned": 0,
-      "changed": 38,
+      "changed": 35,
       "moved": 0,
-      "parts": 9,
-      "removed": 2,
+      "parts": 7,
+      "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "import-added",
-        "sentence": "fuzz now imports runtime-persistence.",
-        "subjects": [
-          "fuzz",
-          "runtime-persistence"
-        ]
-      },
-      {
-        "kind": "import-added",
-        "sentence": "fuzz now imports runtime-planner.",
-        "subjects": [
-          "fuzz",
-          "runtime-planner"
-        ]
-      },
-      {
         "kind": "door",
-        "sentence": "CI's push trigger now also names `fuzz/**` and `osv-scanner.toml`.",
-        "subjects": [
-          ".github/workflows/ci.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "CI now also runs crates/runtime-core/src/time.rs, crates/runtime-persistence/src/time.rs and packages/domain/src/fuzz.test.ts.",
+        "sentence": "CI now also runs packaging/build-store-exe.ps1, packaging/check-tauri.mjs and packaging/pack-msix.ps1.",
         "subjects": [
           ".github/workflows/ci.yml",
-          "crates/runtime-core/src/time.rs",
-          "crates/runtime-persistence/src/time.rs",
-          "packages/domain/src/fuzz.test.ts"
+          "packaging/build-store-exe.ps1",
+          "packaging/check-tauri.mjs",
+          "packaging/pack-msix.ps1"
         ]
       },
       {
         "kind": "door",
-        "sentence": "CI now also checks apps/console/src/main.rs, apps/desktop/src-tauri/src/lib.rs, apps/desktop/src-tauri/src/main.rs and 1 more.",
+        "sentence": "Release Desktop now also runs packaging/check-tauri.mjs and packaging/set-store-paths.ps1.",
         "subjects": [
-          ".github/workflows/ci.yml",
-          "apps/console/src/main.rs",
-          "apps/desktop/src-tauri/src/lib.rs",
-          "apps/desktop/src-tauri/src/main.rs",
-          "crates/runtime-persistence/src/lib.rs"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "And 6 more changes to doors.",
-        "subjects": []
-      },
-      {
-        "kind": "landing",
-        "sentence": "CHANGELOG.md is now read by .github/workflows/release-desktop.yml.",
-        "subjects": [
-          "CHANGELOG.md",
-          ".github/workflows/release-desktop.yml"
+          ".github/workflows/release-desktop.yml",
+          "packaging/check-tauri.mjs",
+          "packaging/set-store-paths.ps1"
         ]
       },
       {
         "kind": "landing",
-        "sentence": "crates/runtime-persistence/ is now also read by fuzz/Cargo.toml.",
+        "sentence": "Cargo.lock is now read by packaging/check-tauri.mjs.",
         "subjects": [
-          "crates/runtime-persistence/",
-          "fuzz/Cargo.toml"
+          "Cargo.lock",
+          "packaging/check-tauri.mjs"
         ]
       },
       {
         "kind": "landing",
-        "sentence": "crates/runtime-planner/ is now also read by fuzz/Cargo.toml.",
+        "sentence": "apps/desktop/ is now read by packaging/check-tauri.mjs.",
         "subjects": [
-          "crates/runtime-planner/",
-          "fuzz/Cargo.toml"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "And 3 more new writers and readers of places.",
-        "subjects": []
-      },
-      {
-        "kind": "part",
-        "sentence": "fuzz is a new part, drawn from `fuzz/**`.",
-        "subjects": [
-          "fuzz"
+          "apps/desktop/",
+          "packaging/check-tauri.mjs"
         ]
       },
       {
         "kind": "counts",
-        "sentence": "13 files added, 2 removed and 38 changed content, across 9 parts.",
+        "sentence": "14 files added and 35 changed content, across 7 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "9ec0aa69c0031ac59d477ec47b74f60e2edab041",
-      "generatedAt": "2026-12-05T18:45:11.721Z"
+      "commit": "be282ca3ff94b1cf35be6a5a20bcb0fafe520f5e",
+      "generatedAt": "2026-12-07T22:33:39.429Z"
     },
     "unchanged": false
   },
@@ -283,9 +233,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 6 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "be282ca3ff94b1cf35be6a5a20bcb0fafe520f5e",
+  "commit": "207c6c9cda9a0d48dee4a3f1db99eea7c4961d28",
   "defaultBranch": "main",
-  "derived": "17 parts, mostly TypeScript (142 files), Rust (65), CSS (3), Astro (2), JavaScript (2), PowerShell (2) and HTML (1). Work enters through 9 doors; the busiest is CI, which reaches 10 parts. It deploys a site to GitHub Pages. People install the commandui-desktop desktop app. commandui-console, fuzz_persistence_io, fuzz_prompt_and_mock and fuzz_validate_plan are commands built from apps/console and fuzz (nothing ships them).",
+  "derived": "17 parts, mostly TypeScript (153 files), Rust (65), JavaScript (4), CSS (3), PowerShell (3), Astro (2) and HTML (1). Work enters through 9 doors; the busiest is CI, which reaches 10 parts. It deploys a site to GitHub Pages. People install the commandui-desktop desktop app. commandui-console, fuzz_persistence_io, fuzz_prompt_and_mock and fuzz_validate_plan are commands built from apps/console and fuzz (nothing ships them).",
   "doors": [
     {
       "checks": [
@@ -321,7 +271,7 @@
         {
           "boundary": "desktop",
           "depth": 0,
-          "files": 137
+          "files": 148
         },
         {
           "boundary": "domain",
@@ -331,7 +281,7 @@
         {
           "boundary": "packaging",
           "depth": 0,
-          "files": 1
+          "files": 4
         },
         {
           "boundary": "runtime-core",
@@ -360,7 +310,10 @@
         }
       ],
       "runs": [
+        "packaging/build-store-exe.ps1",
         "packaging/check-release-version.mjs",
+        "packaging/check-tauri.mjs",
+        "packaging/pack-msix.ps1",
         "apps/console/src/app.rs",
         "apps/console/src/event_sink.rs",
         "apps/console/src/input.rs",
@@ -401,8 +354,8 @@
         "packages/domain/src/workflowPersist.test.ts",
         "packages/state/src/index.test.ts"
       ],
-      "runsCount": 40,
-      "runsMore": 154,
+      "runsCount": 43,
+      "runsMore": 168,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -431,12 +384,12 @@
         {
           "boundary": "desktop",
           "depth": 0,
-          "files": 137
+          "files": 148
         },
         {
           "boundary": "packaging",
           "depth": 0,
-          "files": 2
+          "files": 4
         },
         {
           "boundary": "api-contract",
@@ -471,13 +424,15 @@
       ],
       "runs": [
         "packaging/check-release-version.mjs",
+        "packaging/check-tauri.mjs",
         "packaging/pack-msix.ps1",
+        "packaging/set-store-paths.ps1",
         "apps/desktop/src-tauri/build.rs",
         "apps/desktop/src/",
         "apps/desktop/vite.config.ts"
       ],
-      "runsCount": 5,
-      "runsMore": 110,
+      "runsCount": 7,
+      "runsMore": 123,
       "sends": [
         "creates a GitHub release"
       ],
@@ -811,12 +766,12 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-07T22:33:39.429Z",
+  "generatedAt": "2027-01-01T23:40:41.328Z",
   "limits": [
     "1 import could not be resolved: `apps/desktop/src/app/AppShell.honesty.test.tsx` imports `./AppShell.tsx?raw`, which is not in this repository.",
     "2 writes and 2 reads use paths built at run time and are not named here.",
     "3 writes go to a temporary directory, not to this repository.",
-    "1 read goes to a path its caller passes, not to this repository.",
+    "2 reads go to a path their caller passes, not to this repository.",
     "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
   ],
   "mainDoor": ".github/workflows/ci.yml",
@@ -855,16 +810,16 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 99,
+  "testFiles": 102,
   "testedBy": {
-    "api-contract": 21,
+    "api-contract": 23,
     "console": 7,
-    "desktop": 57,
-    "domain": 21,
+    "desktop": 60,
+    "domain": 23,
     "runtime-core": 10,
     "runtime-persistence": 7,
     "runtime-planner": 10,
-    "state": 15,
+    "state": 16,
     "ui": 0
   },
   "testedCodeParts": 9,
