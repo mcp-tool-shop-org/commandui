@@ -139,6 +139,14 @@ describe("useConfirmAndUndo", () => {
     const restore = vi.fn();
     const commit = vi.fn();
 
+    // Calling pauseUndo / dismissUndo when nothing is armed is a safe no-op
+    act(() => {
+      result.current.pauseUndo();
+      result.current.dismissUndo();
+    });
+    expect(result.current.undoPaused).toBe(false);
+    expect(commit).not.toHaveBeenCalled();
+
     act(() => {
       result.current.armUndo({
         token: "item:wcag",

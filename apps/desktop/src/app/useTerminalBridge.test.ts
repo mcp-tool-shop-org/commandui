@@ -205,4 +205,23 @@ describe("useTerminalBridge", () => {
     unmount();
     expect(mocks.mockHandlers.size).toBe(0);
   });
+
+  it("caps per-execution buffered output to the latest 512 KiB tail", () => {
+    const pane = makePane();
+    const params = makeParams(pane, { browserPreview: true });
+    const { result } = renderHook(() => useTerminalBridge(params));
+
+    result.current.runningExecBySessionRef.current.s1 = "exec-big";
+    const chunkA = "A".repeat(300 * 1024);
+    const chunkB = "B".repeat(300 * 1024);
+    act(() => {
+      mocks.mockHandlers.get("terminal:line")?.({ sessionId: "s1", text: chunkA });
+      mocks.mockHandlers.get("terminal:line")?.({ sessionId: "s1", text: chunkB });
+    });
+
+    const buffered = result.current.outputByExecRef.current["exec-big"];
+    expect(buffered.length).toBe(512 * 1024);
+    expect(buffered.endsWith(chunkB)).toBe(true);
+    expect(buffered.startsWith("A")).toBe(true);
+  });
 });

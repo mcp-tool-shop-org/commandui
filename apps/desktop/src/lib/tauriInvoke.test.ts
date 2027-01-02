@@ -104,4 +104,24 @@ describe("tauriInvoke", () => {
     await pending;
     expect(settled).toMatchObject({ code: "UNKNOWN_ERROR", message: "The model did not answer in time." });
   });
+
+  it("resets the cached core module promise when dynamic import rejects so retries succeed", async () => {
+    asTauri();
+    vi.resetModules();
+    vi.doMock("@tauri-apps/api/core", () => {
+      throw new Error("core load failed");
+    });
+
+    const fresh = await import("./tauriInvoke");
+    await expect(fresh.tauriInvoke("session_list", {})).rejects.toMatchObject({
+      code: "UNKNOWN_ERROR",
+    });
+
+    const retryInvoke = vi.fn().mockResolvedValue({ sessions: ["retried"] });
+    vi.doMock("@tauri-apps/api/core", () => ({ invoke: retryInvoke }));
+    const res = await fresh.tauriInvoke<{ sessions: string[] }>("session_list", {});
+    expect(res.sessions).toEqual(["retried"]);
+    expect(retryInvoke).toHaveBeenCalledTimes(1);
+    vi.doUnmock("@tauri-apps/api/core");
+  });
 });
