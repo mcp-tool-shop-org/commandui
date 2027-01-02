@@ -84,7 +84,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "desktop",
-      "qualifyingSourceCommits": 28,
+      "qualifyingSourceCommits": 29,
       "rebaseline": null
     },
     {
@@ -1119,6 +1119,11 @@
         "path": "apps/desktop/src/app/AppShell.honesty.test.tsx"
       },
       {
+        "commits": 1,
+        "lines": 228,
+        "path": "apps/desktop/src/app/AppShell.resilience.test.tsx"
+      },
+      {
         "commits": 2,
         "lines": 119,
         "path": "apps/desktop/src/app/AppShell.result.test.tsx"
@@ -1134,8 +1139,8 @@
         "path": "apps/desktop/src/app/AppShell.test.tsx"
       },
       {
-        "commits": 15,
-        "lines": 4790,
+        "commits": 16,
+        "lines": 7721,
         "path": "apps/desktop/src/app/AppShell.tsx"
       },
       {
@@ -1144,8 +1149,8 @@
         "path": "apps/desktop/src/app/a11y.test.tsx"
       },
       {
-        "commits": 1,
-        "lines": 139,
+        "commits": 2,
+        "lines": 141,
         "path": "apps/desktop/src/app/bannedWords.test.ts"
       },
       {
@@ -1177,6 +1182,86 @@
         "commits": 1,
         "lines": 131,
         "path": "apps/desktop/src/app/terminalReplay.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 165,
+        "path": "apps/desktop/src/app/useBootHydration.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 220,
+        "path": "apps/desktop/src/app/useBootHydration.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 113,
+        "path": "apps/desktop/src/app/useCommandLock.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 119,
+        "path": "apps/desktop/src/app/useCommandLock.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 136,
+        "path": "apps/desktop/src/app/useConfirmAndUndo.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 103,
+        "path": "apps/desktop/src/app/useConfirmAndUndo.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 301,
+        "path": "apps/desktop/src/app/useMemoryActions.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 180,
+        "path": "apps/desktop/src/app/useMemoryActions.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 277,
+        "path": "apps/desktop/src/app/useSessionLifecycle.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 440,
+        "path": "apps/desktop/src/app/useSessionLifecycle.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 150,
+        "path": "apps/desktop/src/app/useShellOverlays.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 332,
+        "path": "apps/desktop/src/app/useShellOverlays.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 208,
+        "path": "apps/desktop/src/app/useTerminalBridge.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 313,
+        "path": "apps/desktop/src/app/useTerminalBridge.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 352,
+        "path": "apps/desktop/src/app/useWorkflowActions.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 582,
+        "path": "apps/desktop/src/app/useWorkflowActions.ts"
       },
       {
         "commits": 1,
@@ -1684,8 +1769,8 @@
         "path": "apps/desktop/vite.config.ts"
       },
       {
-        "commits": 13,
-        "lines": 455,
+        "commits": 14,
+        "lines": 488,
         "path": "atlas/README.md"
       },
       {
@@ -1694,18 +1779,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 13,
-        "lines": 2704,
+        "commits": 14,
+        "lines": 2835,
         "path": "atlas/page.json"
       },
       {
-        "commits": 13,
-        "lines": 8472,
+        "commits": 14,
+        "lines": 8886,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 13,
-        "lines": 17114,
+        "commits": 14,
+        "lines": 18880,
         "path": "atlas/structure.json"
       },
       {
@@ -2784,9 +2869,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2027-01-01T23:40:41.328Z",
+  "generatedAt": "2027-01-02T04:06:34.961Z",
   "generatedFrom": {
-    "commit": "207c6c9cda9a0d48dee4a3f1db99eea7c4961d28"
+    "commit": "bd51cd15b682f5d51c4bb9d278fcd70f30e775b6"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -2863,43 +2948,43 @@
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 10,
-      "shared": 10,
+      "either": 11,
+      "shared": 11,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 10,
-      "shared": 10,
+      "either": 11,
+      "shared": 11,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 10,
-      "shared": 10,
+      "either": 11,
+      "shared": 11,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 10,
-      "shared": 10,
+      "either": 11,
+      "shared": 11,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 10,
-      "shared": 10,
+      "either": 11,
+      "shared": 11,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 10,
-      "shared": 10,
+      "either": 11,
+      "shared": 11,
       "strength": 1
     },
     {
@@ -2983,16 +3068,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2027-01-01T00:09:37-05:00",
-    "inScopeFiles": 495,
+    "headDate": "2027-01-01T19:19:41-05:00",
+    "inScopeFiles": 502,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 81,
+    "qualifyingCommits": 82,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-07-05T05:09:37.000Z",
+    "since": "2026-07-06T00:19:41.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

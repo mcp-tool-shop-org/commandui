@@ -95,61 +95,26 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 14,
+      "added": 7,
       "assigned": 0,
-      "changed": 35,
+      "changed": 2,
       "moved": 0,
-      "parts": 7,
+      "parts": 3,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "CI now also runs packaging/build-store-exe.ps1, packaging/check-tauri.mjs and packaging/pack-msix.ps1.",
-        "subjects": [
-          ".github/workflows/ci.yml",
-          "packaging/build-store-exe.ps1",
-          "packaging/check-tauri.mjs",
-          "packaging/pack-msix.ps1"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "Release Desktop now also runs packaging/check-tauri.mjs and packaging/set-store-paths.ps1.",
-        "subjects": [
-          ".github/workflows/release-desktop.yml",
-          "packaging/check-tauri.mjs",
-          "packaging/set-store-paths.ps1"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "Cargo.lock is now read by packaging/check-tauri.mjs.",
-        "subjects": [
-          "Cargo.lock",
-          "packaging/check-tauri.mjs"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "apps/desktop/ is now read by packaging/check-tauri.mjs.",
-        "subjects": [
-          "apps/desktop/",
-          "packaging/check-tauri.mjs"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "14 files added and 35 changed content, across 7 parts.",
+        "sentence": "Nothing structural changed since 2027-01-01; 7 files added and 2 changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "be282ca3ff94b1cf35be6a5a20bcb0fafe520f5e",
-      "generatedAt": "2026-12-07T22:33:39.429Z"
+      "commit": "207c6c9cda9a0d48dee4a3f1db99eea7c4961d28",
+      "generatedAt": "2027-01-01T23:40:41.328Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [
     {
@@ -233,9 +198,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 6 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "207c6c9cda9a0d48dee4a3f1db99eea7c4961d28",
+  "commit": "bd51cd15b682f5d51c4bb9d278fcd70f30e775b6",
   "defaultBranch": "main",
-  "derived": "17 parts, mostly TypeScript (153 files), Rust (65), JavaScript (4), CSS (3), PowerShell (3), Astro (2) and HTML (1). Work enters through 9 doors; the busiest is CI, which reaches 10 parts. It deploys a site to GitHub Pages. People install the commandui-desktop desktop app. commandui-console, fuzz_persistence_io, fuzz_prompt_and_mock and fuzz_validate_plan are commands built from apps/console and fuzz (nothing ships them).",
+  "derived": "17 parts, mostly TypeScript (160 files), Rust (65), JavaScript (4), CSS (3), PowerShell (3), Astro (2) and HTML (1). Work enters through 9 doors; the busiest is CI, which reaches 10 parts. It deploys a site to GitHub Pages. People install the commandui-desktop desktop app. commandui-console, fuzz_persistence_io, fuzz_prompt_and_mock and fuzz_validate_plan are commands built from apps/console and fuzz (nothing ships them).",
   "doors": [
     {
       "checks": [
@@ -271,7 +236,7 @@
         {
           "boundary": "desktop",
           "depth": 0,
-          "files": 148
+          "files": 155
         },
         {
           "boundary": "domain",
@@ -355,7 +320,7 @@
         "packages/state/src/index.test.ts"
       ],
       "runsCount": 43,
-      "runsMore": 168,
+      "runsMore": 175,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -384,7 +349,7 @@
         {
           "boundary": "desktop",
           "depth": 0,
-          "files": 148
+          "files": 155
         },
         {
           "boundary": "packaging",
@@ -432,7 +397,7 @@
         "apps/desktop/vite.config.ts"
       ],
       "runsCount": 7,
-      "runsMore": 123,
+      "runsMore": 130,
       "sends": [
         "creates a GitHub release"
       ],
@@ -766,10 +731,10 @@
       ]
     }
   ],
-  "generatedAt": "2027-01-01T23:40:41.328Z",
+  "generatedAt": "2027-01-02T04:06:34.961Z",
   "limits": [
     "1 import could not be resolved: `apps/desktop/src/app/AppShell.honesty.test.tsx` imports `./AppShell.tsx?raw`, which is not in this repository.",
-    "2 writes and 2 reads use paths built at run time and are not named here.",
+    "1 write and 2 reads use paths built at run time and are not named here.",
     "3 writes go to a temporary directory, not to this repository.",
     "2 reads go to a path their caller passes, not to this repository.",
     "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
@@ -810,16 +775,16 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 102,
+  "testFiles": 109,
   "testedBy": {
-    "api-contract": 23,
+    "api-contract": 29,
     "console": 7,
-    "desktop": 60,
-    "domain": 23,
+    "desktop": 67,
+    "domain": 29,
     "runtime-core": 10,
     "runtime-persistence": 7,
     "runtime-planner": 10,
-    "state": 16,
+    "state": 22,
     "ui": 0
   },
   "testedCodeParts": 9,
@@ -827,7 +792,7 @@
     "console",
     "runtime-persistence"
   ],
-  "unnamedWrites": 2,
+  "unnamedWrites": 1,
   "unread": [
     {
       "place": "apps/desktop/src-tauri/gen/schemas/",

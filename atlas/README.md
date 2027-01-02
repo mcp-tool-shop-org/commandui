@@ -1,23 +1,19 @@
 # commandui: how it works
 
-Mapped at 2027-01-01 from commit 207c6c9 by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit bd51cd1 by Atlas 1.28.0.
 
 ## What this is
 
-17 parts, mostly TypeScript (153 files), Rust (65), JavaScript (4), CSS (3), PowerShell (3), Astro (2) and HTML (1). Work enters through 9 doors; the busiest is CI, which reaches 10 parts. It deploys a site to GitHub Pages. People install the commandui-desktop desktop app. commandui-console, fuzz_persistence_io, fuzz_prompt_and_mock and fuzz_validate_plan are commands built from apps/console and fuzz (nothing ships them).
+17 parts, mostly TypeScript (160 files), Rust (65), JavaScript (4), CSS (3), PowerShell (3), Astro (2) and HTML (1). Work enters through 9 doors; the busiest is CI, which reaches 10 parts. It deploys a site to GitHub Pages. People install the commandui-desktop desktop app. commandui-console, fuzz_persistence_io, fuzz_prompt_and_mock and fuzz_validate_plan are commands built from apps/console and fuzz (nothing ships them).
 
-## What changed since 2026-12-07 (be282ca)
+## What changed since 2027-01-01 (207c6c9)
 
-- CI now also runs packaging/build-store-exe.ps1, packaging/check-tauri.mjs and packaging/pack-msix.ps1.
-- Release Desktop now also runs packaging/check-tauri.mjs and packaging/set-store-paths.ps1.
-- Cargo.lock is now read by packaging/check-tauri.mjs.
-- apps/desktop/ is now read by packaging/check-tauri.mjs.
-- 14 files added and 35 changed content, across 7 parts.
+Nothing structural changed since 2027-01-01; 7 files added and 2 changed content.
 
 ## What comes in
 
-1. **CI.** On a pull request; on a push to main touching 21 paths; or by hand. Runs packaging/build-store-exe.ps1, packaging/check-release-version.mjs, packaging/check-tauri.mjs and 168 more; checks apps/console/src/main.rs, apps/desktop/src-tauri/src/lib.rs, apps/desktop/src-tauri/src/main.rs and 29 more.
-2. **Release Desktop.** When a tag matching `v*` is pushed; or by hand. Runs packaging/check-release-version.mjs, packaging/check-tauri.mjs, packaging/pack-msix.ps1 and 123 more; checks apps/desktop/src-tauri/src/lib.rs and apps/desktop/src-tauri/src/main.rs.
+1. **CI.** On a pull request; on a push to main touching 21 paths; or by hand. Runs packaging/build-store-exe.ps1, packaging/check-release-version.mjs, packaging/check-tauri.mjs and 175 more; checks apps/console/src/main.rs, apps/desktop/src-tauri/src/lib.rs, apps/desktop/src-tauri/src/main.rs and 29 more.
+2. **Release Desktop.** When a tag matching `v*` is pushed; or by hand. Runs packaging/check-release-version.mjs, packaging/check-tauri.mjs, packaging/pack-msix.ps1 and 130 more; checks apps/desktop/src-tauri/src/lib.rs and apps/desktop/src-tauri/src/main.rs.
 3. **Deploy site to GitHub Pages.** On a pull request touching 2 paths; on a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`37 9 * * 3`), Wednesday at 09:37 UTC; or by hand. Runs no file this map can see.
 5. **commandui-desktop** (the desktop app people install). Runs apps/desktop/src-tauri/src/main.rs.
@@ -28,7 +24,7 @@ Mapped at 2027-01-01 from commit 207c6c9 by Atlas 1.28.0.
 
 ## What happens through CI
 
-1. The workflow runs 4 files in packaging, packages/api-contract/src/contracts.test.ts in api-contract, 7 files in console, 128 files in desktop, packages/domain/src/fuzz.test.ts, packages/domain/src/memoryDetectors.test.ts and packages/domain/src/workflowPersist.test.ts in domain, and 28 files in 4 more parts; it checks packages/api-contract/src/ in api-contract, apps/console/src/main.rs in console, apps/desktop/src-tauri/src/lib.rs and apps/desktop/src-tauri/src/main.rs in desktop, packages/domain/src/ in domain, crates/runtime-persistence/src/lib.rs in runtime-persistence, and 4 files in 2 more parts.
+1. The workflow runs 4 files in packaging, packages/api-contract/src/contracts.test.ts in api-contract, 7 files in console, 135 files in desktop, packages/domain/src/fuzz.test.ts, packages/domain/src/memoryDetectors.test.ts and packages/domain/src/workflowPersist.test.ts in domain, and 28 files in 4 more parts; it checks packages/api-contract/src/ in api-contract, apps/console/src/main.rs in console, apps/desktop/src-tauri/src/lib.rs and apps/desktop/src-tauri/src/main.rs in desktop, packages/domain/src/ in domain, crates/runtime-persistence/src/lib.rs in runtime-persistence, and 4 files in 2 more parts.
 2. It writes to apps/desktop/src-tauri/gen/schemas/.
 3. It uploads coverage to Codecov.
 
@@ -38,7 +34,7 @@ Mapped at 2027-01-01 from commit 207c6c9 by Atlas 1.28.0.
 
 ## The other doors
 
-**Release Desktop** runs packaging/check-release-version.mjs, packaging/check-tauri.mjs, packaging/pack-msix.ps1 and 123 more, checks apps/desktop/src-tauri/src/lib.rs and apps/desktop/src-tauri/src/main.rs, reaches api-contract, domain, runtime-core, runtime-persistence, runtime-planner and state, writes to apps/desktop/src-tauri/gen/schemas/, and creates a GitHub release.
+**Release Desktop** runs packaging/check-release-version.mjs, packaging/check-tauri.mjs, packaging/pack-msix.ps1 and 130 more, checks apps/desktop/src-tauri/src/lib.rs and apps/desktop/src-tauri/src/main.rs, reaches api-contract, domain, runtime-core, runtime-persistence, runtime-planner and state, writes to apps/desktop/src-tauri/gen/schemas/, and creates a GitHub release.
 
 **Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site on a push to main or by hand.
 
@@ -101,7 +97,7 @@ These are candidates from names and call order, not a judgement.
 
 ## Hand-authored
 
-People write .claude/, .github/, docs/, packaging/, the repository root, site/ and winget/; 2 writes with paths built at run time may land here.
+People write .claude/, .github/, docs/, packaging/, the repository root, site/ and winget/; 1 write with a path built at run time may land here.
 
 ## Where to start
 
@@ -112,7 +108,7 @@ Read those in order to follow one pull request end to end.
 ## What this map cannot see
 
 - 1 import could not be resolved: `apps/desktop/src/app/AppShell.honesty.test.tsx` imports `./AppShell.tsx?raw`, which is not in this repository.
-- 2 writes and 2 reads use paths built at run time and are not named here.
+- 1 write and 2 reads use paths built at run time and are not named here.
 - 3 writes go to a temporary directory, not to this repository.
 - 2 reads go to a path their caller passes, not to this repository.
 - Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window.
