@@ -1491,7 +1491,7 @@ select {
 .undo-bar {
   position: fixed;
   left: 50%;
-  bottom: 24px;
+  top: 60px;
   transform: translateX(-50%);
   z-index: 150;
   display: flex;

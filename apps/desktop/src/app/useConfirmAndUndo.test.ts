@@ -133,4 +133,48 @@ describe("useConfirmAndUndo", () => {
     unmount();
     expect(commit4).toHaveBeenCalledTimes(1);
   });
+
+  it("allows pausing the undo timer indefinitely (WCAG 2.2.1) and committing via dismissUndo", () => {
+    const { result } = renderHook(() => useConfirmAndUndo());
+    const restore = vi.fn();
+    const commit = vi.fn();
+
+    // Calling pauseUndo / dismissUndo when nothing is armed is a safe no-op
+    act(() => {
+      result.current.pauseUndo();
+      result.current.dismissUndo();
+    });
+    expect(result.current.undoPaused).toBe(false);
+    expect(commit).not.toHaveBeenCalled();
+
+    act(() => {
+      result.current.armUndo({
+        token: "item:wcag",
+        message: "Deleted workflow",
+        restore,
+        commit,
+      });
+    });
+    expect(result.current.undoPaused).toBe(false);
+
+    act(() => {
+      result.current.pauseUndo();
+    });
+    expect(result.current.undoPaused).toBe(true);
+
+    // Well past the 10s default window: paused undo must NOT auto-commit
+    act(() => {
+      vi.advanceTimersByTime(60_000);
+    });
+    expect(commit).not.toHaveBeenCalled();
+    expect(result.current.undoMessage).toBe("Deleted workflow");
+
+    // Explicit dismiss commits immediately and clears the bar
+    act(() => {
+      result.current.dismissUndo();
+    });
+    expect(commit).toHaveBeenCalledTimes(1);
+    expect(result.current.undoMessage).toBeNull();
+    expect(result.current.undoPaused).toBe(false);
+  });
 });

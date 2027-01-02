@@ -23,6 +23,7 @@ export function useConfirmAndUndo() {
   const pendingUndoRef = useRef<UndoRequest | null>(null);
   const undoTimerRef = useRef<number | null>(null);
   const [undoMessage, setUndoMessage] = useState<string | null>(null);
+  const [undoPaused, setUndoPaused] = useState(false);
 
   const cancelConfirm = useCallback(() => {
     const resolve = confirmResolveRef.current;
@@ -62,17 +63,35 @@ export function useConfirmAndUndo() {
       if (previous && previous.token !== next.token) previous.commit();
       pendingUndoRef.current = next;
       setUndoMessage(next.message);
+      setUndoPaused(false);
       clearUndoTimer();
       undoTimerRef.current = window.setTimeout(() => {
         if (pendingUndoRef.current?.token !== next.token) return;
         pendingUndoRef.current = null;
         undoTimerRef.current = null;
         setUndoMessage(null);
+        setUndoPaused(false);
         next.commit();
       }, UNDO_MS);
     },
     [clearUndoTimer],
   );
+
+  const pauseUndo = useCallback(() => {
+    if (!pendingUndoRef.current) return;
+    clearUndoTimer();
+    setUndoPaused(true);
+  }, [clearUndoTimer]);
+
+  const dismissUndo = useCallback(() => {
+    const current = pendingUndoRef.current;
+    if (!current) return;
+    pendingUndoRef.current = null;
+    clearUndoTimer();
+    setUndoMessage(null);
+    setUndoPaused(false);
+    current.commit();
+  }, [clearUndoTimer]);
 
   const undoPending = useCallback(() => {
     const current = pendingUndoRef.current;
@@ -80,6 +99,7 @@ export function useConfirmAndUndo() {
     pendingUndoRef.current = null;
     clearUndoTimer();
     setUndoMessage(null);
+    setUndoPaused(false);
     current.restore();
   }, [clearUndoTimer]);
 
@@ -97,7 +117,10 @@ export function useConfirmAndUndo() {
     askConfirm,
     cancelConfirm,
     undoMessage,
+    undoPaused,
     armUndo,
+    pauseUndo,
+    dismissUndo,
     undoPending,
   };
 }

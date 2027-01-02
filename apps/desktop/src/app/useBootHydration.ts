@@ -83,9 +83,18 @@ export function useBootHydration(params: UseBootHydrationParams) {
       }
 
       try {
+        // Fetch independent boot state in parallel rather than serially.
+        const [settingsRes, sessionsRes, histRes, memRes, resolved, wfRes] = await Promise.all([
+          runOptionalStep("saved settings", () => settingsGet()),
+          runOptionalStep("existing sessions", () => listSessions()),
+          runOptionalStep("command history", () => historyList({ limit: 100 })),
+          runOptionalStep("saved memory", () => memoryList()),
+          runOptionalStep("previous suggestions", () => memoryListResolvedSuggestions()),
+          runOptionalStep("saved workflows", () => workflowList()),
+        ]);
+
         // Settings — do not mark hydrated if loading fails, or a later write
         // would overwrite saved preferences with defaults.
-        const settingsRes = await runOptionalStep("saved settings", () => settingsGet());
         const settingsLoaded = settingsRes !== null;
         if (settingsRes?.settings) {
           const s = settingsRes.settings as Record<string, unknown>;
@@ -98,7 +107,6 @@ export function useBootHydration(params: UseBootHydrationParams) {
         }
 
         // Sessions
-        const sessionsRes = await runOptionalStep("existing sessions", () => listSessions());
         const sessionStore = useSessionStore.getState();
         if (sessionsRes?.sessions?.length) {
           sessionStore.setSessions(sessionsRes.sessions);
@@ -117,13 +125,11 @@ export function useBootHydration(params: UseBootHydrationParams) {
         }
 
         // History
-        const histRes = await runOptionalStep("command history", () => historyList({ limit: 100 }));
         if (histRes?.items?.length) {
           useHistoryStore.getState().loadHistory(histRes.items);
         }
 
         // Memory
-        const memRes = await runOptionalStep("saved memory", () => memoryList());
         if (memRes) {
           const memStore = useMemoryStore.getState();
           memStore.setMemoryItems(memRes.items ?? []);
@@ -141,21 +147,19 @@ export function useBootHydration(params: UseBootHydrationParams) {
         }
 
         // Settled suggestion ids (dedicated command is the source of truth)
-        const resolved = await runOptionalStep("previous suggestions", () => memoryListResolvedSuggestions());
         if (resolved) {
           for (const r of resolved.resolved ?? []) {
             settledSuggestionIdsRef.current.add(r.id);
           }
         }
 
-        // Pattern detectors on boot
-        await runOptionalStep("new suggestions", () => callbacksRef.current.onGenerateSuggestions());
-
         // Workflows
-        const wfRes = await runOptionalStep("saved workflows", () => workflowList());
         if (wfRes) {
           useWorkflowStore.getState().setWorkflows(wfRes.workflows ?? []);
         }
+
+        // Pattern detectors on boot (depends on loaded history & settled suggestions)
+        await runOptionalStep("new suggestions", () => callbacksRef.current.onGenerateSuggestions());
 
         if (settingsLoaded) {
           settingsHydratedRef.current = true;

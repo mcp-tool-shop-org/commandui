@@ -348,4 +348,33 @@ describe("collapseRedraws and history labels", () => {
     expect(historyStatusLabel("unknown")).toBe("Could not tell");
     expect(historyStatusLabel("failure").toLowerCase()).not.toBe("failure");
   });
+
+  it("caps scrolled output past 5000 rows using O(1) head advancement and keeps the latest tail", () => {
+    // Exceed 2 * MAX_SCREEN_ROWS (10,000) so the periodic head-compaction splice executes too.
+    const total = 10_200;
+    const lines = Array.from({ length: total }, (_, idx) => `row-${idx}`);
+    const joined = lines.join("\n");
+    const collapsed = collapseRedraws(joined);
+    const out = collapsed.split("\n");
+    expect(out).toHaveLength(5000);
+    expect(out[0]).toBe(`row-${total - 5000}`);
+    expect(out[out.length - 1]).toBe(`row-${total - 1}`);
+    // Second call hits the memoized cache with identical output
+    expect(collapseRedraws(joined)).toBe(collapsed);
+  });
+
+  it("handles eraseDisplay (0/1/2), deleteChars, eraseChars, and LRU cache eviction", () => {
+    // Erase display below (CSI 0J), above (CSI 1J), all (CSI 2J), deleteChars (CSI P), eraseChars (CSI X)
+    expect(collapseRedraws("line1\nline2\nline3\u001b[2;3H\u001b[0J")).toBe("line1\nli");
+    expect(collapseRedraws("line1\nline2\nline3\u001b[2;3H\u001b[1J")).toBe("   e2\nline3");
+    expect(collapseRedraws("old\u001b[2Jfresh")).toBe("fresh");
+    expect(collapseRedraws("abcdef\u001b[1;2H\u001b[2P")).toBe("adef");
+    expect(collapseRedraws("abcdef\u001b[1;2H\u001b[2X")).toBe("a  def");
+
+    // Populate >16 distinct keys to exercise LRU cache eviction
+    for (let i = 0; i < 20; i += 1) {
+      expect(collapseRedraws(`evict-entry-${i}`, `cmd-${i}`)).toBe(`evict-entry-${i}`);
+    }
+    expect(collapseRedraws("evict-entry-0", "cmd-0")).toBe("evict-entry-0");
+  });
 });

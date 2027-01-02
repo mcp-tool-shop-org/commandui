@@ -96,6 +96,22 @@ pub fn init_schema(conn: &Connection) -> Result<(), String> {
         require_column(conn, table, column)?;
     }
 
+    conn.execute_batch(
+        "
+        CREATE INDEX IF NOT EXISTS idx_history_items_created_at
+            ON history_items (created_at DESC);
+        CREATE INDEX IF NOT EXISTS idx_history_items_session_created
+            ON history_items (session_id, created_at DESC);
+        CREATE INDEX IF NOT EXISTS idx_workflows_created_at
+            ON workflows (created_at DESC);
+        CREATE INDEX IF NOT EXISTS idx_memory_items_updated_at
+            ON memory_items (updated_at DESC);
+        CREATE INDEX IF NOT EXISTS idx_memory_suggestions_status_created
+            ON memory_suggestions (status, created_at DESC);
+        ",
+    )
+    .map_err(|e| format!("Schema index init failed: {e}"))?;
+
     Ok(())
 }
 
@@ -271,5 +287,31 @@ mod tests {
         let conn = Connection::open_in_memory().unwrap();
         let err = require_column(&conn, "missing_table", "steps_json").unwrap_err();
         assert!(err.contains("missing_table.steps_json"), "{err}");
+    }
+
+    #[test]
+    fn init_creates_secondary_indexes_for_common_queries() {
+        let conn = Connection::open_in_memory().unwrap();
+        init_schema(&conn).unwrap();
+        let mut stmt = conn
+            .prepare("SELECT name FROM sqlite_master WHERE type = 'index' AND name LIKE 'idx_%'")
+            .unwrap();
+        let names: Vec<String> = stmt
+            .query_map([], |row| row.get(0))
+            .unwrap()
+            .map(|r| r.unwrap())
+            .collect();
+        for expected in [
+            "idx_history_items_created_at",
+            "idx_history_items_session_created",
+            "idx_workflows_created_at",
+            "idx_memory_items_updated_at",
+            "idx_memory_suggestions_status_created",
+        ] {
+            assert!(
+                names.iter().any(|n| n == expected),
+                "missing secondary index {expected}; found {names:?}"
+            );
+        }
     }
 }

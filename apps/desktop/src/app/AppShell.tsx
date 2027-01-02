@@ -1238,10 +1238,25 @@ export function AppShell() {
       </header>
 
       {confirmUndo.undoMessage && (
-        <div className="undo-bar" role="status" inert={backgroundInert}>
+        <div
+          className="undo-bar"
+          role="status"
+          inert={backgroundInert}
+          onFocus={confirmUndo.pauseUndo}
+        >
           <span>{confirmUndo.undoMessage}</span>
           <button type="button" onClick={confirmUndo.undoPending}>
             Undo
+          </button>
+          <button
+            type="button"
+            aria-pressed={confirmUndo.undoPaused}
+            onClick={confirmUndo.pauseUndo}
+          >
+            {confirmUndo.undoPaused ? "Kept open" : "Keep open"}
+          </button>
+          <button type="button" onClick={confirmUndo.dismissUndo}>
+            Dismiss
           </button>
         </div>
       )}
