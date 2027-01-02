@@ -449,10 +449,17 @@ export function AppShell() {
 
   function focusComposer() {
     composerRef.current?.focus();
+    if (shellRef.current?.querySelector("main")?.hasAttribute("inert")) {
+      requestAnimationFrame(() => composerRef.current?.focus());
+    }
   }
 
   function focusResultLine() {
-    document.getElementById("result-line")?.focus();
+    const resultLine = document.getElementById("result-line");
+    resultLine?.focus();
+    if (resultLine?.closest("[inert]")) {
+      requestAnimationFrame(() => document.getElementById("result-line")?.focus());
+    }
   }
 
   function handleRejectPlan() {
@@ -1143,7 +1150,17 @@ export function AppShell() {
   }, [overlays.settingsOpen]);
 
   const shellStyle = { "--ui-scale": String(fontScale(fontSize)) } as CSSProperties;
-  const backgroundInert = overlays.welcomeOpen || confirmUndo.pendingConfirm !== null;
+  const strictModalOpen = overlays.welcomeOpen || confirmUndo.pendingConfirm !== null;
+  const backgroundInert =
+    strictModalOpen ||
+    overlays.historyOpen ||
+    overlays.workflowOpen ||
+    overlays.memoryOpen ||
+    overlays.paletteOpen ||
+    overlays.settingsOpen ||
+    overlays.helpOpen ||
+    overlays.outputOpen ||
+    workflowActions.workflowEditorData !== null;
   const shellClass = narrowLayout ? "app-shell layout-narrow" : "app-shell";
 
   useLayoutEffect(() => {
@@ -1163,7 +1180,7 @@ export function AppShell() {
   if (bootPhase === "failed") {
     return (
       <div ref={shellRef} className={shellClass} style={shellStyle}>
-        <header className="topbar">
+        <header className="topbar" inert={overlays.helpOpen}>
           <div className="topbar-title">
             <strong>CommandUI</strong>
           </div>
@@ -1173,7 +1190,7 @@ export function AppShell() {
             </button>
           </div>
         </header>
-        <div className="boot-failure">
+        <div className="boot-failure" inert={overlays.helpOpen}>
           <h2>CommandUI could not start</h2>
           <p className="muted">{bootError}</p>
           <div className="boot-failure-actions">
@@ -1240,11 +1257,12 @@ export function AppShell() {
       {confirmUndo.undoMessage && (
         <div
           className="undo-bar"
-          role="status"
-          inert={backgroundInert}
+          inert={strictModalOpen}
           onFocus={confirmUndo.pauseUndo}
         >
-          <span>{confirmUndo.undoMessage}</span>
+          <span role="status" aria-atomic="true">
+            {confirmUndo.undoMessage}
+          </span>
           <button type="button" onClick={confirmUndo.undoPending}>
             Undo
           </button>
@@ -1262,7 +1280,7 @@ export function AppShell() {
       )}
 
       {browserPreview && (
-        <div className="preview-banner">
+        <div className="preview-banner" inert={backgroundInert}>
           You are looking at CommandUI in a browser. Commands do not run here. Open the CommandUI application to use your terminal.
         </div>
       )}

@@ -23,9 +23,10 @@ export function ConfirmDialog({ title, message, confirmLabel, onConfirm, onCance
         role="dialog"
         aria-modal="true"
         aria-labelledby="confirm-title"
+        aria-describedby="confirm-message"
       >
         <h2 id="confirm-title">{title}</h2>
-        <p className="confirm-message">{message}</p>
+        <p id="confirm-message" className="confirm-message">{message}</p>
         <div className="confirm-actions">
           <button type="button" data-autofocus onClick={onCancel}>
             Cancel

@@ -66,6 +66,7 @@ const textPairs = [
   ["--warning", "--bg-card"],
   ["--warning", "--bg-secondary"],
   ["--term-fg", "--term-bg"],
+  ["--on-accent", "--accent"],
 ] as const;
 
 const controlPairs = [
@@ -73,6 +74,7 @@ const controlPairs = [
   ["--border", "--bg-secondary"],
   ["--border", "--bg-card"],
   ["--accent", "--bg-primary"],
+  ["--accent", "--bg-secondary"],
   ["--accent", "--bg-card"],
   ["--on-accent", "--accent"],
 ] as const;
@@ -110,5 +112,9 @@ describe("contrast tokens", () => {
     expect(css).toMatch(/prefers-reduced-motion:\s*reduce\)[\s\S]*animation:\s*none/);
     expect(css).toMatch(/button\s*\{[^}]*min-width:\s*24px/);
     expect(css).toMatch(/button\s*\{[^}]*min-height:\s*24px/);
+    expect(css).toMatch(/\.palette-item-selected[^{]*\{[^}]*background:\s*var\(--accent\)/);
+    expect(css).toMatch(/@media \(forced-colors: active\)[\s\S]*\.palette-item-selected[\s\S]*Highlight/);
+    expect(css).not.toMatch(/\.palette-panel\s*\{[^}]*overflow:\s*hidden/);
+    expect(css).not.toMatch(/\.session-tab\s*\{[^}]*overflow:\s*hidden/);
   });
 });

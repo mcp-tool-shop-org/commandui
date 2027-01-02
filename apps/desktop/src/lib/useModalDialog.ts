@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import type { MutableRefObject } from "react";
 
 const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
@@ -13,6 +14,15 @@ function undoButtons(): HTMLElement[] {
   return Array.from(document.querySelectorAll<HTMLElement>(".undo-bar button:not([disabled])"));
 }
 
+export type ModalDialogOptions = {
+  /**
+   * When set to false (e.g. a palette action explicitly moves focus elsewhere),
+   * skips trapping outgoing focus during action execution and avoids clobbering
+   * the new focus target on close.
+   */
+  restoreFocusRef?: MutableRefObject<boolean>;
+};
+
 /**
  * Makes an open panel a modal dialog: focus moves in, Tab stays inside,
  * Escape closes it, and focus returns to whatever opened it.
@@ -23,10 +33,12 @@ export function useModalDialog<T extends HTMLElement = HTMLDivElement>(
   open: boolean,
   onClose: () => void,
   mode: "drawer" | "strict" | "welcome" = "drawer",
+  options?: ModalDialogOptions,
 ) {
   const ref = useRef<T>(null);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
+  const restoreFocusRef = options?.restoreFocusRef;
 
   useEffect(() => {
     if (!open) return;
@@ -106,6 +118,7 @@ export function useModalDialog<T extends HTMLElement = HTMLDivElement>(
 
     const onFocus = (event: FocusEvent) => {
       if (!root || !isTop()) return;
+      if (restoreFocusRef?.current === false) return;
       if (event.target instanceof Node && root.contains(event.target)) return;
       if (mode === "drawer" && event.target instanceof Element && event.target.closest(".undo-bar")) return;
       focusFirst();
@@ -117,9 +130,21 @@ export function useModalDialog<T extends HTMLElement = HTMLDivElement>(
     return () => {
       window.removeEventListener("keydown", onKey, true);
       document.removeEventListener("focusin", onFocus, true);
+      if (restoreFocusRef?.current === false) {
+        requestAnimationFrame(() => {
+          if (
+            previous &&
+            previous.isConnected &&
+            (!document.activeElement || document.activeElement === document.body)
+          ) {
+            previous.focus();
+          }
+        });
+        return;
+      }
       previous?.focus();
     };
-  }, [open, mode]);
+  }, [open, mode, restoreFocusRef]);
 
   return ref;
 }

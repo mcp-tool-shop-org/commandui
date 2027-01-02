@@ -343,11 +343,84 @@ describe("Workstream 2 accessibility", () => {
     history.focus();
     await user.keyboard("{Enter}");
     expect(screen.getByRole("dialog", { name: "History" })).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Settings" }));
+    expect(document.querySelector("header.topbar")).toHaveAttribute("inert");
+    expect(document.querySelector("main.main-layout")).toHaveAttribute("inert");
+    fireEvent.keyDown(window, { key: ",", ctrlKey: true });
     expect(screen.queryByRole("dialog", { name: "History" })).not.toBeInTheDocument();
     expect(screen.getByRole("dialog", { name: "Settings" })).toBeInTheDocument();
+    expect(document.querySelector("header.topbar")).toHaveAttribute("inert");
+    expect(document.querySelector("main.main-layout")).toHaveAttribute("inert");
     await user.keyboard("{Escape}");
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(document.querySelector("header.topbar")).not.toHaveAttribute("inert");
+    expect(document.querySelector("main.main-layout")).not.toHaveAttribute("inert");
+  });
+
+  it("marks background inert for all overlays and keeps undo actions outside role=status", async () => {
+    const user = userEvent.setup();
+    await renderReadyShell();
+    useWorkflowStore.getState().addWorkflow(workflow);
+
+    // Open every drawer/dialog overlay via shortcuts and verify inert on header + main.
+    const combos: Array<[string, KeyboardEventInit]> = [
+      ["History", { key: "h", ctrlKey: true }],
+      ["Workflows", { key: "W", ctrlKey: true, shiftKey: true }],
+      ["Memory", { key: "m", ctrlKey: true }],
+      ["Command palette", { key: "k", ctrlKey: true }],
+      ["Settings", { key: ",", ctrlKey: true }],
+      ["Keyboard and reading help", { key: "F1" }],
+      ["Output", { key: "O", ctrlKey: true, shiftKey: true }],
+    ];
+    for (const [dialogName, init] of combos) {
+      fireEvent.keyDown(window, init);
+      expect(await screen.findByRole("dialog", { name: dialogName })).toBeInTheDocument();
+      expect(document.querySelector("header.topbar")).toHaveAttribute("inert");
+      expect(document.querySelector("main.main-layout")).toHaveAttribute("inert");
+      await user.keyboard("{Escape}");
+      expect(screen.queryByRole("dialog", { name: dialogName })).not.toBeInTheDocument();
+    }
+
+    // Trigger workflow delete to open the undo bar: status text lives in role=status, buttons sit outside it.
+    fireEvent.keyDown(window, { key: "W", ctrlKey: true, shiftKey: true });
+    expect(await screen.findByRole("dialog", { name: "Workflows" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Delete" }));
+    const confirmDialog = await screen.findByRole("dialog", { name: "Delete this workflow?" });
+    expect(confirmDialog).toHaveAttribute("aria-describedby", "confirm-message");
+    await user.click(screen.getByRole("button", { name: "Delete workflow" }));
+    const undoBtn = await screen.findByRole("button", { name: "Undo" });
+    const undoBar = undoBtn.closest(".undo-bar");
+    expect(undoBar).not.toBeNull();
+    expect(undoBar).not.toHaveAttribute("role", "status");
+    expect(undoBar).not.toHaveAttribute("inert");
+    expect(undoBtn.closest("[role='status']")).toBeNull();
+    expect(undoBar?.querySelector("[role='status']")).toHaveTextContent(/Ship the notes/);
+  });
+
+  it("keeps focus on the composer or result line when chosen from the command palette", async () => {
+    const user = userEvent.setup();
+    await renderReadyShell();
+    const box = screen.getByRole("textbox", { name: "Command" });
+    box.focus();
+    fireEvent.keyDown(window, { key: "A", ctrlKey: true, shiftKey: true });
+    await user.type(box, "echo hello{Enter}");
+    expect(await screen.findByText(/Finished\./)).toBeInTheDocument();
+
+    const historyBtn = screen.getByRole("button", { name: "History" });
+    historyBtn.focus();
+    fireEvent.keyDown(window, { key: "k", ctrlKey: true });
+    const combo = await screen.findByRole("combobox", { name: "Search commands" });
+    await user.type(combo, "Focus the result");
+    fireEvent.keyDown(combo, { key: "Enter" });
+    expect(screen.queryByRole("dialog", { name: "Command palette" })).not.toBeInTheDocument();
+    expect(document.activeElement).toBe(screen.getByTestId("result-line"));
+
+    historyBtn.focus();
+    fireEvent.keyDown(window, { key: "k", ctrlKey: true });
+    const combo2 = await screen.findByRole("combobox", { name: "Search commands" });
+    await user.type(combo2, "Focus Composer");
+    fireEvent.keyDown(combo2, { key: "Enter" });
+    expect(screen.queryByRole("dialog", { name: "Command palette" })).not.toBeInTheDocument();
+    expect(document.activeElement).toBe(box);
   });
 
   it("opens keyboard help with F1 and the output view with its button", async () => {

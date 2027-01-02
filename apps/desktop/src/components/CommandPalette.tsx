@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useModalDialog } from "../lib/useModalDialog";
 
 export type PaletteAction = {
@@ -18,7 +18,11 @@ export function CommandPalette({ isOpen, onClose, actions }: Props) {
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
-  const dialogRef = useModalDialog(isOpen, onClose);
+  const restoreFocusRef = useRef(true);
+  const idBase = useId();
+  const listboxId = `${idBase}-listbox`;
+  const optionId = (index: number) => `${idBase}-option-${index}`;
+  const dialogRef = useModalDialog(isOpen, onClose, "drawer", { restoreFocusRef });
 
   const filtered = query
     ? actions.filter((a) =>
@@ -26,9 +30,13 @@ export function CommandPalette({ isOpen, onClose, actions }: Props) {
       )
     : actions;
 
+  const activeIndex =
+    filtered.length > 0 ? Math.min(Math.max(0, selectedIndex), filtered.length - 1) : -1;
+
   // Reset state on open
   useEffect(() => {
     if (isOpen) {
+      restoreFocusRef.current = true;
       setQuery("");
       setSelectedIndex(0);
       // Focus after paint so overlay is mounted
@@ -42,6 +50,14 @@ export function CommandPalette({ isOpen, onClose, actions }: Props) {
   }, [filtered.length]);
 
   if (!isOpen) return null;
+
+  function runAction(action: PaletteAction) {
+    // Allow commands that move focus (composer, result line, another drawer)
+    // to keep their target without useModalDialog restoring the opener on close.
+    restoreFocusRef.current = false;
+    action.action();
+    onClose();
+  }
 
   function handleKeyDown(e: React.KeyboardEvent) {
     if (e.key === "Escape") {
@@ -63,10 +79,9 @@ export function CommandPalette({ isOpen, onClose, actions }: Props) {
       );
       return;
     }
-    if (e.key === "Enter" && filtered.length > 0) {
+    if (e.key === "Enter" && activeIndex >= 0) {
       e.preventDefault();
-      filtered[Math.min(Math.max(0, selectedIndex), filtered.length - 1)].action();
-      onClose();
+      runAction(filtered[activeIndex]);
       return;
     }
   }
@@ -86,24 +101,27 @@ export function CommandPalette({ isOpen, onClose, actions }: Props) {
           ref={inputRef}
           className="palette-search"
           type="text"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded="true"
+          aria-controls={listboxId}
+          aria-activedescendant={activeIndex >= 0 ? optionId(activeIndex) : undefined}
           aria-label="Search commands"
           data-autofocus
           placeholder="Type a command…"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
-        <div className="palette-list" role="listbox" aria-label="Matching commands">
+        <div id={listboxId} className="palette-list" role="listbox" aria-label="Matching commands">
           {filtered.map((action, i) => (
             <div
               key={action.id}
-              className={`palette-item${i === selectedIndex ? " palette-item-selected" : ""}`}
+              id={optionId(i)}
+              className={`palette-item${i === activeIndex ? " palette-item-selected" : ""}`}
               role="option"
-              aria-selected={i === selectedIndex}
+              aria-selected={i === activeIndex}
               onMouseEnter={() => setSelectedIndex(i)}
-              onClick={() => {
-                action.action();
-                onClose();
-              }}
+              onClick={() => runAction(action)}
             >
               <span className="palette-item-label">{action.label}</span>
               {action.shortcut && (
